@@ -57,7 +57,40 @@ and `kilka-reader.zip` to `dist/`. It uses working-tree contents of tracked
 files, so a local build can include uncommitted edits. It does not create
 `SHA256SUMS` or publish a release.
 
-GitHub Actions checks PHP and shell syntax, package contents and diff whitespace.
+GitHub Actions checks PHP, JavaScript and shell syntax, package contents and diff
+whitespace. It also runs the Reader import, settings and browser regressions.
+
+### Reader regression tests
+
+Use Node.js 24.18 or later and npm 11.16 or later. Install the locked development
+dependencies, then run all four existing test suites with an installed Chrome or
+Chromium executable:
+
+```bash
+npm ci --ignore-scripts
+CHROME_PATH=/path/to/chrome npm test
+```
+
+Alternatively, install Playwright's matching headless Chromium with
+`npx playwright install --with-deps --only-shell chromium`, then run `npm test`
+without `CHROME_PATH`. GitHub Actions uses this browser installation method.
+
+`npm run test:php` runs DOCX import, TXT import and settings tests in a fresh
+[WordPress Playground](https://developer.wordpress.org/playground/handbook/guides/programmatic-playground-cli/)
+installation with SQLite. It downloads WordPress on first use, starts a temporary
+server and removes the test site afterward. No existing site or database is used.
+The default is WordPress 7.1.5 / PHP 8.4; CI also checks the declared minimum:
+
+```bash
+KILKA_TEST_WP=6.6 KILKA_TEST_PHP=7.4 npm run test:php
+```
+
+`npm run test:browser` checks the existing local Reader fixtures at widths 390
+and 1360, including chapter navigation, focus, pagination and fullscreen. It
+does not require WordPress. Screenshots and failure traces are saved in
+`test-results/reader/` and uploaded by CI. These checks cover Reader behavior,
+not the complete theme or MySQL-specific integration. Test dependencies and
+results are excluded from the WordPress installation ZIPs.
 
 ## Documentation
 

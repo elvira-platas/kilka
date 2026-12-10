@@ -3,3 +3,5 @@ AGENTS.md
 .codex/
 dist/
 .build/
+node_modules/
+test-results/

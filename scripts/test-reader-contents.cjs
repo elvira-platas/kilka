@@ -4,6 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = path.resolve(__dirname, '../plugins/kilka-reader/assets');
+const results = path.resolve(__dirname, '../test-results/reader');
+fs.mkdirSync(results, {recursive:true});
 const css = ['controls.css', 'pagination.css', 'colors.css', 'intro.css'].map(f => fs.readFileSync(path.join(root, f), 'utf8')).join('\n');
 const prose = '<p>' + 'Текст для проверки перехода к главе. '.repeat(60) + '</p>';
 function fixture(headings, cover) {
@@ -21,9 +23,11 @@ function fixture(headings, cover) {
 }
 (async () => {
   const browser = await chromium.launch({headless:true, executablePath:process.env.CHROME_PATH || undefined, args:['--no-sandbox']});
+  let page;
   try {
     for (const width of [390,1360]) {
-      const page = await browser.newPage({viewport:{width,height:900}});
+      page = await browser.newPage({viewport:{width,height:900}});
+      await page.context().tracing.start({screenshots:true,snapshots:true,sources:true});
       page.setDefaultTimeout(10000);
       const errors=[];
       page.on('pageerror', e=>errors.push(e.message));
@@ -74,7 +78,7 @@ function fixture(headings, cover) {
       assert.equal(await page.locator('.kilka-reader-contents').isVisible(),true);
       await section(1);
       await page.locator('[data-reader-mode="scroll"]').click();
-      await page.screenshot({path:`/tmp/kilka-reader-contents-${width}.png`});
+      await page.screenshot({path:path.join(results, `contents-${width}.png`)});
       // Jump directly from the cover, then reflow and continue normal page turns.
       await load(true,true,true);
       assert.equal(await page.locator('main').getAttribute('data-reader-intro-active'),'');
@@ -92,7 +96,7 @@ function fixture(headings, cover) {
       }
       for (const index of [2,0,3,1]) {
         await page.locator('.kilka-reader-settings-toggle').click();
-      await section(0);
+        await section(0);
         await page.locator('.kilka-reader-contents button').nth(index).focus();
         await page.keyboard.press('Enter');
         await checkChapter(index);
@@ -153,8 +157,15 @@ function fixture(headings, cover) {
       await page.locator('.kilka-reader-contents button').nth(1).click();
       assert.equal(await page.evaluate(()=>document.activeElement.tagName),'H3');
       assert.deepEqual(errors,[]);
+      await page.context().tracing.stop();
       await page.close();
       console.log(`PASS contents ${width}: chapter order, duplicates, text safety, focus, scroll, resize font, paged jumps from cover, reflow, next/previous, empty and fallback`);
     }
+  } catch (error) {
+    if (page && !page.isClosed()) {
+      await page.screenshot({path:path.join(results, 'failure.png')}).catch(console.error);
+      await page.context().tracing.stop({path:path.join(results, 'failure-trace.zip')}).catch(console.error);
+    }
+    throw error;
   } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

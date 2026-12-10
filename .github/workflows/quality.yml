@@ -51,3 +51,56 @@ jobs:
 
       - name: Check repository diff
         run: git diff --check
+
+  reader-php:
+    name: Reader PHP (WP ${{ matrix.wordpress }}, PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - wordpress: '6.6'
+            php: '7.4'
+          - wordpress: '7.1.5'
+            php: '8.4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install test dependencies
+        run: npm ci --ignore-scripts
+      - name: Test imports and settings in disposable WordPress
+        run: npm run test:php
+        env:
+          KILKA_TEST_WP: ${{ matrix.wordpress }}
+          KILKA_TEST_PHP: ${{ matrix.php }}
+
+  reader-browser:
+    name: Reader browser regressions
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install test dependencies
+        run: npm ci --ignore-scripts
+      - name: Validate JavaScript syntax
+        run: git ls-files -z '*.js' '*.cjs' '*.mjs' | xargs -0 -n1 node --check
+      - name: Install Chromium
+        run: npx playwright install --with-deps --only-shell chromium
+      - name: Test contents and reading controls
+        run: npm run test:browser
+      - name: Upload browser diagnostics
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: reader-browser-results
+          path: test-results/reader/
+          if-no-files-found: ignore
+          retention-days: 7

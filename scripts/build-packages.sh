@@ -53,7 +53,7 @@ check_package_directory() {
 	local forbidden_path
 	local sensitive_path
 
-	for forbidden_dir in welcome .agents .codex; do
+	for forbidden_dir in welcome .agents .codex node_modules test-results; do
 		forbidden_path="$(find "${package_dir}" -type d -name "${forbidden_dir}" -print -quit)"
 		if [ -n "${forbidden_path}" ]; then
 			echo "Error: forbidden directory found in package: ${forbidden_path}" >&2
@@ -85,7 +85,7 @@ check_package_archive() {
 	local archive="$1"
 	local archive_file
 
-	if unzip -Z1 "${archive}" | rg -n -i '(^|/)(welcome|\.agents|\.codex)(/|$)'; then
+	if unzip -Z1 "${archive}" | rg -n -i '(^|/)(welcome|\.agents|\.codex|node_modules|test-results)(/|$)'; then
 		echo "Error: forbidden directory found in archive: ${archive}" >&2
 		return 1
 	fi
@@ -133,6 +133,10 @@ rsync -a \
 	--exclude "docs/" \
 	--exclude "plugins/" \
 	--exclude "scripts/" \
+	--exclude "node_modules/" \
+	--exclude "test-results/" \
+	--exclude "/package.json" \
+	--exclude "/package-lock.json" \
 	--exclude ".env" \
 	--exclude ".env.*" \
 	--exclude "*.sql" \
