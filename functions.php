@@ -9,7 +9,7 @@
 
 if ( ! defined( 'KILKA_VERSION' ) ) {
 	// Replace the version number of the theme on each release.
-	define( 'KILKA_VERSION', '1.3.0' );
+	define( 'KILKA_VERSION', '1.3.1' );
 }
 
 if ( ! function_exists( 'kilka_setup' ) ) :

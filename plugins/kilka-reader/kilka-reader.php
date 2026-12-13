@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Kilka Reader
  * Description: Portable reading pages with a related publication and optional text size controls.
- * Version: 0.1.0
+ * Version: 0.2.0
  * Author: Elvira (project owner)
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KILKA_READER_VERSION', '0.1.0' );
+define( 'KILKA_READER_VERSION', '0.2.0' );
 define( 'KILKA_READER_TEMPLATE', 'page-templates/reading.php' );
 require_once __DIR__ . '/languages.php';
 require_once __DIR__ . '/includes/intro.php';

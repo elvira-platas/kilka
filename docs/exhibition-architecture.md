@@ -1,6 +1,6 @@
 # Exhibitions
 
-This document describes Kilka Exhibitions 0.2.0 with Kilka 1.3.0.
+This document describes Kilka Exhibitions 0.2.0 with Kilka 1.3.1.
 Development takes place on `main`.
 
 ## Responsibilities

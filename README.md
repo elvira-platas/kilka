@@ -6,10 +6,10 @@ A WordPress theme for a blog, with three optional plugins.
 
 | Component | Version | Purpose |
 |---|---|---|
-| Kilka | 1.3.0 | Blog layouts, navigation, light and dark color schemes |
+| Kilka | 1.3.1 | Blog layouts, navigation, light and dark color schemes |
 | Kilka Second Blog | 1.0.0 | A separate blog with its own entries, taxonomies and typography |
 | Kilka Exhibitions | 0.2.0 | Sequences of images, text and pauses, with an information panel in Kilka |
-| Kilka Reader | 0.1.0 | Reading pages with contents, pagination, text settings and DOCX/TXT import |
+| Kilka Reader | 0.2.0 | Reading pages with contents, pagination, text settings and DOCX/TXT import |
 
 The theme works without the plugins. Each plugin is installed separately and
 can be used without the other plugins. Reader requires WordPress 6.6 or later
@@ -18,7 +18,7 @@ and PHP 7.4 or later; see each component's readme for its requirements.
 ## Installation
 
 Download the packages from [GitHub Releases](https://github.com/elvira-platas/kilka/releases).
-Release `v1.3.0` includes the versions listed above.
+Release `v1.3.1` includes the versions listed above.
 
 1. Install any plugins you need through **Plugins → Add New Plugin → Upload Plugin**.
 2. Install `kilka.zip` through **Appearance → Themes → Add New Theme → Upload Theme**.

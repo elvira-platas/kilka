@@ -5,7 +5,7 @@ Tags: custom-background, custom-logo, custom-menu, featured-images, threaded-com
 Requires at least: 5.7
 Tested up to: 6.7
 Requires PHP: 5.6
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,6 +30,10 @@ Code development: Code for this fork and its companion plugins was generated and
 3. Click Activate.
 
 == Changelog ==
+
+= 1.3.1 =
+* Updated the theme credits and documentation.
+* Paired the theme with the optional Kilka Reader 0.2.0 release. The theme layout is unchanged.
 
 = 1.3.0 =
 * Added light, dark, and automatic color schemes, including legacy post colors and local embedded posts.

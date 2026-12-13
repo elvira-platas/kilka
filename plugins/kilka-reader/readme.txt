@@ -4,7 +4,7 @@ Tags: reading, accessibility, pages
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -57,6 +57,12 @@ TXT uses the same upload form and limit. UTF-8 with or without a BOM is supporte
 Code for this plugin was generated and modified by OpenAI Codex, which was also used for code review, documentation and testing. Elvira is the project owner and maintainer: she sets requirements, evaluates results and decides what to publish. She does not write the code.
 
 == Changelog ==
+
+= 0.2.0 =
+* Start a touch swipe anywhere in the text or margins to turn a page.
+* Prevent accidental text selection and long-press menus on story text in paged mode on phones. Scrolling mode still allows selection.
+* Use smaller chapter headings that follow the author's capitalization and scale with the text.
+* Preserve literal HTML entities in DOCX imports and backslashes in introduction settings.
 
 = 0.1.0 =
 * Preserve existing Reading pages and offer a neutral theme fallback.

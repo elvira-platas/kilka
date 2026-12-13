@@ -1,7 +1,7 @@
 # Reading pages and Kilka Reader
 
 Reading documents are ordinary WordPress Pages using the **Reading** template.
-Their text stays in core blocks. The optional Kilka Reader 0.1.0 plugin adds
+Their text stays in core blocks. The optional Kilka Reader 0.2.0 plugin adds
 reading controls, an introduction screen and document import.
 
 ## Theme alone and plugin mode
