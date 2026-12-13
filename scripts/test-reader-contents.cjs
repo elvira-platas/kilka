@@ -2,14 +2,15 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const { chromium, devices } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const root = path.resolve(__dirname, '../plugins/kilka-reader/assets');
 const results = path.resolve(__dirname, '../test-results/reader');
 fs.mkdirSync(results, {recursive:true});
 const css = ['controls.css', 'pagination.css', 'colors.css', 'intro.css'].map(f => fs.readFileSync(path.join(root, f), 'utf8')).join('\n');
 const prose = '<p>' + 'Текст для проверки перехода к главе. '.repeat(60) + '</p>';
 function fixture(headings, cover) {
-  return `<!doctype html><html><head><meta charset="utf-8"><style>${css}
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>${css}
+    h2,h3 {text-transform:capitalize}
     .kilka-reader {max-width:700px;margin:auto} .kilka-reader-body {font:20px/1.7 serif}
     .kilka-reader-body h2,.kilka-reader-body h3 {margin:24px 0}
   </style></head><body class="kilka-reader-active"><main id="content" class="kilka-reading" tabindex="-1"><article>
@@ -20,6 +21,54 @@ function fixture(headings, cover) {
     <button class="kilka-reader-fullscreen" data-enter-label="Fullscreen" data-exit-label="Exit" hidden><svg width="24" height="24"><path></path></svg></button><p class="kilka-reader-fullscreen-status"></p><nav class="kilka-reader-contents" aria-label="Contents" hidden><h2>Contents</h2><ol></ol></nav>
   </div><nav class="kilka-reader-pages" hidden><button data-reader-turn="previous">Previous</button><span class="kilka-reader-page-number" data-label="Page %1$s of %2$s"></span><button data-reader-turn="next">Next</button></nav>
   ${cover ? '<section class="kilka-reader-intro">Cover</section>' : ''}<div class="kilka-reader-body">${headings ? '<h2 id="author-anchor">Одинаковая глава</h2>'+prose+'<h3>Часть <em>вторая</em></h3>'+prose+'<h2>Одинаковая глава</h2>'+prose+'<h2> &nbsp; </h2><h4>Не глава</h4><h2>&lt;script&gt; &amp; Текст</h2>'+prose : prose}</div></div></article></main></body></html>`;
+}
+async function checkTouchReader(page, phone) {
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.route('**/*', route => route.abort());
+  await page.setContent(fixture(true, false));
+  await page.addScriptTag({path:path.join(root,'pagination.js')});
+  await page.addScriptTag({path:path.join(root,'reader.js')});
+
+  async function checkSelection(disabled) {
+    const state = await page.locator('.kilka-reader-body p').first().evaluate(p => {
+      const blocked = type => !p.dispatchEvent(new Event(type, {bubbles:true, cancelable:true}));
+      return [getComputedStyle(p).userSelect === 'none', blocked('selectstart'), blocked('contextmenu')];
+    });
+    assert.deepEqual(state, [disabled, disabled, disabled]);
+  }
+  await checkSelection(phone);
+  const cdp = await page.context().newCDPSession(page);
+  const box = await page.locator('.kilka-reader-viewport').boundingBox();
+  const touch = (type, fraction) => cdp.send('Input.dispatchTouchEvent', {
+    type, touchPoints: fraction === undefined ? [] : [{
+      x:box.x + box.width * fraction, y:box.y + box.height / 2, id:1
+    }]
+  });
+  async function swipe(destination, expected, reverse = false) {
+    await touch('touchStart', 0.5);
+    // Slow down before lifting so Chromium can deliver the following tap.
+    for (let step = 1; step <= 12; step++) {
+      const progress = 1 - (1 - step / 12) ** 2;
+      await touch('touchMove', 0.5 + (destination - 0.5) * progress);
+    }
+    await page.waitForSelector('.kilka-reader-turn-stage');
+    if (reverse) await touch('touchMove', 0.5);
+    await touch('touchEnd');
+    await page.waitForSelector('.kilka-reader-turn-stage', {state:'detached'});
+    const number = await page.locator('.kilka-reader-page-number').textContent();
+    assert.equal(parseInt(number, 10), expected);
+  }
+  await swipe(0.15, 1, true);
+  await swipe(0.15, 2);
+  await swipe(0.85, 1);
+  await page.locator('.kilka-reader-settings-toggle').tap();
+  await page.locator('.kilka-reader-tabs button').nth(1).tap();
+  await page.locator('button[data-reader-mode="scroll"]').tap();
+  await checkSelection(false);
+  await page.locator('button[data-reader-mode="pages"]').tap();
+  await checkSelection(phone);
+  assert.deepEqual(errors, []);
 }
 (async () => {
   const browser = await chromium.launch({headless:true, executablePath:process.env.CHROME_PATH || undefined, args:['--no-sandbox']});
@@ -43,7 +92,19 @@ function fixture(headings, cover) {
         const tab = page.locator('.kilka-reader-tabs button').nth(index);
         if (await tab.count()) await tab.click();
       }
+      async function checkChapterType() {
+        const stats = await page.locator('.kilka-reader-body').evaluate(body => {
+          const size = el => parseFloat(getComputedStyle(el).fontSize);
+          const prose = size(body.querySelector('p'));
+          return ['h2','h3'].map(tag => {
+            const heading = body.querySelector(tag);
+            return [heading.innerText, Math.round(100 * size(heading) / prose)];
+          });
+        });
+        assert.deepEqual(stats, [['Одинаковая глава',120],['Часть вторая',110]]);
+      }
       await load(true);
+      await checkChapterType();
       await page.locator('.kilka-reader-settings-toggle').click();
       assert.equal(await page.locator('.kilka-reader-contents').isVisible(),true,'available in pages');
       await section(1);
@@ -67,6 +128,7 @@ function fixture(headings, cover) {
       await page.locator('.kilka-reader-settings-toggle').click();
       await section(1);
       await page.locator('[data-reader-size="increase"]').click();
+      await checkChapterType();
       await section(0);
       await page.locator('.kilka-reader-contents button').nth(1).focus();
       await page.keyboard.press('Enter');
@@ -160,6 +222,15 @@ function fixture(headings, cover) {
       await page.context().tracing.stop();
       await page.close();
       console.log(`PASS contents ${width}: chapter order, duplicates, text safety, focus, scroll, resize font, paged jumps from cover, reflow, next/previous, empty and fallback`);
+    }
+    for (const device of ['Pixel 5','iPad (gen 7)']) {
+      page = await browser.newPage({...devices[device], deviceScaleFactor:1});
+      await page.context().tracing.start({screenshots:true,snapshots:true,sources:true});
+      page.setDefaultTimeout(8000);
+      await checkTouchReader(page, device === 'Pixel 5');
+      await page.context().tracing.stop();
+      await page.close();
+      console.log(`PASS ${device}: center swipes, cancellation and selection in both reading modes`);
     }
   } catch (error) {
     if (page && !page.isClosed()) {

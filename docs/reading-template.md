@@ -30,9 +30,11 @@ returns to its continuous Reading template.
 5. Configure the optional introduction, preview and publish.
 
 The **Reading document** pattern provides byline, text and note groups. It is
-optional. Remove placeholders before publication and use H2/H3 for chapters;
-non-empty headings at these levels form the reader's Contents. The author is
-explicit content, not inferred from the WordPress account.
+optional. Remove placeholders before publication. Use H2 for chapters and H3
+for subsections. Non-empty headings at these levels form the reader's Contents.
+Reader preserves their capitalization and scales them with the text, using
+120% of the text size for H2 and 110% for H3. Enter the author's name in the
+document if you want to display it.
 
 Related-publication links accept public, non-password-protected blog entries.
 Invalid, private, draft or deleted targets are not exposed; Close reader falls
@@ -66,12 +68,16 @@ changes with text size and viewport dimensions; reflow preserves a text anchor.
 Printing restores continuous flow. Existing manual WordPress page breaks retain
 their page links.
 
-Turn pages with the icons, arrow keys, Page Up/Down or horizontal swipes.
-Dragging from a side gutter, arrow or text edge can hold, reverse or complete
-a turn. The animation is a flat slide; there is no 3D or animation selector.
-Temporary visual copies are inert, hidden from assistive technology and removed
-after the gesture. Reduced motion uses immediate page changes. Text selection
-remains available in the middle of the document.
+Swipe left to advance or right to go back. A swipe can start over the text
+or in either margin. With a mouse, drag from a side edge. You can hold the
+page in place or drag it back to cancel. The icons, arrow keys and Page Up/Down
+also turn pages. Page turns use a flat slide. Temporary visual copies are
+inert, hidden from assistive technology and removed after the gesture.
+Reduced motion uses immediate page changes.
+
+On phones in paginated mode, Reader disables selection and the long-press
+menu on story and cover text. Switch to scrolling mode to select text.
+Text selection remains available on tablets and computers.
 
 Fullscreen is offered only where the browser supports and permits it, and only
 starts after a user action. A rejected request leaves ordinary reading usable.

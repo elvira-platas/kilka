@@ -67,6 +67,18 @@
   background: var(--kilka-border-soft, #eeeeee);
   color: inherit;
 }
+
+/* Keep the author's casing and scale chapters with the story text. */
+.kilka-reader-body :is(h2, h3) {
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: normal;
+  text-transform: none;
+  text-wrap: balance;
+}
+.kilka-reader-body h2 { font-size: 1.2em; }
+.kilka-reader-body h3 { font-size: 1.1em; }
+
 /* Restrict alignment to prose: preserve headings, byline, captions and notes. */
 .kilka-reader[data-reader-align] .kilka-reader-body :is(p, li):not(.is-style-kilka-reading-byline):not(.is-style-kilka-reading-note *):not(figcaption *) {
   text-align: left;

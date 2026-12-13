@@ -38,6 +38,8 @@
 @media screen {
   body.kilka-reader-active main#content.kilka-reading[data-reader-mode="pages"] {
     overflow: hidden;
+    /* Include the margins without reserving pinch or vertical gestures. */
+    touch-action: pan-y pinch-zoom;
     padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
   }
   [data-reader-mode="pages"] .kilka-reader-viewport {
@@ -55,6 +57,18 @@
   [data-reader-mode="pages"] .kilka-reader-viewport[data-reader-dragging] {
     cursor: grabbing;
     user-select: none;
+  }
+  [data-reader-no-select] :is(.kilka-reader-body, .kilka-reader-intro__copy) {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  [data-reader-no-select] .kilka-reader-body :is(a, button, input, textarea, select, summary, [role="button"], [contenteditable], img, audio, video) {
+    -webkit-touch-callout: default;
+  }
+  [data-reader-no-select] .kilka-reader-body :is(input, textarea, [contenteditable]) {
+    -webkit-user-select: text;
+    user-select: text;
   }
   [data-reader-mode="pages"] .kilka-reader-body {
     height: var(--reader-page-height);

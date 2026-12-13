@@ -57,7 +57,7 @@
       }
     }
     function cancelTurn(commit) {
-      var target = turnTarget;
+      var target = drag ? null : turnTarget;
       turnTarget = null;
       turnSerial++;
       cancelAnimationFrame(turnFrame);
@@ -155,6 +155,7 @@
     }
 
     function settleSlide(from, destination, pointerY, commit) {
+      if (!commit) turnTarget = null;
       var serial = ++turnSerial;
       var start = null;
       var duration = 110 + Math.abs(destination - from) * 230;
@@ -295,6 +296,9 @@
       if (enabled && heading && !body.contains(heading)) { heading.before(headingMarker); body.prepend(heading); }
       if (!enabled && !intro && headingMarker.isConnected) { headingMarker.replaceWith(heading); }
       surface.dataset.readerMode = enabled ? 'pages' : 'scroll';
+      // Use the same phone test as the cover control, including landscape.
+      reader.toggleAttribute('data-reader-no-select', enabled &&
+        window.matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600);
       nav.hidden = !enabled;
       effectState();
       mode.querySelectorAll('button[data-reader-mode]').forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.readerMode === 'pages') === enabled)); });
@@ -329,29 +333,50 @@
       if (!delta) return;
       e.preventDefault(); turn(delta);
     });
+    function preventTextPress(e) {
+      if (!reader.hasAttribute('data-reader-no-select')) return;
+      var target = e.target.nodeType === 1 ? e.target : e.target.parentElement;
+      if (!target || !target.closest('.kilka-reader-body, .kilka-reader-intro__copy') ||
+          target.closest(interactive + ', img, audio, video')) return;
+      e.preventDefault();
+    }
+    reader.addEventListener('selectstart', preventTextPress);
+    reader.addEventListener('contextmenu', preventTextPress);
+    function swipeArea(target) {
+      return surface.contains(target) && !target.closest(interactive) &&
+        !target.closest('.kilka-reader-toolbar, .kilka-reader-dock, .kilka-reader-pages') &&
+        !selected() && (!window.visualViewport || window.visualViewport.scale <= 1.01);
+    }
+    function claimDrag(e) {
+      clearTimeout(clickTimer);
+      suppressClick = true;
+      try { surface.setPointerCapture(e.pointerId); } catch (error) {}
+      (page === -1 ? intro : viewport).setAttribute('data-reader-dragging', '');
+      e.preventDefault();
+    }
     document.addEventListener('pointerdown', function (e) {
       if (e.isPrimary === false) { if (drag) cancelTurn(false); return; }
       var turnControl = e.target.closest('[data-reader-turn]');
       if (!enabled || !animated || reduced.matches || (e.target.closest(interactive) && !turnControl)) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
+      var isTouch = e.pointerType === 'touch';
+      var finger = isTouch && !turnControl;
+      if (finger && !swipeArea(e.target)) return;
+      if (turnStage) cancelTurn(true);
       var box = (page === -1 ? intro : viewport).getBoundingClientRect();
-      if (e.clientY < box.top || e.clientY > box.bottom) return;
+      if (!isTouch && (e.clientY < box.top || e.clientY > box.bottom)) return;
       var x = e.clientX - box.left;
-      var edgeZone = e.pointerType === 'touch' ? Math.min(96, Math.round(box.width * 0.28)) : 64;
+      var pending = !turnControl && (finger || page === -1);
       var delta = turnControl
         ? (turnControl.dataset.readerTurn === 'next' ? 1 : -1)
-        : (x >= box.width - edgeZone ? 1 : (x <= edgeZone ? -1 : 0));
-      var introDrag = page === -1 && !turnControl;
-      if ((!delta && !introDrag) || (!introDrag && delta < 0 && page === firstPage) || (!introDrag && delta > 0 && page >= count - 1)) return;
-      cancelTurn(true);
-      if (!introDrag && !startSlide(delta)) return;
+        : (x >= box.width - 64 ? 1 : (x <= 64 ? -1 : 0));
+      if (!pending && (!delta || !startSlide(delta))) return;
+      drag = {id: e.pointerId, delta: pending ? 0 : delta, pending: pending, finger: finger, startX: e.clientX, startY: e.clientY, lastX: e.clientX, lastTime: performance.now(), velocity: 0, progress: 0, top: box.top, y: e.clientY - box.top, control: !!turnControl, moved: false};
+      // A tap or long press still belongs to the browser until intent is clear.
+      if (finger) return;
       var selection = getSelection();
       if (selection) selection.removeAllRanges();
-      drag = {id: e.pointerId, delta: introDrag ? 0 : delta, pending: introDrag, startX: e.clientX, startY: e.clientY, lastX: e.clientX, lastTime: performance.now(), velocity: 0, progress: 0, top: box.top, y: e.clientY - box.top, control: !!turnControl, moved: false};
-      suppressClick = true;
-      try { surface.setPointerCapture(e.pointerId); } catch (error) {}
-      viewport.setAttribute('data-reader-dragging', '');
-      e.preventDefault();
+      claimDrag(e);
     });
     document.addEventListener('pointermove', function (e) {
       if (!drag || e.pointerId !== drag.id) return;
@@ -359,16 +384,19 @@
       if (drag.pending) {
         var dx = e.clientX - drag.startX, dy = e.clientY - drag.startY;
         if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
-        if (Math.abs(dy) > Math.abs(dx) * 1.15) { drag.blocked = true; return; }
-        drag.pending = false;
-        drag.delta = dx < 0 ? 1 : -1;
-        if ((drag.delta < 0 && page === firstPage) || (drag.delta > 0 && page >= count - 1) || !startSlide(drag.delta)) {
-          drag.blocked = true;
+        if (Math.abs(dx) < Math.abs(dy) * 1.3 ||
+            (drag.finger && (now - drag.lastTime >= 420 || selected()))) {
+          cancelTurn(false);
           return;
         }
-        intro.setAttribute('data-reader-dragging', '');
+        drag.pending = false;
+        drag.delta = dx < 0 ? 1 : -1;
+        if (!startSlide(drag.delta)) {
+          cancelTurn(false);
+          return;
+        }
+        if (drag.finger) claimDrag(e);
       }
-      if (drag.blocked) return;
       var distance = drag.delta > 0 ? drag.startX - e.clientX : e.clientX - drag.startX;
       var progress = Math.max(0, Math.min(1, distance / Math.max(1, turnTravel * 0.82)));
       drag.velocity = (progress - drag.progress) / Math.max(1, now - drag.lastTime);
@@ -378,7 +406,7 @@
       drag.lastTime = now;
       drag.y = e.clientY - drag.top;
       // Keep only the latest input; never queue a render for every pointer event.
-      // Geometry is captured on pointerdown to avoid layout reads after writes.
+      // The slide geometry is already known when the drag starts.
       if (dragFrame === null) dragFrame = requestAnimationFrame(function () {
         dragFrame = null;
         if (drag) setSlide(drag.progress, drag.y);
@@ -389,10 +417,8 @@
       if (!drag || e.pointerId !== drag.id) return;
       var state = drag;
       cancelDragFrame();
-      if (state.blocked || state.pending || !turnStage) {
-        drag = null;
-        if (surface.hasPointerCapture(e.pointerId)) surface.releasePointerCapture(e.pointerId);
-        clearClickSuppression();
+      if (state.pending || !turnStage) {
+        cancelTurn(false);
         return;
       }
       // Flush the final position before settling; no stale drag frame can follow it.
@@ -400,7 +426,15 @@
       drag = null;
       if (surface.hasPointerCapture(e.pointerId)) surface.releasePointerCapture(e.pointerId);
       var freshFlick = performance.now() - state.lastTime < 120 && state.velocity > 0.0012;
-      var commit = !cancelled && ((state.control && !state.moved) || state.progress >= 0.46 || freshFlick);
+      var commit = (state.control && !state.moved) || state.progress >= 0.46 || freshFlick;
+      if (state.finger) {
+        // A swipe starting in the middle has less runway than an edge drag.
+        var room = state.delta > 0 ? state.startX : turnWidth - state.startX;
+        var distance = (state.startX - state.lastX) * state.delta;
+        var threshold = Math.max(32, Math.min(96, turnTravel * 0.26, room * 0.5));
+        commit = distance >= threshold || (distance >= 24 && freshFlick);
+      }
+      commit = commit && !cancelled;
       settleSlide(state.progress, commit ? 1 : 0, state.y, commit);
       clearClickSuppression();
       e.preventDefault();
@@ -408,7 +442,8 @@
     document.addEventListener('pointerup', function (e) { releaseDrag(e, false); });
     document.addEventListener('pointercancel', function (e) { releaseDrag(e, true); });
     surface.addEventListener('lostpointercapture', function (e) {
-      if (drag && drag.id === e.pointerId) cancelTurn(false);
+      // Touch capture transfers from the original text node to the surface.
+      if (e.target === surface && drag && drag.id === e.pointerId) cancelTurn(false);
     });
     window.addEventListener('blur', function () { if (drag) cancelTurn(false); });
     document.addEventListener('click', function (e) {
@@ -417,12 +452,12 @@
       e.stopImmediatePropagation();
     }, true);
     var touch = null;
-    reader.addEventListener('touchstart', function (e) {
-      touch = (!animated || reduced.matches) && enabled && e.touches.length === 1 && !selected() && !e.target.closest(interactive)
+    surface.addEventListener('touchstart', function (e) {
+      touch = (!animated || reduced.matches) && enabled && e.touches.length === 1 && swipeArea(e.target)
         ? {x: e.touches[0].clientX, y: e.touches[0].clientY, time: Date.now()} : null;
     }, {passive: true});
-    reader.addEventListener('touchcancel', function () { touch = null; }, {passive: true});
-    reader.addEventListener('touchend', function (e) {
+    surface.addEventListener('touchcancel', function () { touch = null; }, {passive: true});
+    surface.addEventListener('touchend', function (e) {
       if (!touch || e.touches.length || selected()) { touch = null; return; }
       var dx = e.changedTouches[0].clientX - touch.x, dy = e.changedTouches[0].clientY - touch.y;
       if (Date.now() - touch.time < 800 && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {

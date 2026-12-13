@@ -26,7 +26,9 @@ Reading features:
 
 The reading view omits the site header and footer. Close reader links to a related public publication or the home page. Private, draft and password-protected targets are not exposed. Contents and Reading settings use separate keyboard-accessible tabs when chapters exist.
 
-Turn pages with icons, arrow or Page Up/Down keys, horizontal swipes or a drag from a side edge. Page turns use a flat slide; reduced motion uses immediate changes. Text size and viewport changes recalculate pages while retaining a text anchor. In fullscreen, tapping text or pressing Tab reveals the hidden controls. Leaving fullscreen restores the control strip. Without JavaScript, the complete document and exit remain available in scrolling mode. EPUB export is not included.
+Swipe left or right from anywhere in the text or margins. With a mouse, drag from a side edge. You can also use the icons, arrow keys or Page Up/Down. Page turns use a flat slide. Reduced motion uses immediate changes. On phones, switch to scrolling mode to select text or use the long-press menu on story text.
+
+Chapter headings keep the author's capitalization and scale with the text. Text size and viewport changes recalculate pages while retaining a text anchor. In fullscreen, tapping text or pressing Tab reveals the hidden controls. Leaving fullscreen restores the control strip. Without JavaScript, the complete document and exit remain available in scrolling mode. EPUB export is not included.
 
 The optional Introduction — Space screen sits before the story and is excluded from its page count. It has separate settings for text, fonts, image and composition, including phone-specific image and title options. Playfair Display, Cormorant Garamond, Montserrat and Ruslan Display are bundled locally with their licenses. The introduction is disabled by default and remains above the story in scrolling mode.
 
