@@ -1,0 +1,46 @@
+.ka-admin { max-width: 1060px; }
+.ka-admin [hidden] { display: none !important; }
+.ka-admin .nav-tab-wrapper { margin-bottom: 20px; }
+.ka-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ka-heading { margin-bottom: 15px; }
+.ka-heading h2 { margin: 0; font-size: 20px; line-height: 1.4; }
+.ka-heading span, .ka-record strong { font-size: 13px; color: #385347; }
+.ka-panel, .ka-record { padding: 20px; background: #fff; border: 1px solid #c3c4c7; margin: 0 0 16px; }
+.ka-panel h2 { margin: 0 0 16px; font-size: 15px; }
+.ka-panel p:last-child { margin-bottom: 0; }
+.ka-record { display: grid; grid-template-columns: 62px minmax(0, 1fr) 165px minmax(195px,auto); gap: 18px; align-items: center; margin-bottom: 8px; padding: 14px 18px; }
+.ka-thumb { width: 62px; height: 72px; background: #f0f0f1; display: grid; place-items: center; color: #787c82; }
+.ka-thumb img { width: 100%; height: 72px; object-fit: cover; }
+.ka-title { text-decoration: none; font-weight: 600; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
+.ka-admin .description { font-size: 13px; line-height: 1.5; color: #50575e; }
+.ka-admin .ka-exhibitions-url { margin: -8px 0 16px; overflow-wrap: anywhere; }
+.ka-layout, .ka-two { display: grid; grid-template-columns: minmax(0,1fr) 284px; gap: 16px; }
+.ka-two { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.ka-field, .ka-check { display: block; margin-bottom: 16px; }
+.ka-check { line-height: 1.6; }
+.ka-field span, .ka-media strong { font-weight: 600; display: block; margin-bottom: 6px; }
+.ka-field input, .ka-field select, .ka-field textarea { width: 100%; max-width: 620px; margin: 0; }
+.ka-field textarea { line-height: 1.6; resize: vertical; }
+.ka-panel:has(.ka-position) textarea[name=note] { min-height: 10em; }
+.ka-position legend { font-weight: 600; padding: 0; margin-bottom: 8px; }
+.ka-position .ka-row { column-gap: 24px; }
+.ka-position .description { margin-top: 8px; }
+.ka-media { margin-top: 14px; }
+.ka-panel > .ka-media:first-child { margin: 0; }
+.ka-media a { display: block; margin: 14px 0; overflow-wrap: anywhere; }
+.ka-media img { display: block; max-width: 100%; max-height: 180px; }
+.ka-media [disabled] { display: none; }
+.ka-publish { display: grid; gap: 10px; }
+.ka-publish h2 { margin-bottom: 4px; }
+.ka-publish p { margin: 4px 0; }
+#ka-contents .ka-field { flex: 1; min-width: 145px; margin-bottom: 0; }
+#ka-contents .ka-field span { position: absolute; clip-path: inset(100%); }
+#ka-progress { color: #216339; }
+#ka-progress.is-error { color: #b32d2e; }
+@media (max-width: 960px) {
+	.ka-layout, .ka-two { grid-template-columns: minmax(0,1fr); gap: 0; }
+	.ka-record { grid-template-columns: 62px minmax(0,1fr); gap: 7px 14px; }
+	.ka-record > :nth-child(n+3) { grid-column: 2; }
+	.ka-heading h2 { width: 100%; }
+	.ka-admin .nav-tab { font-size: 13px; padding: 6px; margin-left: 2px; }
+}

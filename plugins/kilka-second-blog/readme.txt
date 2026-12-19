@@ -61,6 +61,7 @@ It also provides contextual helpers used by the theme:
 1. Upload the `kilka-second-blog` folder to `/wp-content/plugins/` or install from the Plugins screen.
 2. Activate the plugin through the "Plugins" screen in WordPress.
 3. Go to `Settings -> Reading` and adjust the Second Blog slug if needed.
+4. To include Second Blog in the primary menu, open Appearance > Customize > Menus and add the Second Blog archive. Choose its label and position there. If you relied on the automatic link in an earlier version, add this item once. Existing WordPress menu items are preserved.
 
 == Frequently Asked Questions ==
 

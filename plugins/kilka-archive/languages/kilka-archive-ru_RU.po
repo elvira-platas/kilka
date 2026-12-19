@@ -1,0 +1,385 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Kilka Archive 0.1.0\n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: 2026-12-19 03:46+0400\n"
+"Last-Translator: Kilka\n"
+"Language-Team: Russian\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Above the scroll"
+msgstr "Сверху"
+
+msgid "Add story"
+msgstr "Добавить рассказ"
+
+msgid "Added to Media. Preview and save the draft."
+msgstr "Снимок добавлен в медиатеку. Проверьте его в предпросмотре и сохраните черновик."
+
+msgid "Also capture the phone layout"
+msgstr "Отдельно снять версию для телефона"
+
+msgid "An archive page already exists. Select it in the list."
+msgstr "Страница archive уже существует. Выберите её из списка."
+
+msgid "Archive"
+msgstr "Архив"
+
+msgid "Archive entry"
+msgstr "Карточка в архиве"
+
+msgid "Archive page"
+msgstr "Страница архива"
+
+msgid "Archive sections"
+msgstr "Разделы архива"
+
+msgid "Archive settings"
+msgstr "Настройки архива"
+
+msgid "Back to contents"
+msgstr "К оглавлению"
+
+msgid "Cancel closing"
+msgstr "Отменить закрытие"
+
+msgid "Capture failed. Check the exhibition and its images, or choose a prepared scroll."
+msgstr "Снимок не получился. Проверьте выставку и загрузку фотографий или выберите готовый свиток."
+
+msgid "Capture the saved exhibition without site controls. The first image becomes the cover if none is selected."
+msgstr "Снимок сохранённой выставки без кнопок сайта. Если обложка не выбрана, для неё возьмём первую работу."
+
+msgid "Check publication"
+msgstr "Проверьте публикацию"
+
+msgid "Check the capture size and image format."
+msgstr "Проверьте размер и формат снимка."
+
+msgid "Check the dates. The last day cannot precede the first."
+msgstr "Проверьте даты. Последний день показа не может быть раньше первого."
+
+msgid "Choose a public story in Reader."
+msgstr "Выберите опубликованный рассказ в читалке."
+
+msgid "Choose a published archive page."
+msgstr "Выберите отдельную опубликованную страницу для архива."
+
+msgid "Choose a published exhibition."
+msgstr "Выберите опубликованную выставку."
+
+msgid "Choose a story"
+msgstr "Выбрать рассказ"
+
+msgid "Close now"
+msgstr "Закрыть сейчас"
+
+msgid "Closing scheduled."
+msgstr "Закрытие запланировано."
+
+msgid "Closure paused. Prepare the scroll again."
+msgstr "Закрытие приостановлено. Подготовьте свиток заново."
+
+msgid "Collection"
+msgstr "Сборник"
+
+msgid "Contents"
+msgstr "Оглавление"
+
+msgid "Could not save the entry."
+msgstr "Не удалось сохранить публикацию."
+
+msgid "Cover"
+msgstr "Обложка"
+
+msgid "Create /archive/ if no page is selected"
+msgstr "Создать страницу /archive/, если ничего не выбрано"
+
+msgid "Create collection"
+msgstr "Создать сборник"
+
+msgid "Current exhibition"
+msgstr "Текущая выставка"
+
+msgid "Discard draft"
+msgstr "Отменить правки"
+
+msgid "Discard unpublished changes?"
+msgstr "Удалить неопубликованные изменения?"
+
+msgid "Down"
+msgstr "Ниже"
+
+msgid "Download"
+msgstr "Скачать"
+
+msgid "Download file (PDF or EPUB)"
+msgstr "Файл для скачивания (PDF или EPUB)"
+
+msgid "Draft"
+msgstr "Черновик"
+
+msgid "Draft discarded."
+msgstr "Правки отменены."
+
+msgid "Edit"
+msgstr "Редактировать"
+
+msgid "Edition section"
+msgstr "Раздел выпусков"
+
+msgid "Editions and stories"
+msgstr "Выпуски и рассказы"
+
+msgid "Enter a collection title."
+msgstr "Укажите название сборника."
+
+msgid "Exhibition description"
+msgstr "Описание выставки"
+
+msgid "Exhibition scroll"
+msgstr "Свиток выставки"
+
+msgid "Exhibition section"
+msgstr "Раздел выставок"
+
+msgid "Exhibitions"
+msgstr "Выставки"
+
+msgid "First day"
+msgstr "Первый день показа"
+
+msgid "Has a draft"
+msgstr "Есть черновик"
+
+msgid "Headings and links"
+msgstr "Заголовки и ссылки"
+
+msgid "Image description for screen readers"
+msgstr "Описание свитка для экранных дикторов"
+
+msgid "In archive"
+msgstr "В архиве"
+
+msgid "Interface language"
+msgstr "Язык архива"
+
+msgid "Landscape on desktop, square on phones."
+msgstr "На компьютере горизонтальная, на телефоне квадратная."
+
+msgid "Last day"
+msgstr "Последний день"
+
+msgid "Last day, inclusive"
+msgstr "Последний день включительно"
+
+msgid "Leave empty to hide the download link."
+msgstr "Оставьте пустым, чтобы скрыть ссылку для скачивания."
+
+msgid "Left of the scroll"
+msgstr "Слева"
+
+msgid "Link after an exhibition"
+msgstr "Ссылка в конце выставки"
+
+msgid "Link to past exhibitions at the end of an open exhibition"
+msgstr "Ссылка на предыдущие выставки в конце открытой экспозиции"
+
+msgid "Main scroll"
+msgstr "Основной свиток"
+
+msgid "Media Library"
+msgstr "Медиатека"
+
+msgid "New Year editions"
+msgstr "Новогодние выпуски"
+
+msgid "New collection title"
+msgstr "Название нового сборника"
+
+msgid "New exhibition"
+msgstr "Создать выставку"
+
+msgid "No entries yet."
+msgstr "Здесь пока нет публикаций."
+
+msgid "On narrow screens the title, dates and description always appear above the scroll."
+msgstr "На узких экранах название, даты и описание всегда располагаются над свитком."
+
+msgid "One story from Reader"
+msgstr "Один рассказ из читалки"
+
+msgid "Open"
+msgstr "Открыта"
+
+msgid "Or select an image up to 1200 px wide. One scroll works on all screens."
+msgstr "Можно выбрать готовый снимок шириной до 1200 пикселей. Если мобильного нет, основной свиток виден на всех экранах."
+
+msgid "Original in WordPress"
+msgstr "Исходная запись в WordPress"
+
+msgid "Page and navigation"
+msgstr "Страница и навигация"
+
+msgid "Past exhibitions"
+msgstr "Прошедшие выставки"
+
+msgid "Phone"
+msgstr "Телефон"
+
+msgid "Portrait on desktop, square on phones."
+msgstr "На компьютере вертикальная, на телефоне квадратная."
+
+msgid "Prepare a scroll before closing the exhibition."
+msgstr "До закрытия подготовьте свиток. Выставка осталась открытой."
+
+msgid "Prepare scroll"
+msgstr "Подготовить свиток"
+
+msgid "Prepare the scroll while the exhibition is open. Its address will stay the same."
+msgstr "Подготовьте свиток, пока выставка открыта. После закрытия адрес останется прежним."
+
+msgid "Preparing the scroll. Keep this tab open."
+msgstr "Готовлю свиток. Оставьте вкладку открытой."
+
+msgid "Private preview"
+msgstr "Предпросмотр для администратора"
+
+msgid "Publication"
+msgstr "Публикация"
+
+msgid "Publication date"
+msgstr "Дата выпуска"
+
+msgid "Publish in archive"
+msgstr "Опубликовать в архиве"
+
+msgid "Publish the exhibition first."
+msgstr "Сначала опубликуйте выставку."
+
+msgid "Published in the archive."
+msgstr "Опубликовано в архиве."
+
+msgid "Ready to edit."
+msgstr "Можно заполнить карточку."
+
+msgid "Remove"
+msgstr "Убрать"
+
+msgid "Remove from archive"
+msgstr "Убрать из архива"
+
+msgid "Removed from the archive. Draft kept."
+msgstr "Публикация отменена. Черновик сохранён."
+
+msgid "Reopen exhibition"
+msgstr "Снова открыть выставку"
+
+msgid "Replace the exhibition with the scroll now?"
+msgstr "Заменить выставку свитком прямо сейчас?"
+
+msgid "Save and preview"
+msgstr "Сохранить и посмотреть"
+
+msgid "Save and preview in list"
+msgstr "Сохранить и увидеть в списке"
+
+msgid "Save draft"
+msgstr "Сохранить черновик"
+
+msgid "Save settings"
+msgstr "Сохранить настройки"
+
+msgid "Save the exhibition first and reload the page."
+msgstr "Сохраните выставку и обновите страницу."
+
+msgid "Saved."
+msgstr "Сохранено."
+
+msgid "Schedule closing"
+msgstr "Назначить закрытие"
+
+msgid "Select a PDF or EPUB."
+msgstr "Выберите PDF или EPUB."
+
+msgid "Select a cover."
+msgstr "Выберите обложку."
+
+msgid "Select the archive page in Settings first."
+msgstr "Сначала выберите страницу архива в настройках."
+
+msgid "Select today or a future date for the last day."
+msgstr "Последним днём показа должен быть сегодняшний день или более поздняя дата."
+
+msgid "Set up an archive page first."
+msgstr "Сначала настройте страницу архива."
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Short note"
+msgstr "Короткая заметка"
+
+msgid "Show editions first"
+msgstr "Сначала показывать выпуски"
+
+msgid "Story"
+msgstr "Рассказ"
+
+msgid "Text position"
+msgstr "Расположение текста"
+
+msgid "The archive replaces the exhibition after the last day in the site time zone."
+msgstr "Архив заменит выставку после последнего дня показа по времени сайта."
+
+msgid "The exhibition has changed. Capture it again."
+msgstr "Экспозиция изменилась. Повторите съёмку."
+
+msgid "The scroll is too large. Choose a reduced file."
+msgstr "Свиток слишком большой. Выберите уменьшенный файл."
+
+msgid "The story is not public."
+msgstr "Рассказ недоступен для чтения."
+
+msgid "There is no original exhibition to restore."
+msgstr "Нет исходной экспозиции для повторного показа."
+
+msgid "This entry cannot be edited."
+msgstr "Эту запись нельзя редактировать в архиве."
+
+msgid "Title in archive"
+msgstr "Название в архиве"
+
+msgid "Unavailable"
+msgstr "Недоступно"
+
+msgid "Unknown action."
+msgstr "Неизвестное действие."
+
+msgid "Up"
+msgstr "Выше"
+
+msgid "Update in archive"
+msgstr "Обновить в архиве"
+
+#. translators: %s is the shared URL for exhibitions.
+#, php-format
+msgid "Use %s for the Exhibitions menu link. Between shows it opens the archive."
+msgstr "Для пункта «Выставки» в меню сайта используйте адрес %s. Между показами он ведёт в архив."
+
+msgid "Use a reduced scroll up to 1200 pixels wide."
+msgstr "Выберите уменьшенный свиток шириной до 1200 пикселей."
+
+msgid "Use only published, unprotected Reader pages in the contents."
+msgstr "В оглавлении нужен хотя бы один рассказ. Все рассказы должны быть опубликованы и открыты в читалке."
+
+msgid "View"
+msgstr "На сайте"
+
+msgid "View archive"
+msgstr "Посмотреть архив"
+
+msgid "WordPress default"
+msgstr "Как в WordPress"

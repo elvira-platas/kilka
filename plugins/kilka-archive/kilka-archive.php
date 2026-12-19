@@ -1,0 +1,44 @@
+<?php
+/**
+ * Plugin Name: Kilka Archive
+ * Description: Curate past exhibitions, reader stories and collections on a single WordPress page.
+ * Version: 0.1.0
+ * Requires at least: 6.6
+ * Requires PHP: 8.0
+ * License: GPL-2.0-or-later
+ * Text Domain: kilka-archive
+ * Domain Path: /languages
+ */
+namespace Kilka\Archive;
+
+defined( 'ABSPATH' ) || exit;
+
+const VERSION  = '0.1.0';
+const SETTINGS = 'kilka_archive_settings';
+const RELEASE  = '_kilka_archive_release';
+const WORKING  = '_kilka_archive_working';
+const SHOW     = 'kilka_exhibition';
+const INDEX    = 'kilka-archive';
+const PATH     = __DIR__ . '/';
+
+require_once PATH . 'includes/catalogue.php';
+require_once PATH . 'includes/frontend.php';
+if ( is_admin() ) {
+	require_once PATH . 'includes/admin.php';
+	require_once PATH . 'includes/actions.php';
+}
+
+function asset( $file ) {
+	return plugins_url( 'assets/' . $file, __FILE__ );
+}
+
+function version( $file ) {
+	return VERSION . '.' . filemtime( PATH . 'assets/' . $file );
+}
+
+add_action( 'init', static function () {
+	$language = get_option( SETTINGS, array() )['language'] ?? '';
+	if ( 'ru' === $language || ( ! $language && str_starts_with( determine_locale(), 'ru' ) ) ) {
+		load_textdomain( 'kilka-archive', PATH . 'languages/kilka-archive-ru_RU.mo' );
+	}
+}, 1 );
