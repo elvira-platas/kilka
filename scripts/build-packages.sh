@@ -10,6 +10,7 @@ PLUGIN_SLUGS=(
 	"kilka-second-blog"
 	"kilka-exhibitions"
 	"kilka-reader"
+	"kilka-archive"
 )
 
 THEME_STAGING_DIR="${BUILD_DIR}/${THEME_SLUG}"

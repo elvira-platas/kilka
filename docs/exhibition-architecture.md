@@ -1,14 +1,16 @@
 # Exhibitions
 
-This document describes Kilka Exhibitions 0.2.0 with Kilka 1.3.1.
+This document describes Kilka Exhibitions 0.2.0 with Kilka 1.4.0.
 Development takes place on `main`.
 
 ## Responsibilities
 
 The plugin registers the `kilka_exhibition` post type, metadata and editor
 blocks. It owns the saved content, structural styles and helpers for captions
-and credits. It has no public archive; link to individual exhibitions from
-pages or navigation.
+and credits. Link directly to an exhibition to keep its URL after closing.
+The optional [Archive plugin](../plugins/kilka-archive/readme.txt) can show
+a reduced scroll there. Its shared exhibitions address opens the current
+show or the archive between shows.
 
 The theme supplies `single-kilka_exhibition.php`, the shared site header and
 footer, image shadows and the information panel. It omits ordinary post
@@ -21,7 +23,7 @@ and structural styles; another theme does not automatically receive Kilka's
 information dialog or full exhibition presentation.
 
 Install `kilka-exhibitions.zip` separately from `kilka.zip`. See
-[release packaging](github-release-plan.md) for all four project packages.
+[release packaging](github-release-plan.md) for all five project packages.
 
 ## Content model
 

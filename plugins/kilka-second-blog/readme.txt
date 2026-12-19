@@ -4,7 +4,7 @@ Tags: custom post type, taxonomy, blog
 Requires at least: 5.7
 Tested up to: 6.7
 Requires PHP: 5.6
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -79,12 +79,18 @@ Yes. The CPT and taxonomies are stored by this plugin, so content stays availabl
 
 == Changelog ==
 
+= 1.1.0 =
+* Removed the automatic Second Blog link from the primary menu. Saved menu items and contextual search are preserved.
+
 = 1.0.0 =
 * Initial public release as a companion plugin.
 * Registers `world_note` CPT and related taxonomies.
 * Adds contextual helper functions used by the Kilka theme.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+If your menu relied on the automatic link, add Second Blog Archives to the primary menu in WordPress.
 
 = 1.0.0 =
 Initial release.

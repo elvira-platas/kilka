@@ -5,7 +5,7 @@ Tags: custom-background, custom-logo, custom-menu, featured-images, threaded-com
 Requires at least: 5.7
 Tested up to: 6.7
 Requires PHP: 5.6
-Stable tag: 1.3.1
+Stable tag: 1.4.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,6 +13,7 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Kilka is a WordPress blog theme maintained as a fork.
 Based on the original theme by Asha Themes, it provides blog layouts, responsive navigation, light and dark color schemes, and templates for the optional Second Blog, Exhibitions and Reader plugins. The plugins are installed separately.
+The optional Kilka Archive plugin presents past exhibitions and story collections on a dedicated page.
 
 == Attribution ==
 
@@ -30,6 +31,10 @@ Code development: Code for this fork and its companion plugins was generated and
 3. Click Activate.
 
 == Changelog ==
+
+= 1.4.0 =
+* Added Kilka Archive 0.1.0 to the collection as a separate plugin.
+* Paired the theme with Second Blog 1.1.0. Manage section links in the WordPress primary menu.
 
 = 1.3.1 =
 * Updated the theme credits and documentation.

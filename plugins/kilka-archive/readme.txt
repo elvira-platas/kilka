@@ -1,4 +1,6 @@
 === Kilka Archive ===
+Contributors: elvira-platas
+Tags: exhibitions, archives, reading
 Requires at least: 6.6
 Requires PHP: 8.0
 Stable tag: 0.1.0
@@ -32,4 +34,8 @@ Closing changes the presentation at the existing exhibition URL. Original conten
 == Changelog ==
 
 = 0.1.0 =
-* Initial version for review.
+* First release with exhibition scrolls, scheduled closing, stories and collections.
+
+== Credits ==
+
+OpenAI Codex generated and tested the code. Elvira is the project owner and maintainer. She sets requirements, evaluates results and decides what to publish. She does not write the code.

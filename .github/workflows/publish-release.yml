@@ -48,21 +48,30 @@ jobs:
           RELEASE_TAG: ${{ inputs.tag }}
         run: |
           cd dist
-          sha256sum kilka.zip kilka-second-blog.zip kilka-exhibitions.zip kilka-reader.zip > SHA256SUMS
+          sha256sum kilka.zip kilka-second-blog.zip kilka-exhibitions.zip kilka-reader.zip kilka-archive.zip > SHA256SUMS
           sha256sum --check SHA256SUMS
           cd ..
           python3 - <<'PY'
           import os, pathlib, re, subprocess
-          components = [('Kilka', 'style.css'), ('Second Blog', 'plugins/kilka-second-blog/kilka-second-blog.php'), ('Exhibitions', 'plugins/kilka-exhibitions/kilka-exhibitions.php'), ('Reader', 'plugins/kilka-reader/kilka-reader.php')]
+          components = [
+              ('Kilka', 'style.css'),
+              ('Second Blog', 'plugins/kilka-second-blog/kilka-second-blog.php'),
+              ('Exhibitions', 'plugins/kilka-exhibitions/kilka-exhibitions.php'),
+              ('Reader', 'plugins/kilka-reader/kilka-reader.php'),
+              ('Archive', 'plugins/kilka-archive/kilka-archive.php'),
+          ]
           versions = [(name, re.search(r'(?m)^\s*(?:\*\s*)?Version:\s*(\S+)', pathlib.Path(path).read_text()).group(1)) for name, path in components]
           assert 'v' + versions[0][1] == os.environ['RELEASE_TAG']
           sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
           notes = 'WordPress installation packages.\n\n' + '\n'.join(f'- {name}: {version}' for name, version in versions)
-          notes += '\n\nInstall kilka.zip as a theme and only the optional plugin ZIPs you need. GitHub Source code archives are development snapshots, not installation packages.\n\nSHA256SUMS contains the checksums of the four ZIPs.\n\nSource commit: `' + sha + '`.\n'
+          if os.environ['RELEASE_TAG'] == 'v1.4.0':
+              notes += '\n\nKilka Archive adds exhibition scrolls, stories and collections. It requires WordPress 6.6 or later and PHP 8.0 or later.'
+              notes += '\n\nManage section links in the WordPress primary menu. If you used the automatic Second Blog link, add Second Blog Archives to the menu when upgrading.'
+          notes += '\n\nInstall kilka.zip as a theme and only the optional plugin ZIPs you need. GitHub Source code archives contain the development repository.\n\nSHA256SUMS contains the checksums of the five ZIPs.\n\nSource commit: `' + sha + '`.\n'
           pathlib.Path('dist/release-notes.md').write_text(notes)
           PY
 
-      - name: Create release with four packages
+      - name: Create release with five packages
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -70,4 +79,4 @@ jobs:
         run: |
           gh release create "$RELEASE_TAG" --verify-tag --title "Kilka ${RELEASE_TAG#v}" \
             --notes-file dist/release-notes.md \
-            dist/kilka.zip dist/kilka-second-blog.zip dist/kilka-exhibitions.zip dist/kilka-reader.zip dist/SHA256SUMS
+            dist/kilka.zip dist/kilka-second-blog.zip dist/kilka-exhibitions.zip dist/kilka-reader.zip dist/kilka-archive.zip dist/SHA256SUMS

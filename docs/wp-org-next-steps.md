@@ -8,8 +8,8 @@ This file is maintainer documentation for publishing the Kilka theme and its com
 - The `Second Blog` logic is in `plugins/kilka-second-blog/kilka-second-blog.php`.
 - The exhibition content model and constrained block editor are in `plugins/kilka-exhibitions/`.
 - Reader pages, controls and import are in `plugins/kilka-reader/`.
-- Each plugin uses its own text domain: `kilka-second-blog`,
-  `kilka-exhibitions` or `kilka-reader`.
+- Exhibition scrolls and story collections are in `plugins/kilka-archive/`.
+- Each plugin uses its directory name as its text domain.
 - Separate packages are built with `./scripts/build-packages.sh`.
 - Original-author attribution is present in `style.css` and `readme.txt`.
 - Public readmes identify Codex and Gemini as the tools that generated and
@@ -30,18 +30,20 @@ This file is maintainer documentation for publishing the Kilka theme and its com
 ## Plugin publication steps
 
 1. Review each plugin header:
-   - `plugins/kilka-second-blog/kilka-second-blog.php`;
-   - `plugins/kilka-exhibitions/kilka-exhibitions.php`;
-   - `plugins/kilka-reader/kilka-reader.php`.
+   - `plugins/kilka-second-blog/kilka-second-blog.php`
+   - `plugins/kilka-exhibitions/kilka-exhibitions.php`
+   - `plugins/kilka-reader/kilka-reader.php`
+   - `plugins/kilka-archive/kilka-archive.php`
 2. Maintain each plugin readme source:
-   - `plugins/kilka-second-blog/readme.txt`;
-   - `plugins/kilka-exhibitions/readme.txt`;
-   - `plugins/kilka-reader/readme.txt`.
+   - `plugins/kilka-second-blog/readme.txt`
+   - `plugins/kilka-exhibitions/readme.txt`
+   - `plugins/kilka-reader/readme.txt`
+   - `plugins/kilka-archive/readme.txt`
 3. Verify that the plugin `Contributors` value matches the WordPress.org username.
 4. Request a plugin slug at `https://wordpress.org/plugins/developers/add/`.
 5. After approval, use the assigned WordPress.org SVN repository:
-   - code in `trunk/`;
-   - each release in `tags/x.y.z/`;
+   - code in `trunk/`
+   - each release in `tags/x.y.z/`
    - optional banners and icons in `assets/`.
 6. Keep the `Stable tag` in the plugin `readme.txt` aligned with the release.
 7. Commit the plugin to SVN and verify the directory page after publication.
@@ -49,11 +51,12 @@ This file is maintainer documentation for publishing the Kilka theme and its com
 ## Readme locations
 
 1. Git repository:
-   - `plugins/kilka-second-blog/readme.txt`;
-   - `plugins/kilka-exhibitions/readme.txt`;
-   - `plugins/kilka-reader/readme.txt`.
+   - `plugins/kilka-second-blog/readme.txt`
+   - `plugins/kilka-exhibitions/readme.txt`
+   - `plugins/kilka-reader/readme.txt`
+   - `plugins/kilka-archive/readme.txt`
 2. WordPress.org SVN after approval:
-   - `trunk/readme.txt`;
+   - `trunk/readme.txt`
    - `tags/x.y.z/readme.txt` for each release.
 
 ## Theme and plugin relationship
@@ -70,10 +73,11 @@ This file is maintainer documentation for publishing the Kilka theme and its com
 
 The command creates:
 
-- `dist/kilka.zip`;
-- `dist/kilka-second-blog.zip`;
-- `dist/kilka-exhibitions.zip`;
-- `dist/kilka-reader.zip`.
+- `dist/kilka.zip`
+- `dist/kilka-second-blog.zip`
+- `dist/kilka-exhibitions.zip`
+- `dist/kilka-reader.zip`
+- `dist/kilka-archive.zip`
 
 Repository documentation under `docs/` is not included in any installable package.
 
@@ -82,21 +86,23 @@ Repository documentation under `docs/` is not included in any installable packag
 1. Update the theme or plugin version when appropriate.
 2. Build all packages.
 3. Test on a clean WordPress installation:
-   - activate the required companion plugins first;
+   - activate the required companion plugins first
    - activate the theme second.
 4. Verify the key scenarios:
-   - `second-blog` archive;
-   - `second-blog` single entry;
-   - tag, category, date, and author archives;
-   - search with `post_type=world_note`;
-   - `Customizer -> Second Blog Intro`;
-   - exhibition post type registration and REST metadata;
-   - Sequence template locking and Image, Text, and Pause Space editing;
-   - block insertion, reordering, saving, reopening, and mobile preview;
-   - exhibition output with and without the Kilka theme;
-   - Reader creation, DOCX/TXT import and chapter navigation;
-   - Reader scrolling, pagination, settings and supported fullscreen behavior;
-   - Reader output with Kilka and the plugin fallback template.
+   - `second-blog` archive
+   - `second-blog` single entry
+   - tag, category, date, and author archives
+   - search with `post_type=world_note`
+   - `Customizer -> Second Blog Intro`
+   - exhibition post type registration and REST metadata
+   - Sequence template locking and Image, Text, and Pause Space editing
+   - block insertion, reordering, saving, reopening, and mobile preview
+   - exhibition output with and without the Kilka theme
+   - Reader creation, DOCX/TXT import and chapter navigation
+   - Reader scrolling, pagination, settings and supported fullscreen behavior
+   - Reader output with Kilka and the plugin fallback template
+   - archive previews, exhibition closing and reopening, and returns from stories
+   - primary menu items chosen by the site owner.
 5. Publish only after the clean-install checks pass.
 
 ## Useful links

@@ -3,7 +3,7 @@
  * Plugin Name: Kilka Second Blog
  * Plugin URI:  https://github.com/elvira-platas/kilka
  * Description: Registers the Second Blog custom post type, taxonomies, and context helpers used by the Kilka theme.
- * Version:     1.0.0
+ * Version:     1.1.0
  * Author:      Elvira (project owner)
  * License:     GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html

@@ -3,11 +3,15 @@
  * Plugin Name: Kilka Archive
  * Description: Curate past exhibitions, reader stories and collections on a single WordPress page.
  * Version: 0.1.0
+ * Author: Elvira (project owner)
  * Requires at least: 6.6
  * Requires PHP: 8.0
  * License: GPL-2.0-or-later
  * Text Domain: kilka-archive
  * Domain Path: /languages
+ *
+ * OpenAI Codex generated and tested the code. Elvira owns the project,
+ * sets requirements, evaluates the results and decides what to publish.
  */
 namespace Kilka\Archive;
 

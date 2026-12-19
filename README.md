@@ -1,24 +1,26 @@
 # Kilka
 
-A WordPress theme for a blog, with three optional plugins.
+A WordPress theme for a blog, with four optional plugins.
 
 ## Components
 
 | Component | Version | Purpose |
 |---|---|---|
-| Kilka | 1.3.1 | Blog layouts, navigation, light and dark color schemes |
-| Kilka Second Blog | 1.0.0 | A separate blog with its own entries, taxonomies and typography |
+| Kilka | 1.4.0 | Blog layouts, navigation, light and dark color schemes |
+| Kilka Second Blog | 1.1.0 | A separate blog with its own entries, taxonomies and typography |
 | Kilka Exhibitions | 0.2.0 | Sequences of images, text and pauses, with an information panel in Kilka |
 | Kilka Reader | 0.2.0 | Reading pages with contents, pagination, text settings and DOCX/TXT import |
+| Kilka Archive | 0.1.0 | Past exhibitions, individual stories and collections |
 
-The theme works without the plugins. Each plugin is installed separately and
-can be used without the other plugins. Reader requires WordPress 6.6 or later
-and PHP 7.4 or later; see each component's readme for its requirements.
+The theme works without the plugins. Install each plugin separately.
+Archive uses Exhibitions for shows and Reader for stories. Reader and
+Archive require WordPress 6.6 or later. Reader requires PHP 7.4 or later,
+and Archive requires PHP 8.0 or later.
 
 ## Installation
 
 Download the packages from [GitHub Releases](https://github.com/elvira-platas/kilka/releases).
-Release `v1.3.1` includes the versions listed above.
+Release `v1.4.0` includes the versions listed above.
 
 1. Install any plugins you need through **Plugins → Add New Plugin → Upload Plugin**.
 2. Install `kilka.zip` through **Appearance → Themes → Add New Theme → Upload Theme**.
@@ -26,11 +28,13 @@ Release `v1.3.1` includes the versions listed above.
 
 Use the individual ZIP files. GitHub's **Source code** archives contain the
 whole development repository and are not WordPress installation packages.
-`SHA256SUMS` lists checksums for the four release ZIPs.
+`SHA256SUMS` lists checksums for the five release ZIPs.
 
 ## Settings
 
-- **Theme:** Appearance → Customize. Assign site navigation links to Primary Menu.
+- Manage navigation under **Appearance → Customize → Menus**. If you relied
+  on the automatic Second Blog link, add **Second Blog Archives** to the
+  primary menu when upgrading. Existing menu items are preserved.
 - **Second Blog:** create entries under Second Blog. Set its URL slug in
   Settings → Reading, its introduction in the Customizer, and fonts in the
   entry editor. An optional source-note marker follows the introduction's
@@ -40,6 +44,10 @@ whole development repository and are not WordPress installation packages.
   credits and information-panel settings.
 - **Reader:** open Reader to create or import a document, edit its cover and
   settings, and link it to a related publication.
+- In **Archive → Settings**, select an archive page and a current exhibition.
+  Add the page and the shared exhibitions address to your menu. That address
+  opens the archive between shows. See [Kilka Archive](plugins/kilka-archive/readme.txt)
+  for previews, scheduled closing and story collections.
 
 ## Development
 
@@ -52,8 +60,8 @@ Build packages from a checkout with Bash, Git, rsync, ripgrep, zip and unzip:
 ./scripts/build-packages.sh
 ```
 
-The command writes `kilka.zip`, `kilka-second-blog.zip`, `kilka-exhibitions.zip`
-and `kilka-reader.zip` to `dist/`. It uses working-tree contents of tracked
+The command writes `kilka.zip`, `kilka-second-blog.zip`, `kilka-exhibitions.zip`,
+`kilka-reader.zip` and `kilka-archive.zip` to `dist/`. It uses working-tree contents of tracked
 files, so a local build can include uncommitted edits. It does not create
 `SHA256SUMS` or publish a release.
 

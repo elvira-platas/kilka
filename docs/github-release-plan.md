@@ -3,7 +3,7 @@
 ## Decision
 
 Keep the theme and the first-party companion plugins in one Git repository,
-but distribute and install them as four independent ZIP packages.
+but distribute and install them as five independent ZIP packages.
 
 The repository is the shared development workspace. A GitHub Release is the
 download point for WordPress-ready files.
@@ -16,7 +16,8 @@ kilka/
 ├── plugins/
 │   ├── kilka-second-blog/
 │   ├── kilka-exhibitions/
-│   └── kilka-reader/
+│   ├── kilka-reader/
+│   └── kilka-archive/
 ├── docs/
 └── scripts/build-packages.sh
 ```
@@ -29,17 +30,18 @@ must not be copied into the theme package.
 
 Each GitHub Release should attach these WordPress-ready files:
 
-- `kilka.zip` — the theme;
-- `kilka-second-blog.zip` — the optional Second Blog plugin;
-- `kilka-exhibitions.zip` — the optional Exhibitions plugin;
-- `kilka-reader.zip` — the optional Reader plugin;
-- `SHA256SUMS` — checksums for the four attached ZIP files.
+- `kilka.zip` — the theme
+- `kilka-second-blog.zip` — the optional Second Blog plugin
+- `kilka-exhibitions.zip` — the optional Exhibitions plugin
+- `kilka-reader.zip` — the optional Reader plugin
+- `kilka-archive.zip` — the optional Archive plugin
+- `SHA256SUMS` — checksums for the five attached ZIP files.
 
 The build script creates the ZIPs. Generate `SHA256SUMS` separately from the
 final archives before uploading them; the script does not publish releases.
 
 The manual **Publish release** Actions workflow accepts an existing release tag,
-checks PHP and shell syntax, builds all four packages, generates checksums and
+checks PHP and shell syntax, builds all five packages, generates checksums and
 creates the GitHub Release. It does not move tags or overwrite existing releases.
 Run it from `main` after the release checks below.
 
@@ -77,7 +79,8 @@ Users download only the components they need:
 
 Supported combinations are the theme alone or with any subset of companion
 plugins. The theme must continue to work when no plugin is active, and the
-plugins must remain independent of each other.
+plugins must load independently. To archive exhibitions, enable Exhibitions.
+To add stories and collections to the archive, enable Reader.
 
 ## Release checklist
 
@@ -88,7 +91,7 @@ plugins must remain independent of each other.
    and `Stable tag` in `readme.txt`. Align each plugin header and `Stable tag`
    independently, and update the public readmes.
 5. Run `./scripts/build-packages.sh`.
-6. Inspect all four archives and confirm that each has one correctly named
+6. Inspect all five archives and confirm that each has one correctly named
    top-level directory.
 7. Confirm that repository-only files, plugins inside the theme, credentials,
    backups, and experimental drafts are absent.
@@ -96,7 +99,7 @@ plugins must remain independent of each other.
    component combinations.
 9. Create the release tag from the exact tested commit.
 10. Create the GitHub Release, list component versions and compatibility notes,
-    and attach the four ZIP files and checksums.
+    and attach the five ZIP files and checksums.
 
 ## Possible later separation
 
