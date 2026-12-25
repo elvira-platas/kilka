@@ -102,10 +102,17 @@ results are excluded from the WordPress installation ZIPs.
 
 ## Documentation
 
+The style guide distinguishes approved design changes from measurements of
+the December 25, 2026 development preview. The preview includes new logo
+controls and separate archive section pages planned for a future release.
+
+- [Kilka style guide](docs/site-style-guide.md) (Russian)
+- [Visual checks and measurements](docs/style-checks.md) (Russian)
+- [Preparing blog text in WordPress](BLOG-STYLES-REFERENCE.md) (Russian)
+- [Color scheme history](docs/dark-theme-color-plan.md) (Russian)
 - [Reading pages and Reader](docs/reading-template.md)
 - [Exhibition content and presentation](docs/exhibition-architecture.md)
-- [Blog typography](BLOG-STYLES-REFERENCE.md) (Russian)
-- [Color schemes](docs/dark-theme-color-plan.md) (Russian)
+- [Archive setup and navigation](plugins/kilka-archive/readme.txt)
 - [Release packaging](docs/github-release-plan.md)
 - [WordPress.org publication checklist](docs/wp-org-next-steps.md)
 

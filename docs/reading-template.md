@@ -40,6 +40,15 @@ Related-publication links accept public, non-password-protected blog entries.
 Invalid, private, draft or deleted targets are not exposed; Close reader falls
 back to the home page. It does not close the browser tab or use browser history.
 
+In Kilka 1.4.0, when [Archive](../plugins/kilka-archive/readme.txt) supplies
+the return link, closing a story takes the reader back to the editions
+heading on the archive index or to the collection's contents, depending
+on the entry point. The development preview also supports a
+[return to the separate editions page](site-style-guide.md#переходы-в-архиве)
+for stories opened there.
+See [reader typography, controls and palettes](site-style-guide.md#читалка)
+in the site style guide (Russian).
+
 ## Controls
 
 - Text size: 80–160% in steps of 10%, with reset.

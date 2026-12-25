@@ -103,17 +103,35 @@ the visitor's preference still applies elsewhere.
 The site title starts at the upper left and scrolls with the header. The global
 menu and information button stay fixed on the right. Images have a two-layer
 shadow without frames or hover animation. Smaller screens use shorter shadow
-offsets. Current color and shadow values are in the
-[color-scheme document](dark-theme-color-plan.md).
+offsets. The [site style guide](site-style-guide.md#выставка) lists the layout
+and [background colors](site-style-guide.md#фоны). The theme sets the
+[shadow values](../assets/css/color-schemes.css) and applies them to
+[exhibition images](../assets/css/kilka-style.css).
 
 The information panel contains the optional heading and description, shared
 credits, and an ordered list of works. It closes with its button, the backdrop
 or Escape, keeps focus inside while open and returns focus on close. Without
 JavaScript, information remains available in the page.
 
-The footer uses the site's shared markup and settings and follows the last
-space. It is not fixed over the works. The separate Reading view with Reader
-active intentionally omits the site frame.
+The shared site footer follows the sequence and any optional link to past
+exhibitions. It scrolls with the page. Measure the pause after the last
+work separately from the space between the link and the footer.
+
+In Kilka 1.4.0 with Archive active, **Archive → Settings** controls the
+link and its label. The link is enabled by default and appears when an
+archive page and past exhibitions are available. It leads to the exhibitions
+heading on the archive index. In the development preview, that heading
+also links to a separate page listing all past exhibitions.
+
+The [approved design](site-style-guide.md#ссылка-в-конце-выставки) turns
+the link off by default. When enabled, it will lead directly to the full
+list of past exhibitions. The link will sit after the author's pause,
+centered on the wall with 48 px between its click area and the footer.
+
+After closing, the scroll at the original exhibition URL currently keeps
+the light wall and fixed menu. The catalogue follows the site's color
+preference. See the [site style guide](site-style-guide.md) and
+[visual checks](style-checks.md) (Russian).
 
 ## Editing and checks
 
