@@ -73,7 +73,12 @@ the displayed image width, including portrait images limited by height.
 | Visible | Below the image, without duplication in the panel | `figcaption` |
 | Hidden | No visual caption | Visually hidden `figcaption` |
 
-The plugin exposes caption and credit data; the theme renders the dialog.
+Kilka renders the dialog from the plugin's caption and credit data. In the
+development version, themes without a dedicated exhibition template get an
+expandable information section after the Sequence. A theme that supplies
+its own panel can declare `add_theme_support( 'kilka-exhibition-information' )`.
+The plugin also defers to a theme's `single-kilka_exhibition.php` template.
+The fallback respects the panel setting and includes only panel captions.
 
 ### Text Space
 
@@ -92,7 +97,7 @@ per-block decorative CSS are not editor options.
 
 ### Pause Space
 
-An empty interval with short, normal, long or full-viewport length.
+An empty interval with four lengths named Short, Normal, Long and Extra long.
 
 ## Theme presentation
 

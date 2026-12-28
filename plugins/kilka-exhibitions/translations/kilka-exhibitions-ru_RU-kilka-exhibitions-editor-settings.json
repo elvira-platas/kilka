@@ -1,0 +1,39 @@
+{
+  "domain": "messages",
+  "locale_data": {
+    "messages": {
+      "": {
+        "domain": "messages",
+        "lang": "ru_RU",
+        "plural-forms": "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);"
+      },
+      "Exhibition information": [
+        "Сведения о выставке"
+      ],
+      "Information heading": [
+        "Заголовок панели"
+      ],
+      "Optional. Leave blank to omit the visible heading from the public information panel.": [
+        "Оставьте поле пустым, чтобы скрыть заголовок панели на сайте."
+      ],
+      "Brief description": [
+        "Краткое описание"
+      ],
+      "Shown near the beginning of the public information panel.": [
+        "Появится в начале панели сведений о выставке."
+      ],
+      "Creator": [
+        "Автор"
+      ],
+      "Rights notice": [
+        "Сведения о правах"
+      ],
+      "Show information panel": [
+        "Показывать панель сведений"
+      ],
+      "The ⓘ button appears when the panel is enabled and has a heading, description, creator, rights notice or at least one caption.": [
+        "Кнопка ⓘ появится, если панель включена и на ней есть заголовок, описание, имя автора, сведения о правах или хотя бы одна подпись к работе."
+      ]
+    }
+  }
+}

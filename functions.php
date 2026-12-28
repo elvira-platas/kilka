@@ -215,10 +215,6 @@ function kilka_widgets_init() {
 add_action( 'widgets_init', 'kilka_widgets_init' );
 
 /**
- * Register custom fonts.
- */
-
-/**
  * Enqueue scripts and styles.
  */
 function kilka_scripts() {
@@ -254,11 +250,6 @@ function kilka_color_scheme_styles() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'kilka_color_scheme_styles', 20 );
-
-/*
- * This theme styles the visual editor to resemble the theme style,
- * specifically font, colors, and column width.
-*/
 
 /**
  * Implement the Custom Header feature.

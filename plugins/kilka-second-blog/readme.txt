@@ -12,7 +12,7 @@ Adds the "Second Blog" content layer for the Kilka theme by registering a dedica
 
 == Description ==
 
-Kilka Second Blog is a companion plugin for the Kilka theme fork.
+Kilka Second Blog works with the Kilka theme or another WordPress theme. It can be installed independently.
 
 Second Blog entry text uses locally bundled IBM Plex Sans by default. The editor's
 Second Blog typography panel offers Literata, IBM Plex Sans, Kelly Slab,
@@ -22,8 +22,9 @@ have the same choice in their block settings. Heading blocks also offer all
 five families through Heading font, preserving their heading level and size.
 Choose Use entry font to reset.
 Entry title font defaults to Use entry font, or can independently use any of
-the five families. It applies to entry titles in the Kilka list, search and
-single-entry templates and previews in the editor. Title sizes and spacing
+the five families. It applies to entry titles in Kilka, compatible classic
+templates, the WordPress Post Title block on WordPress 6.2 or later and
+previews in the editor. Title sizes and spacing
 stay controlled by the theme. Metadata, tags, site/section headings and site
 controls retain the theme's typography.
 
@@ -56,12 +57,18 @@ It also provides contextual helpers used by the theme:
 * term links with preserved post type context
 * slug setting integration and rewrite rule maintenance
 
+== Translations ==
+
+English and Russian (ru_RU) are included. Choose the site language in Settings > General and your dashboard language in Users > Profile. Saved content keeps its original wording.
+
+To add a language, start with languages/kilka-second-blog.pot. See https://github.com/elvira-platas/kilka/blob/main/docs/translations.md for file names and installation.
+
 == Installation ==
 
 1. Upload the `kilka-second-blog` folder to `/wp-content/plugins/` or install from the Plugins screen.
 2. Activate the plugin through the "Plugins" screen in WordPress.
 3. Go to `Settings -> Reading` and adjust the Second Blog slug if needed.
-4. To include Second Blog in the primary menu, open Appearance > Customize > Menus and add the Second Blog archive. Choose its label and position there. If you relied on the automatic link in an earlier version, add this item once. Existing WordPress menu items are preserved.
+4. Add the Second Blog archive to your menu in Appearance > Menus or in the Site Editor's Navigation block. Choose the label and position there. Existing WordPress menu items are preserved.
 
 == Frequently Asked Questions ==
 
@@ -75,7 +82,7 @@ Yes. Use `Settings -> Reading` and update the "Second Blog URL Slug" field.
 
 = Will content stay if I switch themes? =
 
-Yes. The CPT and taxonomies are stored by this plugin, so content stays available.
+Yes. Keep this plugin active. The new theme uses its own archive and single-entry templates. The introduction, source note and compact menu in the Kilka theme are specific to that theme.
 
 == Changelog ==
 

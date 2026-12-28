@@ -31,7 +31,7 @@ if ( ! $reader_active ) {
 		<?php the_post(); ?>
 		<article id="post-<?php the_ID(); ?>" <?php post_class( 'kilka-reading__document' ); ?> aria-labelledby="kilka-reading-title">
 			<header class="kilka-reading__header">
-				<h1 id="kilka-reading-title" class="kilka-reading__title"><?php the_title(); ?></h1>
+				<h1 id="kilka-reading-title" class="kilka-reading__title"<?php if ( function_exists( 'kilka_reader_text_language_attribute' ) ) { echo kilka_reader_text_language_attribute( get_the_ID() ); } ?>><?php the_title(); ?></h1>
 			</header>
 			<div class="kilka-reading__content">
 				<?php the_content(); ?>

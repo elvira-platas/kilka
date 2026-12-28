@@ -143,6 +143,7 @@ function kilka_reader_import_docx( $file ) {
 		if ( $path->query( './/w:' . $element, $body )->length ) { $issues[] = $label; }
 	}
 	if ( $issues ) {
+		/* translators: %s is a list of unsupported elements, such as images and footnotes. */
 		return kilka_reader_import_error( sprintf( __( 'Import stopped. This document contains unsupported content: %s. No draft was created.', 'kilka-reader' ), implode( ', ', array_unique( $issues ) ) ) );
 	}
 	$styles = array();
@@ -158,7 +159,7 @@ function kilka_reader_import_docx( $file ) {
 	$blocks = array();
 	$warnings = array();
 	if ( $path->query( './/w:headerReference | .//w:footerReference', $body )->length ) { $warnings[] = __( 'Headers, footers and their page numbers were not imported.', 'kilka-reader' ); }
-	if ( $path->query( './/w:p/w:pPr/w:sectPr | .//w:pageBreakBefore | .//w:br[@w:type="page" or @w:type="column"]', $body )->length ) { $warnings[] = __( 'Page and section breaks were omitted; the reader creates pages for each screen.', 'kilka-reader' ); }
+	if ( $path->query( './/w:p/w:pPr/w:sectPr | .//w:pageBreakBefore | .//w:br[@w:type="page" or @w:type="column"]', $body )->length ) { $warnings[] = __( 'Page and section breaks were omitted. The reader adjusts pages to the screen.', 'kilka-reader' ); }
 	foreach ( $body->childNodes as $paragraph ) {
 		if ( ! $paragraph instanceof DOMElement ) { continue; }
 		if ( 'sectPr' === $paragraph->localName ) { continue; }
@@ -256,11 +257,12 @@ function kilka_reader_import_form() {
 	$limit = size_format( kilka_reader_import_limit() );
 	echo '<h3>' . esc_html__( 'Upload file', 'kilka-reader' ) . '</h3>';
 	echo '<p>' . esc_html__( 'Upload a story as a new draft. DOCX preserves paragraphs, bold, italic and Heading 1/2. Fonts and page layout are not imported. Review the text before publishing.', 'kilka-reader' ) . '</p>';
-	echo '<p>' . esc_html__( 'DOCX: this first version does not accept images, tables, lists, links, notes or tracked changes. Use a text-only DOCX copy.', 'kilka-reader' ) . '</p>';
-	echo '<p>' . esc_html__( 'TXT must use UTF-8. Blank lines separate paragraphs; single line breaks are preserved. Formatting and chapter headings can be added in the editor. Line breaks copied from a PDF will not be joined automatically.', 'kilka-reader' ) . '</p>';
+	echo '<p>' . esc_html__( 'Use a text-only DOCX copy without images, tables, lists, links, notes or tracked changes.', 'kilka-reader' ) . '</p>';
+	echo '<p>' . esc_html__( 'TXT must use UTF-8. Blank lines separate paragraphs. Single line breaks are preserved. Formatting and chapter headings can be added in the editor. Line breaks copied from a PDF will not be joined automatically.', 'kilka-reader' ) . '</p>';
 	echo '<form method="post" enctype="multipart/form-data" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="kilka_reader_import_docx">';
 	wp_nonce_field( 'kilka_reader_import_docx' );
 	echo '<p><label for="kilka-import-title">' . esc_html__( 'Document title (optional)', 'kilka-reader' ) . '</label><br><input class="regular-text" id="kilka-import-title" name="document_title" type="text" maxlength="200"></p>';
+	/* translators: %s is the maximum file size, including the unit. */
 	echo '<p><label for="kilka-import-file">' . esc_html( sprintf( __( 'DOCX or UTF-8 TXT file — maximum %s', 'kilka-reader' ), $limit ) ) . '</label><br><input id="kilka-import-file" type="file" name="document_file" accept=".docx,.txt,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" required></p>';
 	submit_button( __( 'Import as draft', 'kilka-reader' ), 'secondary', 'submit', false );
 	echo '</form>';
@@ -298,7 +300,7 @@ add_action( 'admin_notices', function () {
 	$warnings = get_transient( $key );
 	if ( false === $warnings ) { return; }
 	delete_transient( $key );
-	echo '<div class="notice notice-success"><p>' . esc_html__( 'Document imported as a draft. Review the text and headings before publishing. Set the opening image separately in Reader settings.', 'kilka-reader' ) . ' <a href="' . esc_url( kilka_reader_admin_url( $id ) ) . '">' . esc_html__( 'Reader settings', 'kilka-reader' ) . '</a></p></div>';
+	echo '<div class="notice notice-success"><p>' . esc_html__( 'Document imported as a draft. Review the text and headings before publishing. You can add a cover page separately in Reader settings.', 'kilka-reader' ) . ' <a href="' . esc_url( kilka_reader_admin_url( $id ) ) . '">' . esc_html__( 'Reader settings', 'kilka-reader' ) . '</a></p></div>';
 	foreach ( $warnings as $warning ) { echo '<div class="notice notice-warning"><p>' . esc_html( $warning ) . '</p></div>'; }
 } );
 
@@ -311,7 +313,7 @@ add_action( 'enqueue_block_editor_assets', function () {
 	$warnings = get_transient( $key );
 	if ( false === $warnings ) { return; }
 	delete_transient( $key );
-	$messages = array( array( 'status' => 'success', 'text' => __( 'Document imported as a draft. Review the text and headings before publishing. Set the opening image separately in Reader settings.', 'kilka-reader' ) ) );
+	$messages = array( array( 'status' => 'success', 'text' => __( 'Document imported as a draft. Review the text and headings before publishing. You can add a cover page separately in Reader settings.', 'kilka-reader' ) ) );
 	foreach ( $warnings as $warning ) { $messages[] = array( 'status' => 'warning', 'text' => $warning ); }
 	wp_add_inline_script( 'wp-edit-post', 'wp.domReady(function(){' . wp_json_encode( $messages ) . '.forEach(function(message,index){wp.data.dispatch("core/notices").createNotice(message.status,message.text,{id:"kilka-document-import-"+index,isDismissible:true});});});' );
 } );

@@ -62,17 +62,26 @@ p.kilka-note-editor-block.kilka-note-font-bad-script {
 .type-world_note.kilka-note-title-hachi,
 [data-kilka-note-title-font="hachi"] { --kilka-note-title-family: 'Kilka Note Hachi Maru Pop', cursive; }
 article.type-world_note > .entry-header .entry-title,
+.wp-block-post-title[data-kilka-note-title-font],
 .editor-styles-wrapper .editor-post-title__input[data-kilka-note-title-font],
 input#title[data-kilka-note-title-font] {
 	font-family: var(--kilka-note-title-family);
 	font-synthesis: none;
 }
-article.type-world_note > .entry-header .entry-title a { font-family: inherit; font-synthesis: inherit; }
+article.type-world_note > .entry-header .entry-title a,
+.wp-block-post-title[data-kilka-note-title-font] a { font-family: inherit; font-synthesis: inherit; }
 article.type-world_note:is(.kilka-note-title-kelly, .kilka-note-title-bad-script, .kilka-note-title-hachi) > .entry-header .entry-title,
+.wp-block-post-title:is([data-kilka-note-title-font="kelly"], [data-kilka-note-title-font="bad-script"], [data-kilka-note-title-font="hachi"]),
 .editor-styles-wrapper .editor-post-title__input:is([data-kilka-note-title-font="kelly"], [data-kilka-note-title-font="bad-script"], [data-kilka-note-title-font="hachi"]),
 input#title:is([data-kilka-note-title-font="kelly"], [data-kilka-note-title-font="bad-script"], [data-kilka-note-title-font="hachi"]) { font-weight: 400; }
 
 /* Reading size belongs only to Second Blog prose, not its interface. */
 @media (max-width: 767px) {
 	.kilka-note-prose { font-size: 18px; line-height: 1.7; }
+}
+
+/* Older block themes can leave the comment field at its intrinsic width. */
+body.single-world_note .wp-block-post-comments textarea {
+	box-sizing: border-box;
+	max-width: 100%;
 }

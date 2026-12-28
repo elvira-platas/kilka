@@ -1,135 +1,723 @@
+#
 msgid ""
-msgstr "Project-Id-Version: Kilka Reader 0.1.0\nLanguage: ru_RU\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+msgstr ""
+"Project-Id-Version: kilka-reader\n"
+"PO-Revision-Date: 2026-12-28 22:21+0400\n"
+"Last-Translator: Kilka project contributors\n"
+"Language-Team: Russian\n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Domain: kilka-reader\n"
 
-msgid "Add the text here. Use paragraphs, headings, images, and separators in their reading order."
-msgstr "Добавьте текст. Используйте абзацы, заголовки, изображения и разделители в порядке чтения."
+#: includes/admin.php:11
+msgid "This reading document is not available."
+msgstr "Это произведение недоступно."
 
-msgid "Align left"
-msgstr "По левому краю"
-
-msgid "Author name"
-msgstr "Имя автора"
-
-msgid "Close reader"
-msgstr "Закрыть читалку"
-
-msgid "Cream"
-msgstr "Кремовый"
-
-msgid "Decrease text size"
-msgstr "Уменьшить текст"
-
-msgid "Document pages"
-msgstr "Страницы произведения"
-
-msgid "Enter fullscreen"
-msgstr "На весь экран"
-
-msgid "Exit fullscreen"
-msgstr "Выйти из полноэкранного режима"
-
-msgid "Fullscreen could not be changed. You can continue reading here."
-msgstr "Не удалось переключить полноэкранный режим. Можно продолжить чтение здесь."
-
-msgid "Graphite"
-msgstr "Графит"
-
-msgid "Increase text size"
-msgstr "Увеличить текст"
-
-msgid "Justify"
-msgstr "По ширине"
-
-msgid "Language tag for pronunciation and automatic hyphenation. Leave empty to use the site language."
-msgstr "Код языка для произношения и автоматических переносов. Оставьте пустым, чтобы использовать язык сайта."
-
-msgid "Light"
-msgstr "Светлый"
-
-msgid "None"
-msgstr "Нет"
-
-msgid "Neutral"
-msgstr "Нейтральный"
-
-msgid "Optional source or rights note. Remove this group if it is not needed."
-msgstr "Необязательное примечание об источнике или правах. Удалите эту группу, если она не нужна."
-
-msgid "Page color"
-msgstr "Цвет страницы"
-
+#: includes/admin.php:16 includes/admin.php:26 kilka-reader.php:84
 msgid "Reader"
 msgstr "Читалка"
 
-msgid "Reading"
-msgstr "Чтение"
+#: includes/admin.php:29
+msgid "All reading documents"
+msgstr "Все произведения"
 
-msgid "Reading byline"
-msgstr "Автор произведения"
+#: includes/admin.php:30 includes/admin.php:72
+msgid "Edit story text"
+msgstr "Редактировать текст"
 
+#: includes/admin.php:30
+msgid "View reader"
+msgstr "Открыть читалку"
+
+#: includes/admin.php:32
+msgid "Invalid language code. Use a code such as ru, ru-RU or ru_RU. The previous language setting was kept. Other settings were saved."
+msgstr "Неверный код языка. Укажите, например, ru, ru-RU или ru_RU. Язык остался прежним. Остальные настройки сохранены."
+
+#: includes/admin.php:34
+msgid "Reader settings saved."
+msgstr "Настройки читалки сохранены."
+
+#: includes/admin.php:38 includes/intro.php:87
+msgid "Cover page"
+msgstr "Обложка произведения"
+
+#: includes/admin.php:40 kilka-reader.php:123
 msgid "Reading document"
 msgstr "Произведение для чтения"
 
-msgid "Reading note"
-msgstr "Примечание к произведению"
+#: includes/admin.php:42
+msgid "Save reader settings"
+msgstr "Сохранить настройки читалки"
 
-msgid "Reading settings"
-msgstr "Настройки чтения"
+#: includes/admin.php:47
+msgid "Reading document moved to Trash."
+msgstr "Произведение перемещено в корзину."
 
-msgid "Reading text"
-msgstr "Текст произведения"
+#: includes/admin.php:47
+msgid "Open Trash to restore it"
+msgstr "Открыть корзину для восстановления"
 
-msgid "Related publication"
-msgstr "Связанная публикация"
+#: includes/admin.php:50
+msgid "New document"
+msgstr "Новое произведение"
 
-msgid "Reset text size"
-msgstr "Исходный размер текста"
+#: includes/admin.php:51
+msgid "Upload a file or paste your whole story into the editor. Both options create a draft for you to review."
+msgstr "Загрузите файл или вставьте весь текст в редактор. В обоих случаях появится черновик, который можно проверить."
 
-msgid "Skip to content"
-msgstr "Перейти к тексту"
+#: includes/admin.php:53
+msgid "Upload file — DOCX or TXT"
+msgstr "Загрузить файл DOCX или TXT"
 
+#: includes/admin.php:56
+msgid "Paste text"
+msgstr "Вставить текст"
+
+#: includes/admin.php:59
+msgid "Reading documents"
+msgstr "Произведения"
+
+#: includes/admin.php:60
+msgid "Choose a document to edit its cover page or story text."
+msgstr "Выберите произведение, чтобы настроить обложку или отредактировать текст."
+
+#: includes/admin.php:61
+msgid "Document"
+msgstr "Произведение"
+
+#: includes/admin.php:61
+msgctxt "Reading documents column heading"
+msgid "Cover page"
+msgstr "Обложка"
+
+#: includes/admin.php:61
+msgid "Actions"
+msgstr "Действия"
+
+#: includes/admin.php:70
+msgctxt "Cover page enabled"
+msgid "Yes"
+msgstr "Да"
+
+#: includes/admin.php:71
+msgctxt "Cover page enabled"
+msgid "No"
+msgstr "Нет"
+
+#: includes/admin.php:72
+msgid "(Untitled)"
+msgstr "(Без названия)"
+
+#: includes/admin.php:72 includes/import.php:303 kilka-reader.php:91
+msgid "Reader settings"
+msgstr "Настройки читалки"
+
+#: includes/admin.php:72
+msgid "View"
+msgstr "Посмотреть"
+
+#: includes/admin.php:76
+msgid "Move to Trash"
+msgstr "В корзину"
+
+#: includes/admin.php:80
+msgid "No reading documents yet."
+msgstr "Здесь пока нет произведений."
+
+#: includes/admin.php:89
+msgid "Missing settings."
+msgstr "Не указаны настройки."
+
+#: includes/admin.php:108 includes/import.php:271
+msgid "You cannot create reading documents."
+msgstr "У вас нет прав на создание произведений."
+
+#: includes/admin.php:110
+msgid "New reading document"
+msgstr "Новое произведение"
+
+#: includes/admin.php:122
+msgid "This reading document cannot be moved to Trash."
+msgstr "Это произведение нельзя переместить в корзину."
+
+#: includes/admin.php:125
+msgid "The reading document could not be moved to Trash."
+msgstr "Не удалось переместить произведение в корзину."
+
+#: includes/import.php:13
+msgid "The DOCX is missing a required XML part."
+msgstr "В файле DOCX отсутствует обязательная часть XML."
+
+#: includes/import.php:23
+msgid "The DOCX contains invalid or unsupported XML."
+msgstr "В файле DOCX есть ошибки XML или неподдерживаемая разметка."
+
+#: includes/import.php:53
+msgid "Separate complex-script emphasis is not supported yet. No draft was created."
+msgstr "Отдельное начертание для сложных систем письма пока не поддерживается. Черновик не создан."
+
+#: includes/import.php:59
+msgid "This document uses text formatting beyond bold and italic (for example underline, strikethrough or superscript). No draft was created."
+msgstr "В документе есть оформление помимо жирного шрифта и курсива, например подчёркивание, зачёркивание или верхний индекс. Черновик не создан."
+
+#: includes/import.php:68
+msgid "The DOCX has an unknown or circular text style. Please save a standard DOCX copy."
+msgstr "В файле DOCX есть неизвестный стиль текста или циклическая ссылка между стилями. Сохраните копию в стандартном формате DOCX."
+
+#: includes/import.php:88
+msgid "DOCX import requires the PHP ZIP and XML extensions on this server."
+msgstr "Для импорта DOCX на сервере нужны расширения PHP для ZIP и XML."
+
+#: includes/import.php:91
+msgid "The file exceeds the DOCX upload limit."
+msgstr "Файл превышает допустимый размер для загрузки DOCX."
+
+#: includes/import.php:95
+msgid "This is not a readable DOCX file. Password-protected documents are not supported."
+msgstr "Не удалось прочитать файл DOCX. Документы с паролем не поддерживаются."
+
+#: includes/import.php:100
+msgid "The DOCX package is too complex."
+msgstr "Структура файла DOCX слишком сложная."
+
+#: includes/import.php:103
+msgid "The DOCX package is damaged."
+msgstr "Файл DOCX повреждён."
+
+#: includes/import.php:107
+msgid "The DOCX package is too large or uses unsupported features."
+msgstr "Файл DOCX слишком большой или содержит неподдерживаемые элементы."
+
+#: includes/import.php:117
+msgid "Please use a standard DOCX document without macros."
+msgstr "Используйте стандартный документ DOCX без макросов."
+
+#: includes/import.php:128
+msgid "This DOCX XML format is not supported."
+msgstr "Этот формат XML в файле DOCX не поддерживается."
+
+#: includes/import.php:131
+msgid "tables"
+msgstr "таблицы"
+
+#: includes/import.php:131
+msgid "images"
+msgstr "изображения"
+
+#: includes/import.php:132
+msgid "footnotes"
+msgstr "сноски"
+
+#: includes/import.php:132
+msgid "endnotes"
+msgstr "концевые сноски"
+
+#: includes/import.php:133
+msgid "links"
+msgstr "ссылки"
+
+#: includes/import.php:133
+msgid "lists"
+msgstr "списки"
+
+#: includes/import.php:134 includes/import.php:135 includes/import.php:136
+msgid "tracked changes"
+msgstr "записанные исправления"
+
+#: includes/import.php:137
+msgid "comments"
+msgstr "комментарии"
+
+#: includes/import.php:138
+msgid "fields"
+msgstr "поля"
+
+#: includes/import.php:139
+msgid "content controls"
+msgstr "элементы управления содержимым"
+
+#: includes/import.php:139
+msgid "embedded content"
+msgstr "встроенные объекты"
+
+#. translators: %s is a list of unsupported elements, such as images and footnotes.
+#: includes/import.php:147
+#, php-format
+msgid "Import stopped. This document contains unsupported content: %s. No draft was created."
+msgstr "Импорт остановлен. Документ содержит неподдерживаемые элементы (%s). Черновик не создан."
+
+#: includes/import.php:161
+msgid "Headers, footers and their page numbers were not imported."
+msgstr "Колонтитулы и номера страниц в них не перенесены."
+
+#: includes/import.php:162
+msgid "Page and section breaks were omitted. The reader adjusts pages to the screen."
+msgstr "Разрывы страниц и разделов пропущены. Читалка разбивает текст на страницы по размеру экрана."
+
+#: includes/import.php:166
+msgid "The document contains unsupported structure. No draft was created."
+msgstr "Структура документа не поддерживается. Черновик не создан."
+
+#: includes/import.php:172
+msgid "Lists and heading levels deeper than Heading 2 are not supported yet. No draft was created."
+msgstr "Списки и заголовки третьего и более низких уровней пока не поддерживаются. Черновик не создан."
+
+#: includes/import.php:179 includes/import.php:193
+msgid "The document contains unsupported inline content. No draft was created."
+msgstr "Внутри текста есть неподдерживаемые элементы. Черновик не создан."
+
+#: includes/import.php:198
+msgid "An unsupported line break was found."
+msgstr "Обнаружен неподдерживаемый перенос строки."
+
+#: includes/import.php:202
+msgid "The document contains unsupported characters or inline elements. No draft was created."
+msgstr "В документе есть неподдерживаемые символы или вставки в тексте. Черновик не создан."
+
+#: includes/import.php:218 includes/import.php:239
+msgid "The document has no readable text."
+msgstr "В документе нет текста, который можно прочитать."
+
+#: includes/import.php:225
+msgid "The file exceeds the upload limit."
+msgstr "Файл превышает допустимый размер для загрузки."
+
+#: includes/import.php:229
+msgid "The text file could not be read."
+msgstr "Не удалось прочитать текстовый файл."
+
+#: includes/import.php:232
+msgid "This TXT file is not valid UTF-8. Save a UTF-8 copy in your text editor and try again. No draft was created."
+msgstr "Этот файл TXT не в кодировке UTF-8. Сохраните в текстовом редакторе копию в UTF-8 и повторите попытку. Черновик не создан."
+
+#: includes/import.php:236
+msgid "This file contains unsupported control characters. Please use a plain UTF-8 TXT file. No draft was created."
+msgstr "В файле есть неподдерживаемые управляющие символы. Используйте обычный файл TXT в кодировке UTF-8. Черновик не создан."
+
+#: includes/import.php:252
+msgid "TXT has no formatting or chapter styles. Single line breaks were preserved. Review the text and mark chapter headings in the editor if needed."
+msgstr "В TXT нет форматирования и стилей заголовков глав. Одиночные переносы строк сохранены. Проверьте текст и при необходимости отметьте заголовки глав в редакторе."
+
+#: includes/import.php:258
+msgid "Upload file"
+msgstr "Загрузить файл"
+
+#: includes/import.php:259
+msgid "Upload a story as a new draft. DOCX preserves paragraphs, bold, italic and Heading 1/2. Fonts and page layout are not imported. Review the text before publishing."
+msgstr "Загрузите произведение как новый черновик. Из DOCX переносятся абзацы, жирный шрифт, курсив и заголовки первого и второго уровней. Шрифты и разметка страниц не переносятся. Перед публикацией проверьте текст."
+
+#: includes/import.php:260
+msgid "Use a text-only DOCX copy without images, tables, lists, links, notes or tracked changes."
+msgstr "Используйте текстовую копию DOCX без изображений, таблиц, списков, ссылок, сносок и записанных исправлений."
+
+#: includes/import.php:261
+msgid "TXT must use UTF-8. Blank lines separate paragraphs. Single line breaks are preserved. Formatting and chapter headings can be added in the editor. Line breaks copied from a PDF will not be joined automatically."
+msgstr "Для TXT нужна кодировка UTF-8. Пустые строки разделяют абзацы. Одиночные переносы сохраняются. Оформление и заголовки глав можно добавить в редакторе. Строки, скопированные из PDF, автоматически не объединяются."
+
+#: includes/import.php:264
+msgid "Document title (optional)"
+msgstr "Название произведения (необязательно)"
+
+#. translators: %s is the maximum file size, including the unit.
+#: includes/import.php:266
+#, php-format
+msgid "DOCX or UTF-8 TXT file — maximum %s"
+msgstr "Файл DOCX или TXT в кодировке UTF-8, до %s"
+
+#: includes/import.php:267
+msgid "Import as draft"
+msgstr "Импортировать как черновик"
+
+#: includes/import.php:275
+msgid "No file was received. Check the upload limit and choose a DOCX or UTF-8 TXT file again."
+msgstr "Файл не получен. Проверьте ограничение на размер и снова выберите DOCX или TXT в кодировке UTF-8."
+
+#: includes/import.php:281
+msgid "Choose a DOCX or UTF-8 TXT file. Other formats are not supported yet."
+msgstr "Выберите файл DOCX или TXT в кодировке UTF-8. Другие форматы пока не поддерживаются."
+
+#: includes/import.php:288
+msgid "Imported reading document"
+msgstr "Импортированное произведение"
+
+#: includes/import.php:303 includes/import.php:316
+msgid "Document imported as a draft. Review the text and headings before publishing. You can add a cover page separately in Reader settings."
+msgstr "Произведение импортировано как черновик. Перед публикацией проверьте текст и заголовки. Обложку можно добавить отдельно в настройках читалки."
+
+#: includes/intro.php:48
+msgid "Serif (Georgia)"
+msgstr "С засечками (Georgia)"
+
+#: includes/intro.php:49
+msgid "System sans serif"
+msgstr "Системный без засечек"
+
+#: includes/intro.php:116
+msgid "The optional cover page appears before the story. You can use text alone or add an image. Cropping leaves the original file unchanged."
+msgstr "Перед текстом можно показать обложку. На ней могут быть только надписи или надписи и изображение. При кадрировании исходный файл не меняется."
+
+#: includes/intro.php:117
+msgid "Show cover page"
+msgstr "Показывать обложку"
+
+#: includes/intro.php:118
+msgid "Text"
+msgstr "Текст"
+
+#: includes/intro.php:119
+msgid "Title (empty uses page title)"
+msgstr "Заголовок (по умолчанию — название страницы)"
+
+#: includes/intro.php:119
+msgid "Press Enter to start a new line. Narrow screens may wrap each line further."
+msgstr "Нажмите Enter для перехода на новую строку. На узком экране возможны дополнительные переносы."
+
+#: includes/intro.php:120
+msgid "Separate title line breaks on phones"
+msgstr "Отдельные переносы заголовка для телефона"
+
+#: includes/intro.php:120
+msgid "Select where a new line starts. With none selected, phones wrap automatically. Editing the title words clears these choices."
+msgstr "Выберите, где начинать новую строку. Без отметок текст на телефоне переносится автоматически. При изменении слов в заголовке отметки сбрасываются."
+
+#: includes/intro.php:122
+msgid "Author (optional)"
+msgstr "Автор (необязательно)"
+
+#: includes/intro.php:122
+msgid "Short line (optional)"
+msgstr "Короткая строка (необязательно)"
+
+#: includes/intro.php:125
+msgid "Hide the optional line on phones"
+msgstr "Скрывать эту строку на телефоне"
+
+#: includes/intro.php:126
+msgid "Fonts"
+msgstr "Шрифты"
+
+#: includes/intro.php:129
+msgid "Title"
+msgstr "Заголовок"
+
+#: includes/intro.php:129
+msgid "Author and short line"
+msgstr "Автор и короткая строка"
+
+#: includes/intro.php:131
+msgid "Font"
+msgstr "Шрифт"
+
+#: includes/intro.php:133
+msgid "Weight"
+msgstr "Насыщенность"
+
+#: includes/intro.php:134
+msgid "Italic"
+msgstr "Курсив"
+
+#: includes/intro.php:135
+msgid "This font has one original style: Regular 400, without italic."
+msgstr "У этого шрифта одно начертание — обычное (400), без курсива."
+
+#: includes/intro.php:136
+msgid "Title size"
+msgstr "Размер заголовка"
+
+#: includes/intro.php:138
+msgid "Author size"
+msgstr "Размер имени автора"
+
+#: includes/intro.php:139
+msgid "Short line size"
+msgstr "Размер короткой строки"
+
+#: includes/intro.php:143
+msgid "Image"
+msgstr "Изображение"
+
+#: includes/intro.php:144
+msgid "Background image"
+msgstr "Фоновое изображение"
+
+#: includes/intro.php:144
+msgid "Optional phone image"
+msgstr "Изображение для телефона (необязательно)"
+
+#: includes/intro.php:145
+msgid "Choose image"
+msgstr "Выбрать изображение"
+
+#: includes/intro.php:145
+msgid "Remove image"
+msgstr "Убрать изображение"
+
+#: includes/intro.php:147
+msgid "Image darkening (%)"
+msgstr "Затемнение изображения (%)"
+
+#: includes/intro.php:148 includes/intro.php:163
+msgid "Desktop"
+msgstr "Компьютер"
+
+#: includes/intro.php:148 includes/intro.php:163
+msgid "Tablet"
+msgstr "Планшет"
+
+#: includes/intro.php:148 includes/intro.php:163
+msgid "Phone"
+msgstr "Телефон"
+
+#: includes/intro.php:150
+msgid "Image horizontal position (%)"
+msgstr "Положение по горизонтали (%)"
+
+#: includes/intro.php:151
+msgid "Image vertical position (%)"
+msgstr "Положение по вертикали (%)"
+
+#: includes/intro.php:154
+msgid "Composition"
+msgstr "Композиция"
+
+#: includes/intro.php:155 kilka-reader.php:166
 msgid "Text alignment"
 msgstr "Выравнивание текста"
 
-msgid "Text language"
-msgstr "Язык текста"
+#: includes/intro.php:155
+msgid "Left"
+msgstr "Слева"
 
-msgid "Text size"
-msgstr "Размер текста"
+#: includes/intro.php:155 includes/intro.php:157
+msgid "Center"
+msgstr "По центру"
 
+#: includes/intro.php:155
+msgid "Right"
+msgstr "Справа"
+
+#: includes/intro.php:156
+msgid "Text position"
+msgstr "Положение текста"
+
+#: includes/intro.php:156
+msgid "Phone text position"
+msgstr "Положение текста на телефоне"
+
+#: includes/intro.php:157
+msgid "Top"
+msgstr "Сверху"
+
+#: includes/intro.php:157
+msgid "Bottom"
+msgstr "Снизу"
+
+#: includes/intro.php:159
+msgid "Text color"
+msgstr "Цвет текста"
+
+#: includes/intro.php:159
+msgid "Background color"
+msgstr "Цвет фона"
+
+#: includes/intro.php:163
+msgid "Preview size"
+msgstr "Размер предпросмотра"
+
+#: includes/intro.php:163
+msgid "Cover page preview"
+msgstr "Предпросмотр обложки"
+
+#: includes/intro.php:163
+msgid "The preview shows the layout without the reading controls. Check readability on a phone before publishing. The story has its own colors and text size."
+msgstr "Предпросмотр показывает оформление без кнопок читалки. Перед публикацией проверьте читаемость на телефоне. У самого текста свои цвета и размер шрифта."
+
+#. translators: %s is a word in the author’s title. Keep the placeholder unchanged.
+#: includes/intro.php:171
+#, php-format
+msgid "Line break after %s"
+msgstr "Перенос строки после слова «%s»"
+
+#: kilka-reader.php:42
+msgid "Reading"
+msgstr "Чтение"
+
+#: kilka-reader.php:96
 msgid "Use the Reading page template. Optionally choose the publication readers can return to."
 msgstr "Выберите шаблон страницы «Чтение». При желании укажите публикацию, к которой сможет вернуться читатель."
 
-msgid "Tap the text to show reading controls."
-msgstr "Нажмите на текст, чтобы показать управление."
+#: kilka-reader.php:97
+msgid "Related publication"
+msgstr "Связанная публикация"
 
+#: kilka-reader.php:98
+msgid "None"
+msgstr "Нет"
+
+#: kilka-reader.php:106
+msgid "Text language"
+msgstr "Язык текста"
+
+#: kilka-reader.php:107
+msgid "Language tag for pronunciation and automatic hyphenation. Leave empty to use the site language."
+msgstr "Код языка для произношения и автоматических переносов. Оставьте пустым, чтобы использовать язык сайта."
+
+#: kilka-reader.php:108
+msgid "Reader controls use the text language when available, then the site language, then English."
+msgstr "Кнопки читалки будут на языке текста, если есть перевод. Если его нет, читалка использует язык сайта, а затем английский."
+
+#: kilka-reader.php:113
+msgid "Reading byline"
+msgstr "Автор произведения"
+
+#: kilka-reader.php:113
+msgid "Reading text"
+msgstr "Текст произведения"
+
+#: kilka-reader.php:113
+msgid "Reading note"
+msgstr "Примечание к произведению"
+
+#: kilka-reader.php:147
+msgid "Close reader"
+msgstr "Закрыть читалку"
+
+#: kilka-reader.php:160 kilka-reader.php:161
+msgid "Reading settings"
+msgstr "Настройки чтения"
+
+#: kilka-reader.php:161 kilka-reader.php:165
+msgid "Text size"
+msgstr "Размер текста"
+
+#: kilka-reader.php:162
+msgid "Decrease text size"
+msgstr "Уменьшить текст"
+
+#: kilka-reader.php:162
+msgid "Reset text size"
+msgstr "Исходный размер текста"
+
+#: kilka-reader.php:162
+msgid "Increase text size"
+msgstr "Увеличить текст"
+
+#: kilka-reader.php:167
+msgid "Align left"
+msgstr "По левому краю"
+
+#: kilka-reader.php:167
+msgid "Justify"
+msgstr "По ширине"
+
+#: kilka-reader.php:171
+msgid "Page color"
+msgstr "Цвет страницы"
+
+#: kilka-reader.php:172
+msgid "Cream"
+msgstr "Кремовый"
+
+#: kilka-reader.php:172
+msgid "Neutral"
+msgstr "Нейтральный"
+
+#: kilka-reader.php:172
+msgid "Light"
+msgstr "Светлый"
+
+#: kilka-reader.php:172
+msgid "Graphite"
+msgstr "Графит"
+
+#: kilka-reader.php:175
 msgid "Reading mode"
 msgstr "Режим чтения"
 
+#: kilka-reader.php:176
 msgid "Continuous scrolling"
 msgstr "Прокрутка"
 
+#: kilka-reader.php:176
 msgid "Paginated reading"
 msgstr "Постраничное чтение"
 
+#: kilka-reader.php:180
+msgid "Enter fullscreen"
+msgstr "На весь экран"
+
+#: kilka-reader.php:180
+msgid "Exit fullscreen"
+msgstr "Выйти из полноэкранного режима"
+
+#: kilka-reader.php:180
+msgid "Fullscreen could not be changed. You can continue reading here."
+msgstr "Не удалось переключить полноэкранный режим. Можно продолжить чтение здесь."
+
+#: kilka-reader.php:180
+msgid "Contents"
+msgstr "Оглавление"
+
+#: kilka-reader.php:181
+msgid "Tap the text to show reading controls."
+msgstr "Нажмите на текст, чтобы показать управление."
+
+#. translators: 1: current page, 2: total pages. Both placeholders are replaced by JavaScript.
+#: kilka-reader.php:183
 msgid "Reading pages"
 msgstr "Страницы произведения"
 
+#: kilka-reader.php:183
 msgid "Previous page"
 msgstr "Предыдущая страница"
 
-msgid "Next page"
-msgstr "Следующая страница"
-
+#: kilka-reader.php:183
 #, php-format
 msgid "Page %1$s of %2$s"
 msgstr "Страница %1$s из %2$s"
 
-msgid "Page-turn animation"
-msgstr "Анимация перелистывания"
+#: kilka-reader.php:183
+msgid "Next page"
+msgstr "Следующая страница"
 
-msgid "Animation is disabled by your reduced motion setting."
-msgstr "Анимация отключена настройкой уменьшения движения на вашем устройстве."
+#: kilka-reader.php:185
+msgid "Parts"
+msgstr "Части"
 
-msgid "Contents"
-msgstr "Оглавление"
+#: templates/document-pattern.php:13
+msgid "Author name"
+msgstr "Имя автора"
+
+#: templates/document-pattern.php:18
+msgid "Add the text here. Use paragraphs, headings, images, and separators in their reading order."
+msgstr "Добавьте текст. Используйте абзацы, заголовки, изображения и разделители в порядке чтения."
+
+#: templates/document-pattern.php:24
+msgid "Optional source or rights note. Remove this group if it is not needed."
+msgstr "Необязательное примечание об источнике или правах. Удалите эту группу, если она не нужна."
+
+#: templates/reading.php:15
+msgid "Skip to content"
+msgstr "Перейти к тексту"
+
+#: templates/reading.php:21
+msgid "Document pages"
+msgstr "Страницы произведения"
+
+#. Plugin Name
+#: kilka-reader.php:3
+msgid "Kilka Reader"
+msgstr "Kilka Reader"
+
+#. Description
+#: kilka-reader.php:4
+msgid "Portable reading pages with a related publication and optional text size controls."
+msgstr "Страницы для чтения с настройкой размера текста и ссылкой на связанную публикацию. Работают и при смене темы."
+
+#. Author
+#: kilka-reader.php:6
+msgid "Elvira (project owner)"
+msgstr "Эльвира (владелица проекта)"

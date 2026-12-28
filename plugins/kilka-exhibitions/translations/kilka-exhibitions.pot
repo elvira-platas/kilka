@@ -1,0 +1,535 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kilka-exhibitions\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: kilka-exhibitions\n"
+
+#: kilka-exhibitions.php:67
+msgctxt "Post type general name"
+msgid "Exhibitions"
+msgstr ""
+
+#: kilka-exhibitions.php:68
+msgctxt "Post type singular name"
+msgid "Exhibition"
+msgstr ""
+
+#: kilka-exhibitions.php:69
+msgid "Exhibitions"
+msgstr ""
+
+#: kilka-exhibitions.php:70
+msgid "Exhibition"
+msgstr ""
+
+#: kilka-exhibitions.php:71
+msgid "Add New"
+msgstr ""
+
+#: kilka-exhibitions.php:72
+msgid "Add New Exhibition"
+msgstr ""
+
+#: kilka-exhibitions.php:73
+msgid "New Exhibition"
+msgstr ""
+
+#: kilka-exhibitions.php:74
+msgid "Edit Exhibition"
+msgstr ""
+
+#: kilka-exhibitions.php:75
+msgid "View Exhibition"
+msgstr ""
+
+#: kilka-exhibitions.php:76
+msgid "All Exhibitions"
+msgstr ""
+
+#: kilka-exhibitions.php:77
+msgid "Search Exhibitions"
+msgstr ""
+
+#: kilka-exhibitions.php:78
+msgid "Parent Exhibitions:"
+msgstr ""
+
+#: kilka-exhibitions.php:79
+msgid "No exhibitions found."
+msgstr ""
+
+#: kilka-exhibitions.php:80
+msgid "No exhibitions found in Trash."
+msgstr ""
+
+#: kilka-exhibitions.php:81
+msgid "Exhibition Archives"
+msgstr ""
+
+#: kilka-exhibitions.php:82
+msgid "Exhibition Attributes"
+msgstr ""
+
+#: kilka-exhibitions.php:83
+msgid "Insert into exhibition"
+msgstr ""
+
+#: kilka-exhibitions.php:84
+msgid "Uploaded to this exhibition"
+msgstr ""
+
+#: kilka-exhibitions.php:85
+msgid "Exhibition Preview Image"
+msgstr ""
+
+#: kilka-exhibitions.php:86
+msgid "Set exhibition preview image"
+msgstr ""
+
+#: kilka-exhibitions.php:87
+msgid "Remove exhibition preview image"
+msgstr ""
+
+#: kilka-exhibitions.php:88
+msgid "Use as exhibition preview image"
+msgstr ""
+
+#: kilka-exhibitions.php:89
+msgid "Exhibition published."
+msgstr ""
+
+#: kilka-exhibitions.php:90
+msgid "Exhibition published privately."
+msgstr ""
+
+#: kilka-exhibitions.php:91
+msgid "Exhibition reverted to draft."
+msgstr ""
+
+#: kilka-exhibitions.php:92
+msgid "Exhibition moved to Trash."
+msgstr ""
+
+#: kilka-exhibitions.php:93
+msgid "Exhibition scheduled for publication."
+msgstr ""
+
+#: kilka-exhibitions.php:94
+msgid "Exhibition updated."
+msgstr ""
+
+#: kilka-exhibitions.php:147
+msgid "Exhibition Spaces"
+msgstr ""
+
+#: kilka-exhibitions.php:607 assets/js/editor-settings.js:50
+msgid "Exhibition information"
+msgstr ""
+
+#: assets/js/editor-blocks.js:31
+msgid "Short"
+msgstr ""
+
+#: assets/js/editor-blocks.js:32 assets/js/editor-blocks.js:608
+msgid "Normal"
+msgstr ""
+
+#: assets/js/editor-blocks.js:33
+msgid "Long"
+msgstr ""
+
+#: assets/js/editor-blocks.js:171
+msgid "Exhibition Sequence"
+msgstr ""
+
+#: assets/js/editor-blocks.js:172
+msgid "Contains the ordered spaces that form an exhibition."
+msgstr ""
+
+#: assets/js/editor-blocks.js:199
+msgid "Exhibition sequence"
+msgstr ""
+
+#: assets/js/editor-blocks.js:203
+msgid "Add Image, Text, or Pause spaces, then reorder them in the sequence or List View."
+msgstr ""
+
+#: assets/js/editor-blocks.js:214
+msgid "Add space"
+msgstr ""
+
+#: assets/js/editor-blocks.js:227
+msgid "Image"
+msgstr ""
+
+#: assets/js/editor-blocks.js:238
+msgid "Text"
+msgstr ""
+
+#: assets/js/editor-blocks.js:249 assets/js/editor-blocks.js:730
+msgid "Pause"
+msgstr ""
+
+#: assets/js/editor-blocks.js:266 assets/js/editor-blocks.js:473
+msgid "Image Space"
+msgstr ""
+
+#: assets/js/editor-blocks.js:267
+msgid "Presents one media-library image within the exhibition sequence."
+msgstr ""
+
+#: assets/js/editor-blocks.js:332
+msgid "Composition"
+msgstr ""
+
+#: assets/js/editor-blocks.js:334
+msgid "Image presence"
+msgstr ""
+
+#: assets/js/editor-blocks.js:335
+msgid "Controls the visual presence of the work without exposing pixel dimensions."
+msgstr ""
+
+#: assets/js/editor-blocks.js:345
+msgid "Alignment"
+msgstr ""
+
+#: assets/js/editor-blocks.js:348 assets/js/editor-blocks.js:584 assets/js/editor-blocks.js:596
+msgid "Left"
+msgstr ""
+
+#: assets/js/editor-blocks.js:349 assets/js/editor-blocks.js:585 assets/js/editor-blocks.js:597 assets/js/editor-blocks.js:638
+msgid "Center"
+msgstr ""
+
+#: assets/js/editor-blocks.js:350 assets/js/editor-blocks.js:586
+msgid "Right"
+msgstr ""
+
+#: assets/js/editor-blocks.js:357
+msgid "Interval after image"
+msgstr ""
+
+#: assets/js/editor-blocks.js:367
+msgid "Image information"
+msgstr ""
+
+#: assets/js/editor-blocks.js:369
+msgid "Alternative text"
+msgstr ""
+
+#: assets/js/editor-blocks.js:370
+msgid "Inherited from the media library when selected. Describe the image meaningfully for people who cannot see it."
+msgstr ""
+
+#: assets/js/editor-blocks.js:377
+msgid "Caption or work description"
+msgstr ""
+
+#: assets/js/editor-blocks.js:384
+msgid "Caption display"
+msgstr ""
+
+#: assets/js/editor-blocks.js:387
+msgid "Information panel"
+msgstr ""
+
+#: assets/js/editor-blocks.js:388
+msgid "Visible below image"
+msgstr ""
+
+#: assets/js/editor-blocks.js:389
+msgid "Hidden"
+msgstr ""
+
+#: assets/js/editor-blocks.js:398
+msgid "Rights overrides"
+msgstr ""
+
+#: assets/js/editor-blocks.js:400
+msgid "Creator override"
+msgstr ""
+
+#: assets/js/editor-blocks.js:401 assets/js/editor-blocks.js:409
+msgid "Leave empty to use the exhibition default."
+msgstr ""
+
+#: assets/js/editor-blocks.js:408
+msgid "Copyright override"
+msgstr ""
+
+#: assets/js/editor-blocks.js:433
+msgid "Add alternative text in the block settings."
+msgstr ""
+
+#: assets/js/editor-blocks.js:449
+msgid "Replace image"
+msgstr ""
+
+#: assets/js/editor-blocks.js:457
+msgid "Remove image"
+msgstr ""
+
+#: assets/js/editor-blocks.js:474
+msgid "Choose one image from the WordPress media library."
+msgstr ""
+
+#: assets/js/editor-blocks.js:479
+msgid "Select image"
+msgstr ""
+
+#: assets/js/editor-blocks.js:521
+msgid "Text Space"
+msgstr ""
+
+#: assets/js/editor-blocks.js:522
+msgid "Adds a short curatorial passage or transition."
+msgstr ""
+
+#: assets/js/editor-blocks.js:564
+msgid "Text composition"
+msgstr ""
+
+#: assets/js/editor-blocks.js:566
+msgid "Width"
+msgstr ""
+
+#: assets/js/editor-blocks.js:569
+msgid "Compact"
+msgstr ""
+
+#: assets/js/editor-blocks.js:570
+msgid "Narrow"
+msgstr ""
+
+#: assets/js/editor-blocks.js:571
+msgid "Standard"
+msgstr ""
+
+#: assets/js/editor-blocks.js:572
+msgid "Wide"
+msgstr ""
+
+#: assets/js/editor-blocks.js:573
+msgid "Full width"
+msgstr ""
+
+#: assets/js/editor-blocks.js:580
+msgid "Position"
+msgstr ""
+
+#: assets/js/editor-blocks.js:581
+msgid "Moves the text block within the full exhibition width."
+msgstr ""
+
+#: assets/js/editor-blocks.js:593
+msgid "Text alignment"
+msgstr ""
+
+#: assets/js/editor-blocks.js:604
+msgid "Text size"
+msgstr ""
+
+#: assets/js/editor-blocks.js:607
+msgid "Small"
+msgstr ""
+
+#: assets/js/editor-blocks.js:609
+msgid "Large"
+msgstr ""
+
+#: assets/js/editor-blocks.js:610
+msgid "Statement"
+msgstr ""
+
+#: assets/js/editor-blocks.js:617
+msgid "Space height"
+msgstr ""
+
+#: assets/js/editor-blocks.js:618
+msgid "Sets a minimum height; longer text can still expand the space."
+msgstr ""
+
+#: assets/js/editor-blocks.js:621
+msgid "By content"
+msgstr ""
+
+#: assets/js/editor-blocks.js:622
+msgid "Half viewport"
+msgstr ""
+
+#: assets/js/editor-blocks.js:623
+msgid "Full viewport"
+msgstr ""
+
+#: assets/js/editor-blocks.js:630
+msgid "Vertical position"
+msgstr ""
+
+#: assets/js/editor-blocks.js:632
+msgid "Choose Half viewport or Full viewport to create vertical space."
+msgstr ""
+
+#: assets/js/editor-blocks.js:633
+msgid "Places the text within the selected space height."
+msgstr ""
+
+#: assets/js/editor-blocks.js:637
+msgid "Top"
+msgstr ""
+
+#: assets/js/editor-blocks.js:639
+msgid "Bottom"
+msgstr ""
+
+#: assets/js/editor-blocks.js:646
+msgid "Text marker"
+msgstr ""
+
+#: assets/js/editor-blocks.js:647
+msgid "Adds one restrained visual cue before the text."
+msgstr ""
+
+#: assets/js/editor-blocks.js:650
+msgid "None"
+msgstr ""
+
+#: assets/js/editor-blocks.js:651
+msgid "Short line"
+msgstr ""
+
+#: assets/js/editor-blocks.js:658
+msgid "Interval after text"
+msgstr ""
+
+#: assets/js/editor-blocks.js:675
+msgid "Write a short curatorial passage or transition…"
+msgstr ""
+
+#: assets/js/editor-blocks.js:697
+msgid "Pause Space"
+msgstr ""
+
+#: assets/js/editor-blocks.js:698
+msgid "Creates an intentional empty interval in the sequence."
+msgstr ""
+
+#: assets/js/editor-blocks.js:712
+msgctxt "pause length"
+msgid "Short"
+msgstr ""
+
+#: assets/js/editor-blocks.js:713
+msgctxt "pause length"
+msgid "Normal"
+msgstr ""
+
+#: assets/js/editor-blocks.js:714
+msgctxt "pause length"
+msgid "Long"
+msgstr ""
+
+#: assets/js/editor-blocks.js:715
+msgctxt "pause length"
+msgid "Extra long"
+msgstr ""
+
+#: assets/js/editor-blocks.js:732
+msgid "Length"
+msgstr ""
+
+#. translators: %s is the selected pause length.
+#: assets/js/editor-blocks.js:745
+#, javascript-format
+msgid "Pause: %s"
+msgstr ""
+
+#: assets/js/editor-settings.js:54
+msgid "Information heading"
+msgstr ""
+
+#: assets/js/editor-settings.js:55
+msgid "Optional. Leave blank to omit the visible heading from the public information panel."
+msgstr ""
+
+#: assets/js/editor-settings.js:62
+msgid "Brief description"
+msgstr ""
+
+#: assets/js/editor-settings.js:63
+msgid "Shown near the beginning of the public information panel."
+msgstr ""
+
+#: assets/js/editor-settings.js:70
+msgid "Creator"
+msgstr ""
+
+#: assets/js/editor-settings.js:77
+msgid "Rights notice"
+msgstr ""
+
+#: assets/js/editor-settings.js:84
+msgid "Show information panel"
+msgstr ""
+
+#: assets/js/editor-settings.js:86
+msgid "The ⓘ button appears when the panel is enabled and has a heading, description, creator, rights notice or at least one caption."
+msgstr ""
+
+#. Plugin Name
+#: kilka-exhibitions.php:3
+msgid "Kilka Exhibitions"
+msgstr ""
+
+#. Description
+#: kilka-exhibitions.php:5
+msgid "Provides portable exhibition content and editor foundations for the Kilka ecosystem."
+msgstr ""
+
+#. Author
+#: kilka-exhibitions.php:7
+msgid "Elvira (project owner)"
+msgstr ""
+
+#: blocks/image-space/block.json
+msgctxt "block title"
+msgid "Image Space"
+msgstr ""
+
+#: blocks/image-space/block.json
+msgctxt "block description"
+msgid "Presents one media-library image within the exhibition sequence."
+msgstr ""
+
+#: blocks/pause-space/block.json
+msgctxt "block title"
+msgid "Pause Space"
+msgstr ""
+
+#: blocks/pause-space/block.json
+msgctxt "block description"
+msgid "Creates an intentional empty interval in the sequence."
+msgstr ""
+
+#: blocks/sequence/block.json
+msgctxt "block title"
+msgid "Exhibition Sequence"
+msgstr ""
+
+#: blocks/sequence/block.json
+msgctxt "block description"
+msgid "Contains the ordered spaces that form an exhibition."
+msgstr ""
+
+#: blocks/text-space/block.json
+msgctxt "block title"
+msgid "Text Space"
+msgstr ""
+
+#: blocks/text-space/block.json
+msgctxt "block description"
+msgid "Adds a short curatorial passage or transition."
+msgstr ""

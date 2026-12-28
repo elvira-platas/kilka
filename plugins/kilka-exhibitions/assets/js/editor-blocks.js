@@ -19,6 +19,7 @@
 	var TextControl = components.TextControl;
 	var TextareaControl = components.TextareaControl;
 	var __ = i18n.__;
+	var _x = i18n._x;
 
 	var SPACE_BLOCKS = [
 		'kilka-exhibitions/image-space',
@@ -345,7 +346,7 @@
 							value: alignment,
 							options: [
 								{ label: __( 'Left', 'kilka-exhibitions' ), value: 'left' },
-								{ label: __( 'Centre', 'kilka-exhibitions' ), value: 'center' },
+								{ label: __( 'Center', 'kilka-exhibitions' ), value: 'center' },
 								{ label: __( 'Right', 'kilka-exhibitions' ), value: 'right' }
 							],
 							onChange: function ( value ) {
@@ -581,7 +582,7 @@
 							value: placement,
 							options: [
 								{ label: __( 'Left', 'kilka-exhibitions' ), value: 'left' },
-								{ label: __( 'Centre', 'kilka-exhibitions' ), value: 'center' },
+								{ label: __( 'Center', 'kilka-exhibitions' ), value: 'center' },
 								{ label: __( 'Right', 'kilka-exhibitions' ), value: 'right' }
 							],
 							onChange: function ( value ) {
@@ -593,7 +594,7 @@
 							value: alignment,
 							options: [
 								{ label: __( 'Left', 'kilka-exhibitions' ), value: 'left' },
-								{ label: __( 'Centre', 'kilka-exhibitions' ), value: 'center' }
+								{ label: __( 'Center', 'kilka-exhibitions' ), value: 'center' }
 							],
 							onChange: function ( value ) {
 								setAttributes( { alignment: value } );
@@ -634,7 +635,7 @@
 							disabled: 'content' === height,
 							options: [
 								{ label: __( 'Top', 'kilka-exhibitions' ), value: 'top' },
-								{ label: __( 'Centre', 'kilka-exhibitions' ), value: 'center' },
+								{ label: __( 'Center', 'kilka-exhibitions' ), value: 'center' },
 								{ label: __( 'Bottom', 'kilka-exhibitions' ), value: 'bottom' }
 							],
 							onChange: function ( value ) {
@@ -707,6 +708,13 @@
 		},
 		edit: function ( props ) {
 			var length = preset( props.attributes.length, [ 'short', 'normal', 'long', 'viewport' ], 'normal' );
+			var lengths = [
+				{ label: _x( 'Short', 'pause length', 'kilka-exhibitions' ), value: 'short' },
+				{ label: _x( 'Normal', 'pause length', 'kilka-exhibitions' ), value: 'normal' },
+				{ label: _x( 'Long', 'pause length', 'kilka-exhibitions' ), value: 'long' },
+				{ label: _x( 'Extra long', 'pause length', 'kilka-exhibitions' ), value: 'viewport' }
+			];
+			var selected = lengths.find( function ( option ) { return option.value === length; } );
 			var blockProps = useBlockProps( {
 				className: 'kilka-exhibition-space kilka-exhibition-pause-space is-length-' + length
 			} );
@@ -723,12 +731,7 @@
 						el( SelectControl, {
 							label: __( 'Length', 'kilka-exhibitions' ),
 							value: length,
-							options: [
-								{ label: __( 'Short', 'kilka-exhibitions' ), value: 'short' },
-								{ label: __( 'Normal', 'kilka-exhibitions' ), value: 'normal' },
-								{ label: __( 'Long', 'kilka-exhibitions' ), value: 'long' },
-								{ label: __( 'Full viewport', 'kilka-exhibitions' ), value: 'viewport' }
-							],
+							options: lengths,
 							onChange: function ( value ) {
 								props.setAttributes( { length: value } );
 							}
@@ -738,7 +741,8 @@
 				el(
 					'div',
 					blockProps,
-					el( 'span', null, __( 'Pause:', 'kilka-exhibitions' ) + ' ' + length )
+					/* translators: %s is the selected pause length. */
+					el( 'span', null, i18n.sprintf( __( 'Pause: %s', 'kilka-exhibitions' ), selected.label ) )
 				)
 			);
 		},

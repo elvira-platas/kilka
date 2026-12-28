@@ -1,0 +1,362 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kilka-second-blog\n"
+"PO-Revision-Date: 2026-12-27 13:06+0400\n"
+"Last-Translator: Kilka project contributors\n"
+"Language-Team: Russian\n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Domain: kilka-second-blog\n"
+
+#: includes/typography.php:139
+msgid "Fonts"
+msgstr "Шрифты"
+
+#: includes/typography.php:140
+msgid "Select a paragraph or heading to change its font."
+msgstr "Чтобы изменить шрифт, выберите абзац или заголовок."
+
+#: includes/typography.php:141 includes/typography.php:171
+msgid "Entry text font"
+msgstr "Шрифт текста записи"
+
+#: includes/typography.php:142 includes/typography.php:177
+msgid "Entry title font"
+msgstr "Шрифт заголовка записи"
+
+#: includes/typography.php:143
+msgid "Paragraph font"
+msgstr "Шрифт абзаца"
+
+#: includes/typography.php:144
+msgid "Heading font"
+msgstr "Шрифт заголовка"
+
+#: includes/typography.php:145 includes/typography.php:178
+msgid "Use entry font"
+msgstr "Как в тексте записи"
+
+#: includes/typography.php:146
+msgid "Choose any font for this block, or inherit the entry font."
+msgstr "Выберите шрифт для этого блока или оставьте шрифт записи."
+
+#: includes/typography.php:163
+msgid "Second Blog typography"
+msgstr "Шрифты второго блога"
+
+#: kilka-second-blog.php:205
+msgctxt "Post type general name"
+msgid "Second Blog"
+msgstr "Второй блог"
+
+#: kilka-second-blog.php:206
+msgctxt "Post type singular name"
+msgid "Second Blog Entry"
+msgstr "Запись второго блога"
+
+#: kilka-second-blog.php:207 kilka-second-blog.php:208
+msgid "Second Blog"
+msgstr "Второй блог"
+
+#: kilka-second-blog.php:209
+msgid "Add New"
+msgstr "Добавить"
+
+#: kilka-second-blog.php:210
+msgid "Add New Second Blog Entry"
+msgstr "Добавить запись во второй блог"
+
+#: kilka-second-blog.php:211
+msgid "New Second Blog Entry"
+msgstr "Новая запись второго блога"
+
+#: kilka-second-blog.php:212
+msgid "Edit Second Blog Entry"
+msgstr "Редактировать запись второго блога"
+
+#: kilka-second-blog.php:213
+msgid "View Second Blog Entry"
+msgstr "Посмотреть запись второго блога"
+
+#: kilka-second-blog.php:214
+msgid "All Second Blog Entries"
+msgstr "Все записи второго блога"
+
+#: kilka-second-blog.php:215
+msgid "Search Second Blog"
+msgstr "Поиск по второму блогу"
+
+#: kilka-second-blog.php:216
+msgid "Parent Second Blog Entries:"
+msgstr "Родительские записи второго блога"
+
+#: kilka-second-blog.php:217
+msgid "No second blog entries found."
+msgstr "Во втором блоге записей не найдено."
+
+#: kilka-second-blog.php:218
+msgid "No second blog entries found in Trash."
+msgstr "В корзине нет записей второго блога."
+
+#: kilka-second-blog.php:219
+msgid "Second Blog Archives"
+msgstr "Архив второго блога"
+
+#: kilka-second-blog.php:220
+msgid "Second Blog Attributes"
+msgstr "Атрибуты записи второго блога"
+
+#: kilka-second-blog.php:221
+msgid "Insert into second blog entry"
+msgstr "Вставить в запись второго блога"
+
+#: kilka-second-blog.php:222
+msgid "Uploaded to this second blog entry"
+msgstr "Загружено для этой записи второго блога"
+
+#: kilka-second-blog.php:264
+msgctxt "taxonomy general name"
+msgid "Second Blog Categories"
+msgstr "Рубрики второго блога"
+
+#: kilka-second-blog.php:265
+msgctxt "taxonomy singular name"
+msgid "Second Blog Category"
+msgstr "Рубрика второго блога"
+
+#: kilka-second-blog.php:266
+msgid "Search Second Blog Categories"
+msgstr "Найти рубрики второго блога"
+
+#: kilka-second-blog.php:267
+msgid "All Second Blog Categories"
+msgstr "Все рубрики второго блога"
+
+#: kilka-second-blog.php:268
+msgid "Parent Second Blog Category"
+msgstr "Родительская рубрика второго блога"
+
+#: kilka-second-blog.php:269
+msgid "Parent Second Blog Category:"
+msgstr "Родительская рубрика второго блога"
+
+#: kilka-second-blog.php:270
+msgid "Edit Second Blog Category"
+msgstr "Редактировать рубрику второго блога"
+
+#: kilka-second-blog.php:271
+msgid "Update Second Blog Category"
+msgstr "Обновить рубрику второго блога"
+
+#: kilka-second-blog.php:272
+msgid "Add New Second Blog Category"
+msgstr "Добавить рубрику второго блога"
+
+#: kilka-second-blog.php:273
+msgid "New Second Blog Category"
+msgstr "Новая рубрика второго блога"
+
+#: kilka-second-blog.php:274
+msgid "Categories"
+msgstr "Рубрики"
+
+#: kilka-second-blog.php:297
+msgctxt "taxonomy general name"
+msgid "Second Blog Types"
+msgstr "Типы записей второго блога"
+
+#: kilka-second-blog.php:298
+msgctxt "taxonomy singular name"
+msgid "Second Blog Type"
+msgstr "Тип записи второго блога"
+
+#: kilka-second-blog.php:299
+msgid "Search Second Blog Types"
+msgstr "Найти типы записей второго блога"
+
+#: kilka-second-blog.php:300
+msgid "Popular Second Blog Types"
+msgstr "Популярные типы записей второго блога"
+
+#: kilka-second-blog.php:301
+msgid "All Second Blog Types"
+msgstr "Все типы записей второго блога"
+
+#: kilka-second-blog.php:302
+msgid "Edit Second Blog Type"
+msgstr "Редактировать тип записи второго блога"
+
+#: kilka-second-blog.php:303
+msgid "View Second Blog Type"
+msgstr "Посмотреть тип записи второго блога"
+
+#: kilka-second-blog.php:304
+msgid "Update Second Blog Type"
+msgstr "Обновить тип записи второго блога"
+
+#: kilka-second-blog.php:305
+msgid "Add New Second Blog Type"
+msgstr "Добавить тип записи второго блога"
+
+#: kilka-second-blog.php:306
+msgid "New Second Blog Type"
+msgstr "Новый тип записи второго блога"
+
+#: kilka-second-blog.php:307
+msgid "Separate entry types with commas"
+msgstr "Разделяйте типы записей запятыми"
+
+#: kilka-second-blog.php:308
+msgid "Add or remove entry types"
+msgstr "Добавить или удалить типы записей"
+
+#: kilka-second-blog.php:309
+msgid "Choose from the most used entry types"
+msgstr "Выберите из часто используемых типов записей"
+
+#: kilka-second-blog.php:310
+msgid "No entry types found."
+msgstr "Типов записей не найдено."
+
+#: kilka-second-blog.php:311
+msgid "No entry types"
+msgstr "Типов записей нет"
+
+#: kilka-second-blog.php:312
+msgid "Entry types list navigation"
+msgstr "Навигация по списку типов записей"
+
+#: kilka-second-blog.php:313
+msgid "Entry types list"
+msgstr "Список типов записей"
+
+#: kilka-second-blog.php:314
+msgid "&larr; Go to Entry Types"
+msgstr "&larr; Перейти к типам записей"
+
+#: kilka-second-blog.php:315
+msgid "Entry Type Link"
+msgstr "Ссылка на тип записи"
+
+#: kilka-second-blog.php:316
+msgid "A link to an entry type."
+msgstr "Ссылка на тип записи."
+
+#: kilka-second-blog.php:317
+msgid "Types"
+msgstr "Типы записей"
+
+#: kilka-second-blog.php:339
+msgctxt "taxonomy general name"
+msgid "Second Blog Tags"
+msgstr "Метки второго блога"
+
+#: kilka-second-blog.php:340
+msgctxt "taxonomy singular name"
+msgid "Second Blog Tag"
+msgstr "Метка второго блога"
+
+#: kilka-second-blog.php:341
+msgid "Search Second Blog Tags"
+msgstr "Найти метки второго блога"
+
+#: kilka-second-blog.php:342
+msgid "Popular Second Blog Tags"
+msgstr "Популярные метки второго блога"
+
+#: kilka-second-blog.php:343
+msgid "All Second Blog Tags"
+msgstr "Все метки второго блога"
+
+#: kilka-second-blog.php:344
+msgid "Edit Second Blog Tag"
+msgstr "Редактировать метку второго блога"
+
+#: kilka-second-blog.php:345
+msgid "Update Second Blog Tag"
+msgstr "Обновить метку второго блога"
+
+#: kilka-second-blog.php:346
+msgid "Add New Second Blog Tag"
+msgstr "Добавить метку второго блога"
+
+#: kilka-second-blog.php:347
+msgid "New Second Blog Tag"
+msgstr "Новая метка второго блога"
+
+#: kilka-second-blog.php:348
+msgid "Separate tags with commas"
+msgstr "Разделяйте метки запятыми"
+
+#: kilka-second-blog.php:349
+msgid "Add or remove tags"
+msgstr "Добавить или удалить метки"
+
+#: kilka-second-blog.php:350
+msgid "Choose from the most used tags"
+msgstr "Выберите из часто используемых меток"
+
+#: kilka-second-blog.php:351
+msgid "Tags"
+msgstr "Метки"
+
+#: kilka-second-blog.php:381
+msgid "Continue Reading"
+msgstr "Читать далее"
+
+#: kilka-second-blog.php:397
+msgid "Display format"
+msgstr "Вид ссылки"
+
+#: kilka-second-blog.php:399
+msgid "Text"
+msgstr "Текст"
+
+#: kilka-second-blog.php:400
+msgid "Arrow"
+msgstr "Стрелка"
+
+#: kilka-second-blog.php:401
+msgid "Text + arrow"
+msgstr "Текст и стрелка"
+
+#: kilka-second-blog.php:403
+msgid "Set any wording in the More block, or choose Arrow to hide the visible text."
+msgstr "Задайте текст ссылки в блоке «Далее» или выберите «Стрелка», чтобы скрыть текст."
+
+#: kilka-second-blog.php:448
+msgid "Continue reading"
+msgstr "Читать далее"
+
+#. translators: 1: custom More link text, 2: title of the Second Blog entry.
+#: kilka-second-blog.php:460
+#, php-format
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"
+
+#: kilka-second-blog.php:573
+msgid "Example: second-blog. Use lowercase letters, numbers, and hyphens only."
+msgstr "Например, second-blog. Используйте только строчные латинские буквы, цифры и дефисы."
+
+#: kilka-second-blog.php:596
+msgid "Second Blog URL Slug"
+msgstr "Ярлык второго блога в адресе"
+
+#. Plugin Name
+#: kilka-second-blog.php:3
+msgid "Kilka Second Blog"
+msgstr "Kilka Second Blog"
+
+#. Description
+#: kilka-second-blog.php:5
+msgid "Registers the Second Blog custom post type, taxonomies, and context helpers used by the Kilka theme."
+msgstr "Добавляет второй блог с отдельными записями, рубриками, типами и метками. Помогает теме Kilka различать два блога."
+
+#. Author
+#: kilka-second-blog.php:7
+msgid "Elvira (project owner)"
+msgstr "Эльвира (владелица проекта)"

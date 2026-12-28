@@ -12,7 +12,7 @@ Create exhibitions from image, text and pause blocks.
 
 == Description ==
 
-Kilka Exhibitions is an optional first-party companion plugin for the Kilka theme fork. The theme works without it, and the plugin does not depend on Kilka Second Blog.
+Kilka Exhibitions works with the Kilka theme or another WordPress theme. You can install it on its own.
 
 Version 0.2.0 provides the portable Exhibition post type, exhibition-level metadata, and a constrained block editor. Each exhibition contains one Sequence whose ordered children can only be Image, Text, or Pause Spaces.
 
@@ -27,6 +27,14 @@ The Exhibition information document panel edits an optional public heading, the 
 == Development ==
 
 Code for this plugin was generated and modified by OpenAI Codex and Google Gemini. These tools were also used for code review, documentation and testing. Elvira is the project owner and maintainer: she sets requirements, evaluates results and decides what to publish. She does not write the code.
+
+== Translations ==
+
+English and Russian (ru_RU) are included. Choose the site language in Settings > General and your dashboard language in Users > Profile. Saved content keeps its original wording.
+
+Block editor controls also need both script translation files (JSON).
+
+To add a language, start with translations/kilka-exhibitions.pot. See https://github.com/elvira-platas/kilka/blob/main/docs/translations.md for file names and installation.
 
 == Installation ==
 
@@ -46,7 +54,7 @@ No. The two plugins are independent.
 
 = Will exhibition content stay if I switch themes? =
 
-Yes. The Exhibition post type and its metadata are registered by this plugin, so the content remains available while the plugin is active.
+Yes. Keep the plugin active. The theme displays the saved sequence. If the theme has no dedicated exhibition template or information panel, visitors can expand the information below the sequence to read the description, credits and panel captions. The Show information panel setting controls this section too.
 
 = Does version 0.2.0 include the final exhibition presentation? =
 

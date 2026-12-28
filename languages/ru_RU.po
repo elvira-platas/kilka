@@ -1,0 +1,587 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kilka\n"
+"PO-Revision-Date: 2026-12-27 13:12+0400\n"
+"Last-Translator: Kilka project contributors\n"
+"Language-Team: Russian\n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Domain: kilka\n"
+
+#: 404.php:17
+msgid "Error 404"
+msgstr "Ошибка 404"
+
+#: 404.php:27
+msgid "Page not found"
+msgstr "Страница не найдена"
+
+#: 404.php:28
+msgid "Back to home"
+msgstr "На главную"
+
+#. translators: 1: number of comments, 2: post title.
+#: comments.php:34
+#, php-format
+msgctxt "comments title"
+msgid "%1$s comment on “%2$s”"
+msgid_plural "%1$s comments on “%2$s”"
+msgstr[0] "%1$s комментарий к записи «%2$s»"
+msgstr[1] "%1$s комментария к записи «%2$s»"
+msgstr[2] "%1$s комментариев к записи «%2$s»"
+
+#: comments.php:64
+msgid "Comments are closed."
+msgstr "Обсуждение закрыто."
+
+#: footer.php:14
+msgid "Back to top"
+msgstr "Наверх"
+
+#: functions.php:53
+msgid "Primary"
+msgstr "Основное меню"
+
+#: functions.php:191
+msgid "Main Blog Sidebar"
+msgstr "Боковая колонка основного блога"
+
+#: functions.php:193
+msgid "Widgets shown on the main blog."
+msgstr "Виджеты основного блога."
+
+#: functions.php:204
+msgid "Second Blog Sidebar"
+msgstr "Боковая колонка второго блога"
+
+#: functions.php:206
+msgid "Widgets shown on Second Blog pages. Leave empty for a full-width layout."
+msgstr "Виджеты на страницах второго блога. Оставьте колонку пустой, чтобы записи занимали всю ширину."
+
+#: inc/customizer.php:15 inc/customizer.php:232
+msgid "System UI (Default)"
+msgstr "Системный (по умолчанию)"
+
+#: inc/customizer.php:16
+msgid "Shafarik"
+msgstr "Shafarik"
+
+#: inc/customizer.php:77
+msgid "Main Blog Logo"
+msgstr "Логотип основного блога"
+
+#: inc/customizer.php:79
+msgid "Archive Logo"
+msgstr "Логотип архива"
+
+#: inc/customizer.php:88
+msgid "In the main blog, the centered logo links to the home page. To show the site title, remove both images, enter a site title and enable its display."
+msgstr "В основном блоге логотип по центру ведёт на главную. Чтобы вернуть название сайта, уберите оба изображения, укажите название сайта и включите его показ."
+
+#: inc/customizer.php:89
+msgid "Shown above the sections on the archive index only."
+msgstr "Рисунок появится над разделами только на главной странице архива."
+
+#: inc/customizer.php:90
+msgid "One image works in both schemes. Choose two to switch automatically."
+msgstr "Одно изображение используется в обеих схемах. Выберите два, чтобы они менялись вместе со схемой."
+
+#: inc/customizer.php:99
+msgid "Light scheme image"
+msgstr "Изображение для светлой темы"
+
+#: inc/customizer.php:99
+msgid "Dark scheme image"
+msgstr "Изображение для тёмной темы"
+
+#: inc/customizer.php:115
+msgid "Phone size (px)"
+msgstr "Размер на телефоне (пиксели)"
+
+#: inc/customizer.php:115
+msgid "Desktop size (px)"
+msgstr "Размер на компьютере (пиксели)"
+
+#: inc/customizer.php:153
+msgid "Kilka Theme Options"
+msgstr "Настройки темы Kilka"
+
+#: inc/customizer.php:154
+msgid "Customize site appearance, post listings, the footer, and Second Blog content."
+msgstr "Настройте оформление сайта, списки записей, подвал и вступление второго блога."
+
+#: inc/customizer.php:161
+msgid "Main Blog Layout"
+msgstr "Макет основного блога"
+
+#: inc/customizer.php:162
+msgid "The Main Blog sidebar is hidden by default. Enable it here, then add widgets under Appearance → Widgets."
+msgstr "По умолчанию боковая колонка скрыта. Включите её здесь и добавьте виджеты в разделе «Внешний вид → Виджеты»."
+
+#: inc/customizer.php:172
+msgid "Show Main Blog Sidebar"
+msgstr "Показывать боковую колонку основного блога"
+
+#: inc/customizer.php:178
+msgid "Comments"
+msgstr "Комментарии"
+
+#: inc/customizer.php:188
+msgid "Show avatars in comments"
+msgstr "Показывать аватары в комментариях"
+
+#: inc/customizer.php:189
+msgid "Avatars must also be enabled in Settings → Discussion. By default, WordPress loads them from Gravatar, which receives visitors’ IP addresses."
+msgstr "Аватары должны быть включены и в разделе «Настройки → Обсуждение». По умолчанию WordPress загружает их с Gravatar. При этом сервис получает IP-адреса посетителей."
+
+#: inc/customizer.php:195 template-parts/site-announcement.php:13
+msgid "Announcement"
+msgstr "Объявление"
+
+#: inc/customizer.php:198
+msgid "Show a short announcement at the top of the main blog. Both dates include the full day in the site’s time zone. Leave both blank for no time limit. If the end date comes first, the announcement stays hidden."
+msgstr "Короткое объявление вверху первой страницы основного блога. Обе даты включаются в срок показа по времени сайта. Оставьте даты пустыми, чтобы показывать объявление бессрочно. Если конец указан раньше начала, объявление будет скрыто."
+
+#: inc/customizer.php:202
+msgid "Show announcement"
+msgstr "Показывать объявление"
+
+#: inc/customizer.php:203
+msgid "Announcement text"
+msgstr "Текст объявления"
+
+#: inc/customizer.php:204
+msgid "Announcement URL"
+msgstr "Адрес ссылки в объявлении"
+
+#: inc/customizer.php:205
+msgid "Show from"
+msgstr "Показывать с"
+
+#: inc/customizer.php:206
+msgid "Show until"
+msgstr "Показывать по"
+
+#: inc/customizer.php:229
+msgid "Announcement font"
+msgstr "Шрифт объявления"
+
+#: inc/customizer.php:232
+msgid "Kelly Slab"
+msgstr "Kelly Slab"
+
+#: inc/customizer.php:241
+msgid "Homepage Header Image"
+msgstr "Изображение в шапке главной страницы"
+
+#: inc/customizer.php:242
+msgid "Shown only at the top of the site homepage."
+msgstr "Появляется только вверху главной страницы сайта."
+
+#: inc/customizer.php:252
+msgid "General Background"
+msgstr "Общий фон"
+
+#: inc/customizer.php:253
+msgid "Used by the Main Blog and standard pages. Second Blog and Exhibitions use their own backgrounds."
+msgstr "Для основного блога и обычных страниц. У второго блога и выставок свой фон."
+
+#: inc/customizer.php:267
+msgid "Site Title Font Family"
+msgstr "Шрифт названия сайта"
+
+#: inc/customizer.php:279
+msgid "Site Title Font Size (px)"
+msgstr "Размер шрифта названия сайта (пиксели)"
+
+#: inc/customizer.php:280
+msgid "This is the maximum size. Kilka reduces large titles on narrower screens."
+msgstr "Это максимальный размер. На узких экранах Kilka уменьшает крупные названия."
+
+#: inc/customizer.php:293
+msgid "Footer"
+msgstr "Подвал сайта"
+
+#: inc/customizer.php:304
+msgid "Copyright holder"
+msgstr "Правообладатель"
+
+#: inc/customizer.php:305
+msgid "Leave blank to hide the copyright line."
+msgstr "Оставьте поле пустым, чтобы скрыть строку об авторских правах."
+
+#: inc/customizer.php:316
+msgid "First Link Text"
+msgstr "Текст первой ссылки"
+
+#: inc/customizer.php:327
+msgid "First Link URL"
+msgstr "Адрес первой ссылки"
+
+#: inc/customizer.php:338
+msgid "Second Link Text"
+msgstr "Текст второй ссылки"
+
+#: inc/customizer.php:349
+msgid "Second Link URL"
+msgstr "Адрес второй ссылки"
+
+#: inc/customizer.php:356
+msgid "Post Listings"
+msgstr "Списки записей"
+
+#: inc/customizer.php:357
+msgid "Customize the Continue Reading link. Colors apply to the Main Blog."
+msgstr "Настройки ссылки «Читать далее». Выбранные цвета действуют в основном блоге."
+
+#: inc/customizer.php:364 template-parts/content-search.php:60 template-parts/content.php:82
+msgid "Continue Reading"
+msgstr "Читать далее"
+
+#: inc/customizer.php:368
+msgid "Link Text"
+msgstr "Текст ссылки"
+
+#: inc/customizer.php:379
+msgid "Format"
+msgstr "Формат"
+
+#: inc/customizer.php:383
+msgid "Text Only"
+msgstr "Только текст"
+
+#: inc/customizer.php:384
+msgid "Arrow Only (→)"
+msgstr "Только стрелка (→)"
+
+#: inc/customizer.php:385
+msgid "Text + Arrow (→)"
+msgstr "Текст + стрелка (→)"
+
+#: inc/customizer.php:391
+msgid "Light scheme color"
+msgstr "Цвет в светлой теме"
+
+#: inc/customizer.php:392
+msgid "Dark scheme color"
+msgstr "Цвет в тёмной теме"
+
+#: inc/customizer.php:411
+msgid "Font Weight"
+msgstr "Насыщенность шрифта"
+
+#: inc/customizer.php:415
+msgid "Light (300)"
+msgstr "Светлый (300)"
+
+#: inc/customizer.php:416
+msgid "Normal (400)"
+msgstr "Обычный (400)"
+
+#: inc/customizer.php:417
+msgid "Medium (500)"
+msgstr "Средний (500)"
+
+#: inc/customizer.php:418
+msgid "Semi-Bold (600)"
+msgstr "Полужирный (600)"
+
+#: inc/customizer.php:419
+msgid "Bold (700)"
+msgstr "Жирный (700)"
+
+#: inc/customizer.php:420
+msgid "Extra-Bold (800)"
+msgstr "Сверхжирный (800)"
+
+#: inc/customizer.php:429
+msgid "Second Blog"
+msgstr "Второй блог"
+
+#: inc/customizer.php:432
+msgid "The heading and description appear above the list of Second Blog posts. The notice also appears on individual posts. The source note follows the list."
+msgstr "Заголовок и описание видны над списком записей второго блога. Пометка видна и в отдельных записях. Сноска находится под списком."
+
+#: inc/customizer.php:447
+msgid "Second Blog Heading"
+msgstr "Заголовок второго блога"
+
+#: inc/customizer.php:464
+msgid "Second Blog Description"
+msgstr "Описание второго блога"
+
+#: inc/customizer.php:481
+msgid "Second Blog Disclosure"
+msgstr "Пометка ко второму блогу"
+
+#: inc/customizer.php:482
+msgid "Optional notice shown below the Second Blog description."
+msgstr "Необязательная пометка под описанием второго блога."
+
+#: inc/customizer.php:499
+msgid "Second Blog Source Note"
+msgstr "Сноска об источнике"
+
+#: inc/customizer.php:500
+msgid "Optional footnote below the post list and search results in the Second Blog."
+msgstr "Необязательная сноска под списком записей и результатами поиска во втором блоге."
+
+#: inc/customizer.php:517
+msgid "Second Blog Source Title"
+msgstr "Название источника"
+
+#: inc/customizer.php:534
+msgid "Second Blog Source URL"
+msgstr "Адрес источника"
+
+#: inc/footer/footer-1.php:21
+msgid "Powered by WordPress"
+msgstr "Сайт работает на WordPress"
+
+#: inc/header/header-1.php:8
+msgid "Skip to content"
+msgstr "Перейти к содержимому"
+
+#: inc/header/header-1.php:36
+msgid "Home"
+msgstr "Главная"
+
+#: inc/header/header-1.php:47 inc/header/header-1.php:129
+msgid "Menu"
+msgstr "Меню"
+
+#: inc/header/header-1.php:53
+msgid "Color scheme"
+msgstr "Цветовая схема"
+
+#: inc/header/header-1.php:55
+msgctxt "color scheme option"
+msgid "Auto"
+msgstr "Авто"
+
+#: inc/header/header-1.php:56
+msgctxt "color scheme option"
+msgid "Light"
+msgstr "Светлая"
+
+#: inc/header/header-1.php:57
+msgctxt "color scheme option"
+msgid "Dark"
+msgstr "Тёмная"
+
+#: inc/header/header-1.php:104
+msgid "Go to source note"
+msgstr "Перейти к сноске об источнике"
+
+#: inc/reading.php:54
+msgid "Reading byline"
+msgstr "Автор произведения"
+
+#: inc/reading.php:58
+msgid "Reading text"
+msgstr "Текст произведения"
+
+#: inc/reading.php:62
+msgid "Reading note"
+msgstr "Примечание к произведению"
+
+#: inc/reading.php:69
+msgid "Reader"
+msgstr "Читалка"
+
+#: inc/template-functions.php:232
+msgid "Floating image"
+msgstr "Парящее изображение"
+
+#. translators: %s: post date.
+#: inc/template-tags.php:39
+#, php-format
+msgctxt "post date"
+msgid "%s"
+msgstr "%s"
+
+#. translators: %s: post author.
+#: inc/template-tags.php:60
+#, php-format
+msgctxt "post author"
+msgid "%s"
+msgstr "%s"
+
+#. translators: used between list items, there is a space after the comma
+#: inc/template-tags.php:79 inc/template-tags.php:83 inc/template-tags.php:84 template-parts/content-search.php:20 template-parts/content-search.php:21 template-parts/content-search.php:23 template-parts/content-search.php:24 template-parts/content-search.php:43 template-parts/content-search.php:77 template-parts/content-search.php:80 template-parts/content-search.php:81 template-parts/content.php:18 template-parts/content.php:19 template-parts/content.php:21 template-parts/content.php:22 template-parts/content.php:41 template-parts/content.php:101 template-parts/content.php:104 template-parts/content.php:105
+msgctxt "list item separator"
+msgid ", "
+msgstr ", "
+
+#. translators: %s: post title
+#: inc/template-tags.php:104
+#, php-format
+msgid "Leave a Comment<span class=\"screen-reader-text\"> on %s</span>"
+msgstr "Оставить комментарий<span class=\"screen-reader-text\"> к записи «%s»</span>"
+
+#. translators: %s: Name of current post. Only visible to screen readers
+#: inc/template-tags.php:121 template-parts/content-page.php:39
+#, php-format
+msgid "Edit <span class=\"screen-reader-text\">%s</span>"
+msgstr "Редактировать <span class=\"screen-reader-text\">«%s»</span>"
+
+#: inc/template-tags.php:214 template-parts/content.php:68
+msgid "Continue reading"
+msgstr "Читать далее"
+
+#. translators: %s: post title.
+#: inc/template-tags.php:217
+#, php-format
+msgid "Continue reading: %s"
+msgstr "Читать далее «%s»"
+
+#: page-templates/reading.php:41
+msgid "Document pages"
+msgstr "Страницы произведения"
+
+#: patterns/reader-link.php:15
+msgid "Read story"
+msgstr "Читать рассказ"
+
+#: patterns/reading-document.php:13
+msgid "Author name"
+msgstr "Имя автора"
+
+#: patterns/reading-document.php:18
+msgid "Add the text here. Use paragraphs, headings, images, and separators in their reading order."
+msgstr "Добавьте текст. Используйте абзацы, заголовки, изображения и разделители в порядке чтения."
+
+#: patterns/reading-document.php:24
+msgid "Optional source or rights note. Remove this group if it is not needed."
+msgstr "Необязательное примечание об источнике или правах. Удалите эту группу, если она не нужна."
+
+#: searchform.php:17
+msgctxt "label"
+msgid "Search for:"
+msgstr "Что найти?"
+
+#: searchform.php:26
+msgctxt "submit button"
+msgid "Search"
+msgstr "Найти"
+
+#: single.php:30
+msgid "Previous post:"
+msgstr "Предыдущая запись"
+
+#: single.php:31
+msgid "Next post:"
+msgstr "Следующая запись"
+
+#: template-parts/content-none.php:19
+msgid "There are no posts here yet."
+msgstr "Здесь пока нет записей."
+
+#. translators: 1: link to WP admin new post page.
+#: template-parts/content-none.php:26
+#, php-format
+msgid "Ready to publish your first post? <a href=\"%1$s\">Get started here</a>."
+msgstr "Готовы опубликовать первую запись? <a href=\"%1$s\">Начните здесь</a>."
+
+#: template-parts/content-none.php:40
+msgid "Nothing found"
+msgstr "Ничего не найдено"
+
+#: template-parts/content-none.php:45
+msgid "No results found. Try different search terms."
+msgstr "Ничего не найдено. Попробуйте изменить поисковый запрос."
+
+#: template-parts/content-page.php:25 template-parts/content.php:115
+msgid "Pages:"
+msgstr "Страницы"
+
+#: template-parts/content-search.php:85 template-parts/content.php:109
+#, php-format
+msgid "%1$s"
+msgstr "%1$s"
+
+#. translators: %s: Post title, for screen readers only.
+#: template-parts/content.php:73
+#, php-format
+msgid "Continue reading<span class=\"screen-reader-text\"> \"%s\"</span>"
+msgstr "Читать далее<span class=\"screen-reader-text\"> «%s»</span>"
+
+#: template-parts/exhibition-information.php:37
+msgid "About this exhibition"
+msgstr "О выставке"
+
+#: template-parts/exhibition-information.php:41
+msgid "Close information"
+msgstr "Закрыть сведения о выставке"
+
+#: template-parts/exhibition-information.php:46
+msgid "Exhibition information"
+msgstr "Сведения о выставке"
+
+#: template-parts/exhibition-information.php:59
+msgid "Creator"
+msgstr "Автор"
+
+#: template-parts/exhibition-information.php:65
+msgid "Rights"
+msgstr "Права"
+
+#: template-parts/exhibition-information.php:75
+msgid "Works"
+msgstr "Работы"
+
+#: template-parts/second-blog-source-note.php:16
+msgid "Source note"
+msgstr "Сноска об источнике"
+
+#: template-parts/second-blog-source-note.php:19
+msgid "Back to source marker"
+msgstr "Вернуться к знаку сноски"
+
+#. Theme Name
+#: style.css:2
+msgid "Kilka"
+msgstr "Kilka"
+
+#. Description
+#: style.css:6
+msgid "A personal WordPress blog theme based on the original Kilka theme by Asha Themes (https://ashathemes.com), with custom layout and content features."
+msgstr "Тема для личного блога на WordPress с дополнительными возможностями оформления и публикации. Основана на оригинальной теме Kilka от Asha Themes (https://ashathemes.com)."
+
+#. Author
+#: style.css:4
+msgid "Elvira (project owner)"
+msgstr "Эльвира (владелица проекта)"
+
+#. Title
+#: patterns/reader-link.php:3
+msgctxt "Pattern title"
+msgid "Reader link"
+msgstr "Ссылка на читалку"
+
+#. Description
+#: patterns/reader-link.php:9
+msgctxt "Pattern description"
+msgid "An editable link to a reading page with an automatic arrow. Replace the label and link address."
+msgstr "Ссылка на страницу чтения. Укажите текст и адрес ссылки. Стрелка появится автоматически."
+
+#. Title
+#: patterns/reading-document.php:3
+msgctxt "Pattern title"
+msgid "Reading document"
+msgstr "Произведение для чтения"
+
+#. Description
+#: patterns/reading-document.php:7
+msgctxt "Pattern description"
+msgid "A byline, continuous reading text, and an optional source or rights note. Use with the Reading page template."
+msgstr "Имя автора, текст произведения и необязательное примечание об источнике или правах. Используйте с шаблоном страницы «Чтение»."
+
+#. Template Name
+#: page-templates/reading.php:3
+msgid "Reading"
+msgstr "Чтение"

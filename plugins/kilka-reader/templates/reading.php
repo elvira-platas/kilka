@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 <main id="content" class="kilka-reading" tabindex="-1">
 <?php while ( have_posts() ) : the_post(); ?>
 <article class="kilka-reading__document">
-<h1><?php the_title(); ?></h1>
+<h1<?php echo kilka_reader_text_language_attribute( get_the_ID() ); ?>><?php the_title(); ?></h1>
 <div class="kilka-reading__content"><?php the_content(); ?></div>
 <?php wp_link_pages( array( 'before' => '<nav aria-label="' . esc_attr__( 'Document pages', 'kilka-reader' ) . '">', 'after' => '</nav>' ) ); ?>
 </article>

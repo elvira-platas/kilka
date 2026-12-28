@@ -90,7 +90,10 @@ function media_box( $key, $label, $item ) {
 function public_pages( $type, $readers = false ) {
 	$options = array( 0 => '—' );
 	foreach ( get_posts( array( 'post_type' => $type, 'numberposts' => -1, 'has_password' => false, 'orderby' => 'title', 'order' => 'ASC' ) ) as $post ) {
-		if ( reader( $post->ID ) === $readers && ! get_post_meta( $post->ID, '_kilka_archive_collection', true ) ) {
+		$selectable = 'page' === $type && ! $readers
+			? can_use_archive_page( $post->ID )
+			: reader( $post->ID ) === $readers && ! get_post_meta( $post->ID, '_kilka_archive_collection', true );
+		if ( $selectable ) {
 			$options[ $post->ID ] = get_the_title( $post ) . ' · ' . $post->post_name;
 		}
 	}
@@ -106,7 +109,7 @@ function preferences() {
 		<?php
 		choices( 'page_id', __( 'Archive page', 'kilka-archive' ), public_pages( 'page' ), $s['page'] );
 		if ( ! archive_url() ) {
-			check_box( 'create', __( 'Create /archive/ if no page is selected', 'kilka-archive' ), 1 );
+			check_box( 'create', __( 'Create and publish /archive/ if no page is selected', 'kilka-archive' ), 0 );
 		}
 		choices( 'live', __( 'Current exhibition', 'kilka-archive' ), public_pages( SHOW ), $s['live'] );
 		if ( function_exists( 'kilka_exhibitions_get_rewrite_slug' ) && get_option( 'permalink_structure' ) ) {
@@ -126,13 +129,34 @@ function preferences() {
 	<div class="ka-panel">
 		<h2><?php echo esc_html( __( 'Headings and links', 'kilka-archive' ) ); ?></h2>
 		<?php
+		$saved = get_option( SETTINGS, array() );
 		choices( 'language', __( 'Interface language', 'kilka-archive' ), array( '' => __( 'WordPress default', 'kilka-archive' ), 'ru' => 'Русский' ), $s['language'] );
 		foreach ( array(
 			'exhibitions' => __( 'Exhibition section', 'kilka-archive' ), 'issues' => __( 'Edition section', 'kilka-archive' ),
 			'after_label' => __( 'Link after an exhibition', 'kilka-archive' ),
 		) as $key => $label ) {
-			input( $key, $label, $s[ $key ] );
+			input( $key, $label, $saved[ $key ] ?? '', 'text', $s[ $key ] );
 		}
+		?>
+	</div>
+	<div class="ka-panel">
+		<h2><?php esc_html_e( 'Archive overview', 'kilka-archive' ); ?></h2>
+		<p class="description"><?php esc_html_e( 'The archive overview shows up to three past exhibitions and two editions. If a section has more, you can show a hint beside its heading. Exhibitions and editions are counted separately.', 'kilka-archive' ); ?></p>
+		<?php
+		check_box( 'hint', __( 'Show hint', 'kilka-archive' ), $s['hint'] );
+		choices( 'hint_format', __( 'Hint format', 'kilka-archive' ), array(
+			'text_arrow' => __( 'Text and arrow', 'kilka-archive' ),
+			'arrow'      => __( 'Arrow only', 'kilka-archive' ),
+			'text'       => __( 'Text only', 'kilka-archive' ),
+		), $s['hint_format'] );
+		?>
+		<div data-hint-text>
+			<?php
+			check_box( 'hint_count', __( 'Show exhibition and edition counts', 'kilka-archive' ), $s['hint_count'] );
+			input( 'hint_text', __( 'Custom hint text (optional)', 'kilka-archive' ), $s['hint_text'] );
+			?>
+		</div>
+		<?php
 		button( 'settings', __( 'Save settings', 'kilka-archive' ), true );
 		?>
 	</div></form>
@@ -359,7 +383,8 @@ function edit_entry( $id ) {
 				}
 				if ( $release && ( ! $show || get_post_field( 'post_content', $id ) ) ) {
 					$label = $show ? ( $closed ? __( 'Reopen exhibition', 'kilka-archive' ) : __( 'Cancel closing', 'kilka-archive' ) ) : __( 'Remove from archive', 'kilka-archive' );
-					button( 'withdraw', $label, false, $label . '?' );
+					$confirm = 'book' === $type ? __( 'Remove this collection from the archive and move it to drafts?', 'kilka-archive' ) : $label . '?';
+					button( 'withdraw', $label, false, $confirm );
 				}
 				?>
 			</div>
@@ -378,7 +403,10 @@ function admin_screen() {
 		'saved' => __( 'Saved.', 'kilka-archive' ), 'created' => __( 'Ready to edit.', 'kilka-archive' ),
 		'published' => __( 'Published in the archive.', 'kilka-archive' ),
 		'scheduled' => __( 'Closing scheduled.', 'kilka-archive' ),
-		'withdrawn' => __( 'Removed from the archive. Draft kept.', 'kilka-archive' ),
+		'story_withdrawn' => __( 'The story was removed from the archive. Its publication status is unchanged. A draft of the archive entry was kept.', 'kilka-archive' ),
+		'collection_withdrawn' => __( 'The collection was removed from the archive and moved to drafts.', 'kilka-archive' ),
+		'reopened' => __( 'The exhibition is open again. A draft of the archive entry was kept.', 'kilka-archive' ),
+		'closing_canceled' => __( 'The scheduled closing was canceled. A draft of the archive entry was kept.', 'kilka-archive' ),
 		'discarded' => __( 'Draft discarded.', 'kilka-archive' ),
 		'error' => get_transient( 'ka_error_' . get_current_user_id() . '_' . $id ),
 	);

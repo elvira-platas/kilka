@@ -2,7 +2,7 @@
 
 Reading documents are ordinary WordPress Pages using the **Reading** template.
 Their text stays in core blocks. The optional Kilka Reader 0.2.0 plugin adds
-reading controls, an introduction screen and document import.
+reading controls, a cover page and document import.
 
 ## Theme alone and plugin mode
 
@@ -26,8 +26,10 @@ returns to its continuous Reading template.
    **Upload file — DOCX or TXT** to import a document.
 3. Use **Edit story text** to edit the page in WordPress. Existing pages can
    also use the Reading template without importing.
-4. Set the related publication and optional Text language in Reader settings.
-5. Configure the optional introduction, preview and publish.
+4. Save the page, then follow **Reader settings** in the editor sidebar to set
+   the related publication and optional **Text language**. On an ordinary
+   page the link opens the list of reading documents.
+5. Under **Cover page**, enable **Show cover page** if desired. Preview and publish.
 
 The **Reading document** pattern provides byline, text and note groups. It is
 optional. Remove placeholders before publication. Use H2 for chapters and H3
@@ -52,12 +54,19 @@ in the site style guide (Russian).
 ## Controls
 
 - Text size: 80–160% in steps of 10%, with reset.
-- Alignment: left by default, with optional justification and browser-native
-  hyphenation. Text language supplies the document's language tag.
+- Reader opens Russian prose justified and other languages left aligned.
+  **Text language** takes precedence over the site language. Regional tags
+  such as `ru-RU` count as Russian. The settings form also accepts `ru_RU`
+  and saves it as `ru-RU`. Clear the field to use the site language.
+  An invalid format triggers a warning and leaves the previous language
+  in place. Readers can switch alignment either way.
 - Palettes: Light (default), Cream, Neutral and Graphite. They are independent
   of the site's saved color preference.
 - Contents and Reading settings use separate keyboard-accessible tabs when
   chapters exist. Documents without chapters open settings directly.
+  Scrolling to the end highlights the last chapter. When several short
+  chapters share the final screen, Contents keeps the one you selected
+  even if you rotate the screen. Scrolling away clears that choice.
 - Close reader and Reading settings remain available during ordinary reading.
   Escape closes settings and returns focus to its button.
 
@@ -69,20 +78,56 @@ Public controls include English, Russian and German. They use the document's
 Text language when supported, then the supported site language, then English.
 Admin labels follow the WordPress admin locale. Translation files are local.
 
+## Justification and word breaks
+
+With justification enabled, Reader suggests line breaks in Russian words
+of at least six letters, leaving at least three letters on each side.
+The browser chooses which breaks to use and leaves the last line aligned
+left. Very narrow screens and large type can still produce wide spaces.
+For other languages, automatic hyphenation depends on the browser.
+
+The Russian rules run in the existing Reader script. They apply to prose
+in paragraphs and lists and skip passages marked with another language,
+headings, the cover, bylines, captions, notes, links and code. The WordPress
+Footnotes block keeps its own alignment and word breaks. Author-supplied
+hyphens, soft hyphens and line breaks stay in place. Choosing left alignment
+removes the suggested breaks. Reader also removes its own breaks for printing
+and while the browser copies a selection, even if it includes the title or
+cover. Select All leaves the page counter and part links out of the copy.
+The browser handles formatting such as italics when copying to a rich text
+editor. The WordPress editor and saved text are unchanged.
+
 ## Pagination and fullscreen
 
 Pages use CSS columns on the original document. Scrolling is the fallback
-without JavaScript, pagination support or enough viewport height. Page count
-changes with text size and viewport dimensions; reflow preserves a text anchor.
-Printing restores continuous flow. Existing manual WordPress page breaks retain
-their page links.
+without JavaScript, pagination support or enough viewport height. Switching
+to scrolling and straight back returns to the same page. Scrolling or choosing
+a chapter sets a new reading position. Changing size, alignment or orientation
+keeps that passage in view even when the page number changes.
+In scrolling mode, Reader remembers a character near the top of the screen.
+When the width changes, Reader finds that character in the new layout, even
+if the browser has already moved the scrollbar to the end of the story.
+The position lasts only while the page is open.
+Printing restores continuous flow. If you insert a WordPress **Page Break**,
+each part opens at its own address and has its own screen count. The numbered
+**Parts** links follow the text in both reading modes. Without JavaScript
+the standard WordPress links remain available.
 
 Swipe left to advance or right to go back. A swipe can start over the text
 or in either margin. With a mouse, drag from a side edge. You can hold the
-page in place or drag it back to cancel. The icons, arrow keys and Page Up/Down
-also turn pages. Page turns use a flat slide. Temporary visual copies are
-inert, hidden from assistive technology and removed after the gesture.
-Reduced motion uses immediate page changes.
+page in place or drag it back to cancel. You can also use the page buttons.
+
+Press Right Arrow or Page Down to advance, and Left Arrow or Page Up to go
+back. When a settings tab has focus, Left and Right switch tabs. Press Escape
+to close the panel and resume paging immediately from the keyboard.
+
+The moving sheet slides over the original document. For
+ordinary paragraphs, Reader copies just the surrounding passage for the slide.
+When a passage continues inside a Group block, its first paragraph keeps
+the same position on the moving sheet, including in nested groups with padding.
+The temporary sheet is inert, hidden from assistive technology and removed
+after the gesture. Document length does not disable the effect. Reduced motion
+uses immediate page changes.
 
 On phones in paginated mode, Reader disables selection and the long-press
 menu on story and cover text. Switch to scrolling mode to select text.
@@ -96,15 +141,15 @@ brief translated hint. The page count remains visible in paginated mode.
 Leaving fullscreen restores the strip. Device behavior still depends on the
 browser's Fullscreen API support.
 
-## Introduction screen
+## Cover page
 
-**Introduction — Space** adds an optional cover before the document, disabled
-by default. It supports a local image, title, author, short line, colors, font
-settings and responsive composition. A separate phone image and phone-specific
+The **Cover page** column shows whether the cover is enabled. It is off
+by default. A cover can use text alone or include a local image. You can set
+the title, author, short line, colors, fonts and layout. A separate phone image and phone-specific
 title breaks are optional. Playfair Display, Cormorant Garamond, Montserrat and
 Ruslan Display are bundled locally with their licenses.
 
-The introduction is outside the story page count and independent of text size,
+The cover page is outside the story page count and independent of text size,
 alignment and palette settings. It remains above the story in scrolling mode
 and without JavaScript. Its editor groups controls into Text, Fonts, Image and
 Composition with responsive previews.
@@ -141,7 +186,7 @@ are outside its control; use local media when avoiding third-party requests.
 Content remains in `post_content`. The related publication and document language
 use `_kilka_reader_publication` and `_kilka_reader_language` metadata; editor
 writes require WordPress capabilities and nonce checks. Controls and temporary
-page-turn copies are not saved into document content.
+page-turn layers and suggested word breaks exist only in the open document.
 
 Pagination targets horizontal, left-to-right prose. Complex layouts and long
 documents need their own device checks. EPUB generation is not included.

@@ -1,273 +1,581 @@
-#, fuzzy
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: Kilka\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-01-05 09:15+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: \n"
-"Language: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Project-Id-Version: kilka\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Version: 2.5.0; wp-5.5.3\n"
-"X-Domain: kilka"
+"X-Domain: kilka\n"
 
-#. used between list items, there is a space after the comma
-#: inc/template-tags.php:63
-msgid ", "
-msgstr ""
-
-#: 404.php:16
-msgid "404 Error Page"
-msgstr ""
-
-#: functions.php:132
-msgid "Add widgets here."
-msgstr ""
-
-#. Author of the theme
-msgid "ashathemes"
+#: 404.php:17
+msgid "Error 404"
 msgstr ""
 
 #: 404.php:27
-msgid "Back To Home"
+msgid "Page not found"
 msgstr ""
 
-#: footer.php:18
-msgid "Back to top"
+#: 404.php:28
+msgid "Back to home"
 msgstr ""
 
-#. 1: list of categories.
-#: inc/template-tags.php:66
-#, php-format
-msgid "Category %1$s"
-msgstr ""
-
-#: inc/header/header-1.php:45
-msgid "Close Menu"
-msgstr ""
-
-#: comments.php:68
-msgid "Comments are closed."
-msgstr ""
-
-#. 1: comment count number, 2: title.
-#: comments.php:41
+#. translators: 1: number of comments, 2: post title.
+#: comments.php:34
 #, php-format
 msgctxt "comments title"
-msgid "%1$s thought on &ldquo;%2$s&rdquo;"
-msgid_plural "%1$s thoughts on &ldquo;%2$s&rdquo;"
+msgid "%1$s comment on “%2$s”"
+msgid_plural "%1$s comments on “%2$s”"
 msgstr[0] ""
 msgstr[1] ""
 
-#: template-parts/content.php:58
-msgid "Continue Reading"
+#: comments.php:64
+msgid "Comments are closed."
 msgstr ""
 
-#. %s: post title.
-#: inc/template-tags.php:190
-#, php-format
-msgid "Continue reading: %s"
-msgstr ""
-
-#. %s: Name of current post. Only visible to screen readers
-#: template-parts/content.php:46
-#, php-format
-msgid "Continue reading<span class=\"screen-reader-text\"> \"%s\"</span>"
-msgstr ""
-
-#. Name of the theme
-msgid "Kilka"
-msgstr ""
-
-#: single.php:31
-msgid "Next post:"
-msgstr ""
-
-#: inc/header/header-1.php:29
-msgid "Menu"
-msgstr ""
-
-#: page-templates/exhibition-prototype.php
-msgid "Back to site"
-msgstr ""
-
-#: page-templates/exhibition-prototype.php
-msgid "About this exhibition"
-msgstr ""
-
-#: page-templates/exhibition-prototype.php
-msgid "Exhibition"
-msgstr ""
-
-#: page-templates/exhibition-prototype.php
-#. translators: 1: current image number, 2: total image count, 3: image description.
-msgid "Image %1$s of %2$s: %3$s"
-msgstr ""
-
-#: page-templates/exhibition-prototype.php
-msgid "Close information"
-msgstr ""
-
-#: page-templates/exhibition-prototype.php
-msgid "Works in this prototype"
-msgstr ""
-
-#: inc/customizer.php
-msgid "Second Blog Disclosure"
-msgstr ""
-
-#: inc/customizer.php
-msgid "Optional notice shown below the Second Blog description."
-msgstr ""
-
-#. Description of the theme
-msgid ""
-"Kilka Theme is wordpress blog theme for personal use. Fully responsive "
-"design displays beautifully across desktop, mobile, and all devices. Easy "
-"installation allows you to start post blogs immediately after the activation."
-msgstr ""
-
-#. %s: Name of current post. Only visible to screen readers
-#: inc/template-tags.php:100 template-parts/content-page.php:39
-#, php-format
-msgid "Edit <span class=\"screen-reader-text\">%s</span>"
-msgstr ""
-
-#. URI of the theme
-msgid "https://github.com/ashathemes/kilka"
-msgstr ""
-
-#. Author URI of the theme
-msgid "https://profiles.wordpress.org/ashathemes"
-msgstr ""
-
-#: inc/footer/footer-1.php:13
-msgid "https://wordpress.org/"
-msgstr ""
-
-#: template-parts/content-none.php:44
-msgid ""
-"It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps "
-"searching can help."
-msgstr ""
-
-#. %s: post title
-#: inc/template-tags.php:83
-#, php-format
-msgid "Leave a Comment<span class=\"screen-reader-text\"> on %s</span>"
-msgstr ""
-
-#. used between list items, there is a space after the comma
-#: inc/template-tags.php:70
-msgctxt "list item separator"
-msgid ", "
-msgstr ""
-
-#: template-parts/content-none.php:14
-msgid "Nothing Found"
-msgstr ""
-
-#. 1: title.
-#: comments.php:35
-#, php-format
-msgid "One thought on &ldquo;%1$s&rdquo;"
-msgstr ""
-
-#: 404.php:26
-msgid "Page not found!"
-msgstr ""
-
-#: template-parts/content-page.php:25 template-parts/content.php:62
-msgid "Pages:"
-msgstr ""
-
-#. %s: post author.
-#: inc/template-tags.php:46
-#, php-format
-msgctxt "post author"
-msgid "By %s"
-msgstr ""
-
-#. %s: post date.
-#: inc/template-tags.php:30
-#, php-format
-msgctxt "post date"
-msgid "On %s"
+#: footer.php:14
+msgid "Back to top"
 msgstr ""
 
 #: functions.php:53
 msgid "Primary"
 msgstr ""
 
-#: single.php:30
-msgid "Previous post:"
+#: functions.php:191
+msgid "Main Blog Sidebar"
 msgstr ""
 
-#. %s: CMS name, i.e. WordPress.
-#: inc/footer/footer-1.php:16
-#, php-format
-msgid "Proudly powered by %s"
+#: functions.php:193
+msgid "Widgets shown on the main blog."
 msgstr ""
 
-#. 1: link to WP admin new post page.
-#: template-parts/content-none.php:24
-#, php-format
-msgid ""
-"Ready to publish your first post? <a href=\"%1$s\">Get started here</a>."
+#: functions.php:204
+msgid "Second Blog Sidebar"
 msgstr ""
 
-#. %s: search query.
-#: search.php:23 search.php:40
-#, php-format
-msgid "Search Results for: %s"
+#: functions.php:206
+msgid "Widgets shown on Second Blog pages. Leave empty for a full-width layout."
 msgstr ""
 
-#: functions.php:130
-msgid "Sidebar"
+#: inc/customizer.php:15 inc/customizer.php:232
+msgid "System UI (Default)"
+msgstr ""
+
+#: inc/customizer.php:16
+msgid "Shafarik"
+msgstr ""
+
+#: inc/customizer.php:77
+msgid "Main Blog Logo"
+msgstr ""
+
+#: inc/customizer.php:79
+msgid "Archive Logo"
+msgstr ""
+
+#: inc/customizer.php:88
+msgid "In the main blog, the centered logo links to the home page. To show the site title, remove both images, enter a site title and enable its display."
+msgstr ""
+
+#: inc/customizer.php:89
+msgid "Shown above the sections on the archive index only."
+msgstr ""
+
+#: inc/customizer.php:90
+msgid "One image works in both schemes. Choose two to switch automatically."
+msgstr ""
+
+#: inc/customizer.php:99
+msgid "Light scheme image"
+msgstr ""
+
+#: inc/customizer.php:99
+msgid "Dark scheme image"
+msgstr ""
+
+#: inc/customizer.php:115
+msgid "Phone size (px)"
+msgstr ""
+
+#: inc/customizer.php:115
+msgid "Desktop size (px)"
+msgstr ""
+
+#: inc/customizer.php:153
+msgid "Kilka Theme Options"
+msgstr ""
+
+#: inc/customizer.php:154
+msgid "Customize site appearance, post listings, the footer, and Second Blog content."
+msgstr ""
+
+#: inc/customizer.php:161
+msgid "Main Blog Layout"
+msgstr ""
+
+#: inc/customizer.php:162
+msgid "The Main Blog sidebar is hidden by default. Enable it here, then add widgets under Appearance → Widgets."
+msgstr ""
+
+#: inc/customizer.php:172
+msgid "Show Main Blog Sidebar"
+msgstr ""
+
+#: inc/customizer.php:178
+msgid "Comments"
+msgstr ""
+
+#: inc/customizer.php:188
+msgid "Show avatars in comments"
+msgstr ""
+
+#: inc/customizer.php:189
+msgid "Avatars must also be enabled in Settings → Discussion. By default, WordPress loads them from Gravatar, which receives visitors’ IP addresses."
+msgstr ""
+
+#: inc/customizer.php:195 template-parts/site-announcement.php:13
+msgid "Announcement"
+msgstr ""
+
+#: inc/customizer.php:198
+msgid "Show a short announcement at the top of the main blog. Both dates include the full day in the site’s time zone. Leave both blank for no time limit. If the end date comes first, the announcement stays hidden."
+msgstr ""
+
+#: inc/customizer.php:202
+msgid "Show announcement"
+msgstr ""
+
+#: inc/customizer.php:203
+msgid "Announcement text"
+msgstr ""
+
+#: inc/customizer.php:204
+msgid "Announcement URL"
+msgstr ""
+
+#: inc/customizer.php:205
+msgid "Show from"
+msgstr ""
+
+#: inc/customizer.php:206
+msgid "Show until"
+msgstr ""
+
+#: inc/customizer.php:229
+msgid "Announcement font"
+msgstr ""
+
+#: inc/customizer.php:232
+msgid "Kelly Slab"
+msgstr ""
+
+#: inc/customizer.php:241
+msgid "Homepage Header Image"
+msgstr ""
+
+#: inc/customizer.php:242
+msgid "Shown only at the top of the site homepage."
+msgstr ""
+
+#: inc/customizer.php:252
+msgid "General Background"
+msgstr ""
+
+#: inc/customizer.php:253
+msgid "Used by the Main Blog and standard pages. Second Blog and Exhibitions use their own backgrounds."
+msgstr ""
+
+#: inc/customizer.php:267
+msgid "Site Title Font Family"
+msgstr ""
+
+#: inc/customizer.php:279
+msgid "Site Title Font Size (px)"
+msgstr ""
+
+#: inc/customizer.php:280
+msgid "This is the maximum size. Kilka reduces large titles on narrower screens."
+msgstr ""
+
+#: inc/customizer.php:293
+msgid "Footer"
+msgstr ""
+
+#: inc/customizer.php:304
+msgid "Copyright holder"
+msgstr ""
+
+#: inc/customizer.php:305
+msgid "Leave blank to hide the copyright line."
+msgstr ""
+
+#: inc/customizer.php:316
+msgid "First Link Text"
+msgstr ""
+
+#: inc/customizer.php:327
+msgid "First Link URL"
+msgstr ""
+
+#: inc/customizer.php:338
+msgid "Second Link Text"
+msgstr ""
+
+#: inc/customizer.php:349
+msgid "Second Link URL"
+msgstr ""
+
+#: inc/customizer.php:356
+msgid "Post Listings"
+msgstr ""
+
+#: inc/customizer.php:357
+msgid "Customize the Continue Reading link. Colors apply to the Main Blog."
+msgstr ""
+
+#: inc/customizer.php:364 template-parts/content-search.php:60 template-parts/content.php:82
+msgid "Continue Reading"
+msgstr ""
+
+#: inc/customizer.php:368
+msgid "Link Text"
+msgstr ""
+
+#: inc/customizer.php:379
+msgid "Format"
+msgstr ""
+
+#: inc/customizer.php:383
+msgid "Text Only"
+msgstr ""
+
+#: inc/customizer.php:384
+msgid "Arrow Only (→)"
+msgstr ""
+
+#: inc/customizer.php:385
+msgid "Text + Arrow (→)"
+msgstr ""
+
+#: inc/customizer.php:391
+msgid "Light scheme color"
+msgstr ""
+
+#: inc/customizer.php:392
+msgid "Dark scheme color"
+msgstr ""
+
+#: inc/customizer.php:411
+msgid "Font Weight"
+msgstr ""
+
+#: inc/customizer.php:415
+msgid "Light (300)"
+msgstr ""
+
+#: inc/customizer.php:416
+msgid "Normal (400)"
+msgstr ""
+
+#: inc/customizer.php:417
+msgid "Medium (500)"
+msgstr ""
+
+#: inc/customizer.php:418
+msgid "Semi-Bold (600)"
+msgstr ""
+
+#: inc/customizer.php:419
+msgid "Bold (700)"
+msgstr ""
+
+#: inc/customizer.php:420
+msgid "Extra-Bold (800)"
+msgstr ""
+
+#: inc/customizer.php:429
+msgid "Second Blog"
+msgstr ""
+
+#: inc/customizer.php:432
+msgid "The heading and description appear above the list of Second Blog posts. The notice also appears on individual posts. The source note follows the list."
+msgstr ""
+
+#: inc/customizer.php:447
+msgid "Second Blog Heading"
+msgstr ""
+
+#: inc/customizer.php:464
+msgid "Second Blog Description"
+msgstr ""
+
+#: inc/customizer.php:481
+msgid "Second Blog Disclosure"
+msgstr ""
+
+#: inc/customizer.php:482
+msgid "Optional notice shown below the Second Blog description."
+msgstr ""
+
+#: inc/customizer.php:499
+msgid "Second Blog Source Note"
+msgstr ""
+
+#: inc/customizer.php:500
+msgid "Optional footnote below the post list and search results in the Second Blog."
+msgstr ""
+
+#: inc/customizer.php:517
+msgid "Second Blog Source Title"
+msgstr ""
+
+#: inc/customizer.php:534
+msgid "Second Blog Source URL"
+msgstr ""
+
+#: inc/footer/footer-1.php:21
+msgid "Powered by WordPress"
 msgstr ""
 
 #: inc/header/header-1.php:8
 msgid "Skip to content"
 msgstr ""
 
-#: template-parts/content-none.php:37
-msgid ""
-"Sorry, but nothing matched your search terms. Please try again with some "
-"different keywords."
+#: inc/header/header-1.php:36
+msgid "Home"
 msgstr ""
 
-#. 1: list of tags.
-#: inc/template-tags.php:73
-#, php-format
-msgid "Tagged %1$s"
+#: inc/header/header-1.php:47 inc/header/header-1.php:129
+msgid "Menu"
 msgstr ""
 
-#. 1: Theme name, 2: Theme author.
-#: inc/footer/footer-1.php:22
-#, php-format
-msgid "Theme: %1$s by %2$s."
-msgstr ""
-
-#: inc/header/header-1.php:37
+#: inc/header/header-1.php:53
 msgid "Color scheme"
 msgstr ""
 
-#: inc/header/header-1.php:39
+#: inc/header/header-1.php:55
 msgctxt "color scheme option"
 msgid "Auto"
 msgstr ""
 
-#: inc/header/header-1.php:40
+#: inc/header/header-1.php:56
 msgctxt "color scheme option"
 msgid "Light"
 msgstr ""
 
-#: inc/header/header-1.php:41
+#: inc/header/header-1.php:57
 msgctxt "color scheme option"
 msgid "Dark"
+msgstr ""
+
+#: inc/header/header-1.php:104
+msgid "Go to source note"
+msgstr ""
+
+#: inc/reading.php:54
+msgid "Reading byline"
+msgstr ""
+
+#: inc/reading.php:58
+msgid "Reading text"
+msgstr ""
+
+#: inc/reading.php:62
+msgid "Reading note"
+msgstr ""
+
+#: inc/reading.php:69
+msgid "Reader"
+msgstr ""
+
+#: inc/template-functions.php:232
+msgid "Floating image"
+msgstr ""
+
+#. translators: %s: post date.
+#: inc/template-tags.php:39
+#, php-format
+msgctxt "post date"
+msgid "%s"
+msgstr ""
+
+#. translators: %s: post author.
+#: inc/template-tags.php:60
+#, php-format
+msgctxt "post author"
+msgid "%s"
+msgstr ""
+
+#. translators: used between list items, there is a space after the comma
+#: inc/template-tags.php:79 inc/template-tags.php:83 inc/template-tags.php:84 template-parts/content-search.php:20 template-parts/content-search.php:21 template-parts/content-search.php:23 template-parts/content-search.php:24 template-parts/content-search.php:43 template-parts/content-search.php:77 template-parts/content-search.php:80 template-parts/content-search.php:81 template-parts/content.php:18 template-parts/content.php:19 template-parts/content.php:21 template-parts/content.php:22 template-parts/content.php:41 template-parts/content.php:101 template-parts/content.php:104 template-parts/content.php:105
+msgctxt "list item separator"
+msgid ", "
+msgstr ""
+
+#. translators: %s: post title
+#: inc/template-tags.php:104
+#, php-format
+msgid "Leave a Comment<span class=\"screen-reader-text\"> on %s</span>"
+msgstr ""
+
+#. translators: %s: Name of current post. Only visible to screen readers
+#: inc/template-tags.php:121 template-parts/content-page.php:39
+#, php-format
+msgid "Edit <span class=\"screen-reader-text\">%s</span>"
+msgstr ""
+
+#: inc/template-tags.php:214 template-parts/content.php:68
+msgid "Continue reading"
+msgstr ""
+
+#. translators: %s: post title.
+#: inc/template-tags.php:217
+#, php-format
+msgid "Continue reading: %s"
+msgstr ""
+
+#: page-templates/reading.php:41
+msgid "Document pages"
+msgstr ""
+
+#: patterns/reader-link.php:15
+msgid "Read story"
+msgstr ""
+
+#: patterns/reading-document.php:13
+msgid "Author name"
+msgstr ""
+
+#: patterns/reading-document.php:18
+msgid "Add the text here. Use paragraphs, headings, images, and separators in their reading order."
+msgstr ""
+
+#: patterns/reading-document.php:24
+msgid "Optional source or rights note. Remove this group if it is not needed."
+msgstr ""
+
+#: searchform.php:17
+msgctxt "label"
+msgid "Search for:"
+msgstr ""
+
+#: searchform.php:26
+msgctxt "submit button"
+msgid "Search"
+msgstr ""
+
+#: single.php:30
+msgid "Previous post:"
+msgstr ""
+
+#: single.php:31
+msgid "Next post:"
+msgstr ""
+
+#: template-parts/content-none.php:19
+msgid "There are no posts here yet."
+msgstr ""
+
+#. translators: 1: link to WP admin new post page.
+#: template-parts/content-none.php:26
+#, php-format
+msgid "Ready to publish your first post? <a href=\"%1$s\">Get started here</a>."
+msgstr ""
+
+#: template-parts/content-none.php:40
+msgid "Nothing found"
+msgstr ""
+
+#: template-parts/content-none.php:45
+msgid "No results found. Try different search terms."
+msgstr ""
+
+#: template-parts/content-page.php:25 template-parts/content.php:115
+msgid "Pages:"
+msgstr ""
+
+#: template-parts/content-search.php:85 template-parts/content.php:109
+#, php-format
+msgid "%1$s"
+msgstr ""
+
+#. translators: %s: Post title, for screen readers only.
+#: template-parts/content.php:73
+#, php-format
+msgid "Continue reading<span class=\"screen-reader-text\"> \"%s\"</span>"
+msgstr ""
+
+#: template-parts/exhibition-information.php:37
+msgid "About this exhibition"
+msgstr ""
+
+#: template-parts/exhibition-information.php:41
+msgid "Close information"
+msgstr ""
+
+#: template-parts/exhibition-information.php:46
+msgid "Exhibition information"
+msgstr ""
+
+#: template-parts/exhibition-information.php:59
+msgid "Creator"
+msgstr ""
+
+#: template-parts/exhibition-information.php:65
+msgid "Rights"
+msgstr ""
+
+#: template-parts/exhibition-information.php:75
+msgid "Works"
+msgstr ""
+
+#: template-parts/second-blog-source-note.php:16
+msgid "Source note"
+msgstr ""
+
+#: template-parts/second-blog-source-note.php:19
+msgid "Back to source marker"
+msgstr ""
+
+#. Theme Name
+#: style.css:2
+msgid "Kilka"
+msgstr ""
+
+#. Description
+#: style.css:6
+msgid "A personal WordPress blog theme based on the original Kilka theme by Asha Themes (https://ashathemes.com), with custom layout and content features."
+msgstr ""
+
+#. Author
+#: style.css:4
+msgid "Elvira (project owner)"
+msgstr ""
+
+#. Title
+#: patterns/reader-link.php:3
+msgctxt "Pattern title"
+msgid "Reader link"
+msgstr ""
+
+#. Description
+#: patterns/reader-link.php:9
+msgctxt "Pattern description"
+msgid "An editable link to a reading page with an automatic arrow. Replace the label and link address."
+msgstr ""
+
+#. Title
+#: patterns/reading-document.php:3
+msgctxt "Pattern title"
+msgid "Reading document"
+msgstr ""
+
+#. Description
+#: patterns/reading-document.php:7
+msgctxt "Pattern description"
+msgid "A byline, continuous reading text, and an optional source or rights note. Use with the Reading page template."
+msgstr ""
+
+#. Template Name
+#: page-templates/reading.php:3
+msgid "Reading"
 msgstr ""

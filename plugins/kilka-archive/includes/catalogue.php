@@ -4,8 +4,9 @@ defined( 'ABSPATH' ) || exit;
 
 function settings() {
 	$defaults = array(
-		'page' => 0, 'live' => 0, 'after' => 1, 'books_first' => 0, 'language' => '',
+		'page' => 0, 'live' => 0, 'after' => 0, 'books_first' => 0, 'language' => '',
 		'exhibitions' => __( 'Exhibitions', 'kilka-archive' ), 'issues' => __( 'New Year editions', 'kilka-archive' ),
+		'hint' => 0, 'hint_format' => 'text_arrow', 'hint_count' => 1, 'hint_text' => '',
 		'after_label' => __( 'Past exhibitions', 'kilka-archive' ),
 	);
 	return array_intersect_key( (array) get_option( SETTINGS, array() ), $defaults ) + $defaults;
@@ -36,23 +37,20 @@ function date_ok( $day ) {
 	return $d && $d->format( 'Y-m-d' ) === $day;
 }
 
-function date_string( $day, $year = true ) {
+function date_string( $day ) {
 	if ( ! date_ok( $day ) ) {
 		return '';
 	}
+	// The interface language can differ from the site's date locale.
 	$time = new \DateTimeImmutable( $day, wp_timezone() );
-	if ( 'ru' === settings()['language'] || ( ! settings()['language'] && str_starts_with( get_locale(), 'ru' ) ) ) {
-		$months = explode( ' ', 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря' );
-		return $time->format( 'j' ) . "\u{00a0}" . $months[ (int) $time->format( 'n' ) - 1 ] . ( $year ? $time->format( ' Y' ) : '' );
-	}
-	return wp_date( $year ? get_option( 'date_format' ) : 'j F', $time->getTimestamp(), wp_timezone() );
+	return wp_date( get_option( 'date_format' ), $time->getTimestamp(), wp_timezone() );
 }
 
 function dates( $item ) {
 	$end = $item['end'] ?? '';
 	$start = $item['start'] ?? '';
 	$range = $start && $end && $start !== $end;
-	return ( $range ? date_string( $start, substr( $end, 0, 4 ) !== substr( $start, 0, 4 ) ) . ' — ' : '' ) . date_string( $end );
+	return ( $range ? date_string( $start ) . ' — ' : '' ) . date_string( $end );
 }
 
 function title( $id, $item ) {

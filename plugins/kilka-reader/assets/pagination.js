@@ -5,6 +5,8 @@
     var mode = reader.querySelector('.kilka-reader-mode');
     var nav = reader.querySelector('.kilka-reader-pages');
     if (!mode || !nav || !window.ResizeObserver) return null;
+    var settings = reader.querySelector('#kilka-reader-settings');
+    var settingsToggle = reader.querySelector('.kilka-reader-settings-toggle');
     var viewport = document.createElement('div');
     viewport.className = 'kilka-reader-viewport';
     body.before(viewport);
@@ -12,9 +14,34 @@
     var article = reader.closest('article');
     var heading = article && (article.querySelector('.kilka-reading__header') || article.querySelector('h1'));
     var headingMarker = document.createComment('Reader heading position');
+    // Both templates print wp_link_pages() after the story. Keep its real
+    // links in the text flow so the last column can make room for them.
+    var part = article && article.querySelector('.kilka-reading__content > nav > .post-page-numbers, :scope > nav > .post-page-numbers');
+    if (part) {
+      var parts = part.parentElement;
+      parts.classList.add('kilka-reader-parts');
+      if (reader.dataset.partsLabel) {
+        var label = document.createElement('span');
+        label.textContent = reader.dataset.partsLabel;
+        label.lang = nav.lang;
+        parts.prepend(label);
+      }
+      // Keep a short closing paragraph with the links when the pair fits on one sheet.
+      var last = body.lastElementChild;
+      if (last && last.matches('p')) {
+        var ending = document.createElement('div');
+        ending.className = 'kilka-reader-ending';
+        last.before(ending);
+        while (ending.nextSibling) ending.append(ending.nextSibling);
+        ending.append(parts);
+      } else {
+        body.append(parts);
+      }
+    }
     var intro = reader.querySelector('.kilka-reader-intro');
     var firstPage = intro ? -1 : 0;
     var enabled = false, page = firstPage, count = 1, stride = 1, place = null, frame, resizePending = false;
+    var markedScrollTop = null, markedWidth, scrollTimer;
     var previous = nav.querySelector('[data-reader-turn="previous"]');
     var next = nav.querySelector('[data-reader-turn="next"]');
     var number = nav.querySelector('.kilka-reader-page-number');
@@ -22,7 +49,7 @@
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     var animated = !!window.requestAnimationFrame, turnFrame = null, turnTarget = null, turnSerial = 0;
     var turnWidth = 0, turnTravel = 0, turnHeight = 0, turnLeft = 0, turnTop = 0, dragFrame = null, clickTimer = null;
-    var turnStage = null, turnSheet = null, drag = null, suppressClick = false, surfaceOverflow = null, surfaceOverflowPriority = '', surfaceOverflowChanged = false;
+    var turnStage = null, turnSheet = null, drag = null, suppressClick = false;
     function cancelDragFrame() {
       if (dragFrame !== null) cancelAnimationFrame(dragFrame);
       dragFrame = null;
@@ -35,16 +62,10 @@
       surface.removeAttribute('data-reader-turning');
       cancelDragFrame();
       clearClickSuppression();
-      body.style.removeProperty('visibility');
+      if (turnStage) viewport.scrollLeft = Math.max(0, page) * stride;
       if (intro) {
         intro.style.removeProperty('visibility');
         intro.removeAttribute('data-reader-dragging');
-      }
-      if (surfaceOverflowChanged) {
-        if (surfaceOverflow === null) surface.style.removeProperty('overflow');
-        else surface.style.setProperty('overflow', surfaceOverflow, surfaceOverflowPriority);
-        surfaceOverflow = null;
-        surfaceOverflowChanged = false;
       }
       surface.toggleAttribute('data-reader-intro-active', enabled && page === -1);
       viewport.removeAttribute('data-reader-dragging');
@@ -68,39 +89,73 @@
       removeStage();
       if (commit && target !== null) go(target);
     }
-    function pageLayer(index, className) {
+    // Keep the lower page in the original viewport. Only the sliding sheet needs a copy.
+    // Cut between ordinary paragraphs, never through inline markup or a continued word.
+    var paragraphs = body.querySelectorAll(':scope > p, .wp-block-group > p');
+    function sheetText(index) {
+      var clone = body.cloneNode(false);
+      var range = document.createRange();
+      range.selectNodeContents(body);
+      var left = turnLeft - viewport.scrollLeft;
+      function firstInColumn(column) {
+        var lo = 0, hi = paragraphs.length;
+        while (lo < hi) {
+          var mid = (lo + hi) >> 1;
+          var rect = paragraphs[mid].getClientRects()[0];
+          if (!rect) return -1;
+          if (rect.left < left + column * stride - 1) lo = mid + 1;
+          else hi = mid;
+        }
+        return lo;
+      }
+      // Include the paragraph flowing in from the previous column, and look ahead
+      // past the end so the browser makes the same widow and orphan decisions.
+      var first = index > 0 ? paragraphs[firstInColumn(index) - 1] : null;
+      var end = firstInColumn(index + 1);
+      var box = first && first.getClientRects()[0];
+      var origin = box ? Math.round((box.left - left) / stride) : 0;
+      if (origin > 0) range.setStartBefore(first);
+      if (end >= 0 && paragraphs[end]) range.setEndAfter(paragraphs[end]);
+      var fragment = range.cloneContents();
+      for (var parent = range.commonAncestorContainer; parent !== body; parent = parent.parentNode) {
+        var wrapper = parent.cloneNode(false);
+        wrapper.append(fragment);
+        fragment = wrapper;
+      }
+      clone.append(fragment);
+      if (origin > 0) {
+        // The measured offset already includes the top spacing of every
+        // enclosing group. Do not add that spacing again on the cut sheet.
+        var start = clone.querySelector('p');
+        for (var group = start.parentElement; group !== clone; group = group.parentElement) {
+          group.style.setProperty('margin-top', '0', 'important');
+          group.style.setProperty('padding-top', '0', 'important');
+          group.style.setProperty('border-top-width', '0', 'important');
+        }
+        start.style.setProperty('margin-top', Math.max(0, box.top - turnTop) + 'px', 'important');
+      }
+      clone.style.left = (origin - index) * stride + 'px';
+      clone.style.width = viewport.clientWidth + 'px';
+      return clone;
+    }
+    function pageLayer(index) {
       var layer = document.createElement('div');
+      layer.className = 'kilka-reader-turn-page';
       if (index === -1 && intro) {
         var cover = intro.cloneNode(true);
         cover.hidden = false;
         cover.style.removeProperty('visibility');
         cover.style.position = 'absolute';
-        cover.inert = true;
-        cover.setAttribute('aria-hidden', 'true');
-        layer.className = className;
         layer.append(cover);
-        return layer;
+      } else {
+        var textWindow = document.createElement('div');
+        textWindow.className = 'kilka-reader-turn-text';
+        textWindow.style.cssText = 'position:absolute;overflow:hidden;left:' + turnLeft + 'px;top:' + turnTop + 'px;width:' + viewport.clientWidth + 'px;height:' + viewport.clientHeight + 'px';
+        textWindow.append(sheetText(index));
+        layer.append(textWindow);
       }
-      var clone = body.cloneNode(true);
-      layer.className = className;
-      clone.removeAttribute('style');
-      clone.setAttribute('aria-hidden', 'true');
-      clone.inert = true;
-      clone.querySelectorAll('[id]').forEach(function (item) { item.removeAttribute('id'); });
-      clone.querySelectorAll(interactive).forEach(function (item) { item.setAttribute('tabindex', '-1'); });
-      clone.style.width = viewport.clientWidth + 'px';
-      // Do not promote an entire multi-column book into a GPU texture.
-      clone.style.left = (-index * stride) + 'px';
-      var textWindow = document.createElement('div');
-      textWindow.className = 'kilka-reader-turn-text';
-      textWindow.style.cssText = 'position:absolute;overflow:hidden;left:' + turnLeft + 'px;top:' + turnTop + 'px;width:' + viewport.clientWidth + 'px;height:' + viewport.clientHeight + 'px';
-      textWindow.append(clone);
-      var windowLayer = document.createElement('div');
-      windowLayer.className = 'kilka-reader-turn-window';
-      windowLayer.style.width = turnWidth + 'px';
-      windowLayer.style.height = turnHeight + 'px';
-      windowLayer.append(textWindow);
-      layer.append(windowLayer);
+      layer.querySelectorAll('[id]').forEach(function (item) { item.removeAttribute('id'); });
+      layer.querySelectorAll(interactive).forEach(function (item) { item.setAttribute('tabindex', '-1'); });
       return layer;
     }
     function startSlide(delta) {
@@ -126,23 +181,18 @@
       turnStage.style.height = turnHeight + 'px';
       // Going back slides the previous page in over the stationary current page.
       var movingPage = delta > 0 ? page : target;
-      turnStage.append(pageLayer(delta > 0 ? target : page, 'kilka-reader-turn-under'));
       turnSheet = document.createElement('div');
       turnSheet.className = 'kilka-reader-turn-sheet';
-      turnSheet.append(pageLayer(movingPage, 'kilka-reader-turn-page'));
+      turnSheet.append(pageLayer(movingPage));
       turnStage.append(turnSheet);
-      surfaceOverflow = surface.style.getPropertyValue('overflow') || null;
-      surfaceOverflowPriority = surface.style.getPropertyPriority('overflow');
-      surfaceOverflowChanged = true;
-      surface.style.setProperty('overflow', 'visible', 'important');
       reader.append(turnStage);
       surface.setAttribute('data-reader-turning', '');
       if (intro) intro.style.visibility = 'hidden';
-      body.style.visibility = 'hidden';
-      setSlide(0, viewport.clientHeight / 2);
+      viewport.scrollLeft = Math.max(page, target) * stride;
+      setSlide(0);
       return true;
     }
-    function setSlide(progress, pointerY) {
+    function setSlide(progress) {
       if (!turnStage) return;
       progress = Math.max(0, Math.min(1, progress));
       var width = turnWidth;
@@ -154,7 +204,7 @@
       turnSheet.style.setProperty('--reader-turn-shadow', lift * lift * (3 - 2 * lift));
     }
 
-    function settleSlide(from, destination, pointerY, commit) {
+    function settleSlide(from, destination, commit) {
       if (!commit) turnTarget = null;
       var serial = ++turnSerial;
       var start = null;
@@ -166,7 +216,7 @@
         if (start === null) start = now;
         var elapsed = Math.min(1, (now - start) / duration);
         var eased = destination ? 1 - Math.pow(1 - elapsed, 3) : Math.pow(elapsed, 3);
-        setSlide(from + (destination - from) * eased, pointerY);
+        setSlide(from + (destination - from) * eased);
         if (!commit) {
           // Return motion accelerates near its end; fade independently to avoid a snap.
           var fade = elapsed * elapsed * (3 - 2 * elapsed);
@@ -193,15 +243,18 @@
       var target = Math.max(firstPage, Math.min(count - 1, page + delta));
       if (target === page) return;
       if (!animated || reduced.matches || !startSlide(delta)) { go(target); return; }
-      settleSlide(0, 1, viewport.clientHeight / 2, true);
+      settleSlide(0, 1, true);
     }
     function selected() { var s = getSelection(); return s && !s.isCollapsed; }
-    function rangeAt(mark) {
-      if (!mark || !mark.node.isConnected) return null;
+    function characterBox(mark) {
+      if (!mark || !mark.node.isConnected || !mark.node.length) return null;
       var r = document.createRange();
       r.setStart(mark.node, Math.min(mark.offset, mark.node.length - 1));
       r.setEnd(mark.node, Math.min(mark.offset + 1, mark.node.length));
-      return r;
+      // After a soft hyphen some engines include the end of the previous
+      // line in this range. The letter itself is in the last rectangle.
+      var rects = r.getClientRects();
+      return rects[rects.length - 1] || r.getBoundingClientRect();
     }
     // Locate a text character, rather than a paragraph which may span many pages.
     function capture() {
@@ -220,7 +273,7 @@
         var low = 0, high = node.length - 1;
         while (low < high) {
           var mid = Math.floor((low + high) / 2);
-          var b = rangeAt({node: node, offset: mid}).getBoundingClientRect();
+          var b = characterBox({node: node, offset: mid});
           var before = enabled ? b.right <= box.left : b.bottom <= box.top + 1;
           if (before) low = mid + 1; else high = mid;
         }
@@ -228,6 +281,42 @@
       }
       return null;
     }
+    function markScroll() {
+      markedScrollTop = surface.scrollTop;
+      markedWidth = surface.clientWidth;
+    }
+    // A new line width can cause the browser to adjust or clamp scrollTop
+    // before reflow runs. Keep the saved character through that adjustment.
+    function atMarkedPlace() {
+      return markedScrollTop === surface.scrollTop || markedWidth !== surface.clientWidth;
+    }
+    function currentPlace() {
+      if (enabled) return place || capture();
+      if (atMarkedPlace()) return place;
+      if (surface.scrollTop === 0) return null;
+      return capture();
+    }
+    function positionScroll(mark) {
+      clearTimeout(scrollTimer);
+      place = mark;
+      var r = characterBox(mark);
+      if (r) surface.scrollTop += r.top - surface.getBoundingClientRect().top - 24;
+      markScroll();
+    }
+    function rememberScroll() {
+      clearTimeout(scrollTimer);
+      if (enabled || atMarkedPlace()) return;
+      place = currentPlace();
+      markScroll();
+    }
+    // Prefer the end of the gesture. Keep the timer for browsers without
+    // scrollend so we never scan a long story on every scroll frame.
+    surface.addEventListener('scrollend', rememberScroll);
+    surface.addEventListener('scroll', function () {
+      clearTimeout(scrollTimer);
+      if (enabled || surface.scrollTop === markedScrollTop) return;
+      scrollTimer = setTimeout(rememberScroll, 100);
+    }, {passive: true});
     function update() {
       previous.disabled = page === firstPage;
       next.disabled = page >= count - 1;
@@ -258,12 +347,17 @@
       if (remember !== false) place = capture();
     }
     function goToElement(element) {
-      if (!enabled || !body.contains(element)) return false;
+      if (!body.contains(element)) return false;
       cancelTurn(false);
       // The first fragment matters when a heading spans several columns.
       var box = element.getClientRects()[0];
       if (!box) return false;
-      go(Math.floor((box.left - viewport.getBoundingClientRect().left + viewport.scrollLeft + 1) / stride));
+      if (enabled) go(Math.floor((box.left - viewport.getBoundingClientRect().left + viewport.scrollLeft + 1) / stride));
+      else {
+        clearTimeout(scrollTimer);
+        surface.scrollTop += box.top - surface.getBoundingClientRect().top - 24;
+        markScroll();
+      }
       // Keep the chapter itself as the reflow anchor, not earlier text on its page.
       var walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
       var node;
@@ -274,7 +368,12 @@
       return true;
     }
     function reflow(mark) {
-      if (!enabled || window.matchMedia('print').matches) return;
+      if (window.matchMedia('print').matches) return;
+      if (!enabled) {
+        if (mark) positionScroll(mark);
+        else if (atMarkedPlace()) positionScroll(place);
+        return;
+      }
       cancelTurn(true);
       if (mark && page !== -1) place = mark;
       var css = getComputedStyle(surface);
@@ -284,14 +383,15 @@
       viewport.style.setProperty('--reader-page-height', height + 'px');
       stride = viewport.clientWidth + 48;
       count = Math.max(1, Math.round((viewport.scrollWidth + 48) / stride));
-      var r = page === -1 ? null : rangeAt(place);
-      var target = r ? Math.floor((r.getBoundingClientRect().left - viewport.getBoundingClientRect().left + viewport.scrollLeft + 1) / stride) : page;
+      var r = page === -1 ? null : characterBox(place);
+      var target = r ? Math.floor((r.left - viewport.getBoundingClientRect().left + viewport.scrollLeft + 1) / stride) : page;
       go(target, false);
     }
     function setMode(paged) {
       cancelTurn(true);
-      var mark = enabled ? place || capture() : capture();
       if (paged === enabled) return;
+      var mark = currentPlace();
+      clearTimeout(scrollTimer);
       enabled = paged;
       if (enabled && heading && !body.contains(heading)) { heading.before(headingMarker); body.prepend(heading); }
       if (!enabled && !intro && headingMarker.isConnected) { headingMarker.replaceWith(heading); }
@@ -304,6 +404,7 @@
       mode.querySelectorAll('button[data-reader-mode]').forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.readerMode === 'pages') === enabled)); });
       if (enabled) {
         place = mark;
+        if (!mark && surface.scrollTop === 0) page = firstPage;
         if (mark && page === -1) page = 0;
         reflow();
       } else {
@@ -311,8 +412,7 @@
         viewport.scrollLeft = 0;
         viewport.style.removeProperty('--reader-page-height');
         viewport.style.removeProperty('width');
-        var r = rangeAt(mark);
-        if (r) surface.scrollTop += r.getBoundingClientRect().top - surface.getBoundingClientRect().top - 24;
+        positionScroll(mark);
       }
     }
     mode.addEventListener('click', function (e) {
@@ -328,9 +428,11 @@
     });
     document.addEventListener('keydown', function (e) {
       if (!enabled || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || selected()) return;
-      if ((e.target.closest(interactive) && !nav.contains(e.target)) || !reader.querySelector('#kilka-reader-settings').hidden) return;
       var delta = {ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1}[e.key];
-      if (!delta) return;
+      if (!delta || (settings && !settings.hidden)) return;
+      // Closing settings returns focus to the toggle. Keep paging available there.
+      var control = e.target.closest(interactive);
+      if (control && control !== settingsToggle && !nav.contains(control)) return;
       e.preventDefault(); turn(delta);
     });
     function preventTextPress(e) {
@@ -371,7 +473,7 @@
         ? (turnControl.dataset.readerTurn === 'next' ? 1 : -1)
         : (x >= box.width - 64 ? 1 : (x <= 64 ? -1 : 0));
       if (!pending && (!delta || !startSlide(delta))) return;
-      drag = {id: e.pointerId, delta: pending ? 0 : delta, pending: pending, finger: finger, startX: e.clientX, startY: e.clientY, lastX: e.clientX, lastTime: performance.now(), velocity: 0, progress: 0, top: box.top, y: e.clientY - box.top, control: !!turnControl, moved: false};
+      drag = {id: e.pointerId, delta: pending ? 0 : delta, pending: pending, finger: finger, startX: e.clientX, startY: e.clientY, lastX: e.clientX, lastTime: performance.now(), velocity: 0, progress: 0, control: !!turnControl, moved: false};
       // A tap or long press still belongs to the browser until intent is clear.
       if (finger) return;
       var selection = getSelection();
@@ -404,12 +506,11 @@
       drag.moved = drag.moved || Math.abs(e.clientX - drag.startX) > 6;
       drag.lastX = e.clientX;
       drag.lastTime = now;
-      drag.y = e.clientY - drag.top;
       // Keep only the latest input; never queue a render for every pointer event.
       // The slide geometry is already known when the drag starts.
       if (dragFrame === null) dragFrame = requestAnimationFrame(function () {
         dragFrame = null;
-        if (drag) setSlide(drag.progress, drag.y);
+        if (drag) setSlide(drag.progress);
       });
       e.preventDefault();
     });
@@ -422,7 +523,7 @@
         return;
       }
       // Flush the final position before settling; no stale drag frame can follow it.
-      setSlide(state.progress, state.y);
+      setSlide(state.progress);
       drag = null;
       if (surface.hasPointerCapture(e.pointerId)) surface.releasePointerCapture(e.pointerId);
       var freshFlick = performance.now() - state.lastTime < 120 && state.velocity > 0.0012;
@@ -435,7 +536,7 @@
         commit = distance >= threshold || (distance >= 24 && freshFlick);
       }
       commit = commit && !cancelled;
-      settleSlide(state.progress, commit ? 1 : 0, state.y, commit);
+      settleSlide(state.progress, commit ? 1 : 0, commit);
       clearClickSuppression();
       e.preventDefault();
     }
@@ -467,12 +568,12 @@
     }, {passive: false});
     // Keyboard focus / fragment links may scroll an offscreen column into view.
     viewport.addEventListener('scroll', function () {
-      if (!enabled || page === -1) return;
+      if (!enabled || page === -1 || turnStage) return;
       var target = Math.round(viewport.scrollLeft / stride);
       if (target !== page) go(target);
     }, {passive: true});
     body.addEventListener('focusin', function (e) {
-      goToElement(e.target);
+      if (enabled) goToElement(e.target);
     });
     new ResizeObserver(function () {
       if (turnStage || drag) { resizePending = true; return; }
@@ -483,6 +584,12 @@
     mode.hidden = false;
     setMode(true);
     if (enabled) go(firstPage);
-    return {capture: function () { cancelTurn(true); return enabled ? place || capture() : capture(); }, reflow: reflow, active: function () { return enabled; }, goToElement: goToElement};
+    return {
+      capture: function () { cancelTurn(true); return currentPlace(); },
+      reflow: reflow,
+      active: function () { return enabled; },
+      goToElement: goToElement,
+      atMarkedPlace: atMarkedPlace
+    };
   };
 }());

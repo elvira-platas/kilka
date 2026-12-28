@@ -72,6 +72,55 @@ function kilka_sanitize_announcement_date( $value ) {
 	return checkdate( (int) $parts[2], (int) $parts[3], (int) $parts[1] ) ? $value : '';
 }
 
+/** Register independent, optional images without replacing the core site logo setting. */
+function kilka_customize_section_logos( $wp_customize ) {
+	$sections = array( 'blog' => __( 'Main Blog Logo', 'kilka' ) );
+	if ( function_exists( 'Kilka\Archive\archive_url' ) ) {
+		$sections['archive'] = __( 'Archive Logo', 'kilka' );
+	}
+	foreach ( $sections as $section => $title ) {
+		$prefix = 'kilka_' . $section . '_logo_';
+		$wp_customize->add_section( $prefix . 'section', array(
+			'title'       => $title,
+			'panel'       => 'kilka_theme_options_panel',
+			'priority'    => 'blog' === $section ? 26 : 27,
+			'description' => ( 'blog' === $section
+				? __( 'In the main blog, the centered logo links to the home page. To show the site title, remove both images, enter a site title and enable its display.', 'kilka' )
+				: __( 'Shown above the sections on the archive index only.', 'kilka' )
+			) . ' ' . __( 'One image works in both schemes. Choose two to switch automatically.', 'kilka' ),
+		) );
+		foreach ( array( 'light', 'dark' ) as $scheme ) {
+			$id = $prefix . $scheme;
+			$wp_customize->add_setting( $id, array(
+				'default'           => 0,
+				'sanitize_callback' => 'kilka_logo_attachment',
+			) );
+			$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, $id, array(
+				'label'     => 'light' === $scheme ? __( 'Light scheme image', 'kilka' ) : __( 'Dark scheme image', 'kilka' ),
+				'section'   => $prefix . 'section',
+				'mime_type' => 'image',
+			) ) );
+		}
+		foreach ( kilka_logo_sizes( $section ) as $device => $default ) {
+			$id  = $prefix . $device;
+			$max = kilka_logo_size_limit( $device );
+			$wp_customize->add_setting( $id, array(
+				'default'           => $default,
+				'transport'         => 'postMessage',
+				'sanitize_callback' => static function ( $value ) use ( $max ) {
+					return min( $max, max( 24, (int) $value ) );
+				},
+			) );
+			$wp_customize->add_control( $id, array(
+				'label'       => 'mobile' === $device ? __( 'Phone size (px)', 'kilka' ) : __( 'Desktop size (px)', 'kilka' ),
+				'section'     => $prefix . 'section',
+				'type'        => 'range',
+				'input_attrs' => array( 'min' => 24, 'max' => $max, 'step' => 1 ),
+			) );
+		}
+	}
+}
+
 /**
  * Add postMessage support for site title and description for the Theme Customizer.
  *
@@ -106,6 +155,8 @@ function kilka_customize_register( $wp_customize ) {
 		'priority'    => 130,
 	) );
 
+	kilka_customize_section_logos( $wp_customize );
+
 	$wp_customize->add_section( 'kilka_sidebar_section', array(
 		'title'       => __( 'Main Blog Layout', 'kilka' ),
 		'description' => __( 'The Main Blog sidebar is hidden by default. Enable it here, then add widgets under Appearance → Widgets.', 'kilka' ),
@@ -123,11 +174,28 @@ function kilka_customize_register( $wp_customize ) {
 		'type'    => 'checkbox',
 	) );
 
+	$wp_customize->add_section( 'kilka_comments_section', array(
+		'title'    => __( 'Comments', 'kilka' ),
+		'panel'    => 'kilka_theme_options_panel',
+		'priority' => 30,
+	) );
+
+	$wp_customize->add_setting( 'kilka_show_comment_avatars', array(
+		'default'           => false,
+		'sanitize_callback' => 'rest_sanitize_boolean',
+	) );
+	$wp_customize->add_control( 'kilka_show_comment_avatars', array(
+		'label'       => __( 'Show avatars in comments', 'kilka' ),
+		'description' => __( 'Avatars must also be enabled in Settings → Discussion. By default, WordPress loads them from Gravatar, which receives visitors’ IP addresses.', 'kilka' ),
+		'section'     => 'kilka_comments_section',
+		'type'        => 'checkbox',
+	) );
+
 	$wp_customize->add_section( 'kilka_announcement_section', array(
 		'title'       => __( 'Announcement', 'kilka' ),
 		'panel'       => 'kilka_theme_options_panel',
 		'priority'    => 35,
-		'description' => __( 'One short announcement above the first page of the Main Blog. Dates include the whole day in the site timezone. Leave dates empty for no time limit. A start date after the end date hides the announcement.', 'kilka' ),
+		'description' => __( 'Show a short announcement at the top of the main blog. Both dates include the full day in the site’s time zone. Leave both blank for no time limit. If the end date comes first, the announcement stays hidden.', 'kilka' ),
 	) );
 
 	$announcement_fields = array(
@@ -164,13 +232,8 @@ function kilka_customize_register( $wp_customize ) {
 		'choices' => array( 'system-ui' => __( 'System UI (Default)', 'kilka' ), 'kelly-slab' => __( 'Kelly Slab', 'kilka' ) ),
 	) );
 
-	// Keep the header text color with the other site identity controls.
-	$header_text_color_control = $wp_customize->get_control( 'header_textcolor' );
-	if ( $header_text_color_control ) {
-		$header_text_color_control->label    = __( 'Site Title and Tagline Color', 'kilka' );
-		$header_text_color_control->section  = 'title_tagline';
-		$header_text_color_control->priority = 60;
-	}
+	// The active scheme supplies the title color. Keep the visibility control.
+	$wp_customize->remove_control( 'header_textcolor' );
 
 	// Keep the optional homepage image with the theme appearance controls.
 	$header_image_section = $wp_customize->get_section( 'header_image' );
@@ -214,6 +277,7 @@ function kilka_customize_register( $wp_customize ) {
 	) );
 	$wp_customize->add_control( 'kilka_site_title_size', array(
 		'label'       => __( 'Site Title Font Size (px)', 'kilka' ),
+		'description' => __( 'This is the maximum size. Kilka reduces large titles on narrower screens.', 'kilka' ),
 		'section'     => 'title_tagline',
 		'priority'    => 55,
 		'type'        => 'number',
@@ -237,7 +301,7 @@ function kilka_customize_register( $wp_customize ) {
 		'sanitize_callback' => 'sanitize_text_field',
 	) );
 	$wp_customize->add_control( 'kilka_footer_copyright_owner', array(
-		'label'       => __( 'Copyright Name', 'kilka' ),
+		'label'       => __( 'Copyright holder', 'kilka' ),
 		'description' => __( 'Leave blank to hide the copyright line.', 'kilka' ),
 		'section'     => 'kilka_footer_section',
 		'type'        => 'text',
@@ -290,7 +354,7 @@ function kilka_customize_register( $wp_customize ) {
 	// Add Post Listings Section
 	$wp_customize->add_section( 'kilka_button_section', array(
 		'title'       => __( 'Post Listings', 'kilka' ),
-		'description' => __( 'Customize the Continue Reading link shown on post lists.', 'kilka' ),
+		'description' => __( 'Customize the Continue Reading link. Colors apply to the Main Blog.', 'kilka' ),
 		'panel'       => 'kilka_theme_options_panel',
 		'priority'    => 30,
 	) );
@@ -301,7 +365,7 @@ function kilka_customize_register( $wp_customize ) {
 		'sanitize_callback' => 'sanitize_text_field',
 	) );
 	$wp_customize->add_control( 'kilka_continue_reading_text', array(
-		'label'    => __( 'Button Text', 'kilka' ),
+		'label'    => __( 'Link Text', 'kilka' ),
 		'section'  => 'kilka_button_section',
 		'type'     => 'text',
 	) );
@@ -322,15 +386,21 @@ function kilka_customize_register( $wp_customize ) {
 		),
 	) );
 
-	// Continue Reading Color
-	$wp_customize->add_setting( 'kilka_continue_reading_color', array(
-		'default'           => '#000000',
-		'sanitize_callback' => 'sanitize_hex_color',
-	) );
-	$wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, 'kilka_continue_reading_color', array(
-		'label'    => __( 'Color', 'kilka' ),
-		'section'  => 'kilka_button_section',
-	) ) );
+	// Reuse the saved color for light mode, including on existing sites.
+	$reading_colors = array(
+		'kilka_continue_reading_color'      => array( __( 'Light scheme color', 'kilka' ), '#000000' ),
+		'kilka_continue_reading_color_dark' => array( __( 'Dark scheme color', 'kilka' ), '#b8bac1' ),
+	);
+	foreach ( $reading_colors as $key => $color ) {
+		$wp_customize->add_setting( $key, array(
+			'default'           => $color[1],
+			'sanitize_callback' => 'sanitize_hex_color',
+		) );
+		$wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, $key, array(
+			'label'   => $color[0],
+			'section' => 'kilka_button_section',
+		) ) );
+	}
 
 	// Continue Reading Font Weight
 	$wp_customize->add_setting( 'kilka_continue_reading_weight', array(
@@ -359,7 +429,7 @@ function kilka_customize_register( $wp_customize ) {
 				'title'       => __( 'Second Blog', 'kilka' ),
 				'panel'       => 'kilka_theme_options_panel',
 				'priority'    => 50,
-				'description' => __( 'Shown under the site title on Second Blog pages.', 'kilka' ),
+				'description' => __( 'The heading and description appear above the list of Second Blog posts. The notice also appears on individual posts. The source note follows the list.', 'kilka' ),
 			)
 		);
 
@@ -427,7 +497,7 @@ function kilka_customize_register( $wp_customize ) {
 			'kilka_second_blog_source_note',
 			array(
 				'label'       => __( 'Second Blog Source Note', 'kilka' ),
-				'description' => __( 'Optional footnote shown at the bottom of Second Blog pages.', 'kilka' ),
+				'description' => __( 'Optional footnote below the post list and search results in the Second Blog.', 'kilka' ),
 				'section'     => 'kilka_second_blog_intro_section',
 				'type'        => 'textarea',
 			)
@@ -492,20 +562,16 @@ function kilka_customize_partial_blogdescription() {
  * Binds JS handlers to make Theme Customizer preview reload changes asynchronously.
  */
 function kilka_customize_preview_js() {
-	wp_enqueue_script( 'kilka-customizer', get_template_directory_uri() . '/assets/js/customizer.js', array( 'customize-preview' ), '20151215', true );
+	wp_enqueue_script( 'kilka-customizer', get_template_directory_uri() . '/assets/js/customizer.js', array( 'customize-preview' ), filemtime( get_template_directory() . '/assets/js/customizer.js' ), true );
 }
 add_action( 'customize_preview_init', 'kilka_customize_preview_js' );
 
 /**
- * Enqueue Customizer controls script for Second Blog intro helpers.
+ * Open the relevant preview as each section expands.
  *
  * @return void
  */
 function kilka_customize_controls_js() {
-	if ( ! function_exists( 'kilka_get_world_note_slug' ) ) {
-		return;
-	}
-
 	$second_blog_url = '';
 
 	if ( post_type_exists( 'world_note' ) ) {
@@ -516,11 +582,21 @@ function kilka_customize_controls_js() {
 		$second_blog_url = home_url( '/' . trim( (string) kilka_get_world_note_slug(), '/' ) . '/' );
 	}
 
+	// Keep the size controls close to both media previews.
+	wp_add_inline_style(
+		'customize-controls',
+		'#sub-accordion-section-kilka_blog_logo_section .customize-control-media img,
+		 #sub-accordion-section-kilka_archive_logo_section .customize-control-media img {
+			max-height: 90px;
+			width: auto;
+			object-fit: contain;
+		}'
+	);
 	wp_enqueue_script(
 		'kilka-customizer-controls',
 		get_template_directory_uri() . '/assets/js/customizer-controls.js',
 		array( 'customize-controls' ),
-		KILKA_VERSION,
+		filemtime( get_template_directory() . '/assets/js/customizer-controls.js' ),
 		true
 	);
 
@@ -528,7 +604,9 @@ function kilka_customize_controls_js() {
 		'kilka-customizer-controls',
 		'kilkaCustomizerControls',
 		array(
-			'secondBlogUrl' => esc_url_raw( (string) $second_blog_url ),
+			'kilka_second_blog_intro_section' => esc_url_raw( (string) $second_blog_url ),
+			'kilka_blog_logo_section'         => get_post_type_archive_link( 'post' ),
+			'kilka_archive_logo_section'      => function_exists( 'Kilka\Archive\archive_url' ) ? \Kilka\Archive\archive_url() : '',
 		)
 	);
 }

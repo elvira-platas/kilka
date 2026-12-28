@@ -1,0 +1,605 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kilka-archive\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: kilka-archive\n"
+
+#: includes/actions.php:36
+msgid "A page already exists at /archive/. Select it from the list."
+msgstr ""
+
+#: includes/actions.php:38
+msgid "The address /archive/ is in use. Check the page at that address or choose another published page."
+msgstr ""
+
+#: includes/actions.php:41 includes/admin.php:6 includes/admin.php:415
+msgid "Archive"
+msgstr ""
+
+#: includes/actions.php:49
+msgid "Choose a published archive page."
+msgstr ""
+
+#: includes/actions.php:54
+msgid "Choose a published exhibition."
+msgstr ""
+
+#: includes/actions.php:78
+msgid "Choose a public story in Reader."
+msgstr ""
+
+#: includes/actions.php:83
+msgid "Enter a collection title."
+msgstr ""
+
+#: includes/actions.php:132
+msgid "Enter the first and last days of the exhibition."
+msgstr ""
+
+#: includes/actions.php:132
+msgid "Enter a publication date."
+msgstr ""
+
+#: includes/actions.php:135
+msgid "The exhibition cannot end before it starts."
+msgstr ""
+
+#: includes/actions.php:138
+msgid "Select a cover."
+msgstr ""
+
+#: includes/actions.php:142
+msgid "Publish the exhibition first."
+msgstr ""
+
+#: includes/actions.php:145
+msgid "Prepare the main scroll or select one from the Media Library."
+msgstr ""
+
+#: includes/actions.php:148
+msgid "The phone scroll is unavailable. Replace it or remove it."
+msgstr ""
+
+#: includes/actions.php:156
+msgid "Use a reduced scroll up to 1200 pixels wide."
+msgstr ""
+
+#: includes/actions.php:161
+msgid "The exhibition has changed. Capture it again."
+msgstr ""
+
+#: includes/actions.php:166
+msgid "Add at least one story to the table of contents."
+msgstr ""
+
+#: includes/actions.php:169
+msgid "Use only published, unprotected Reader pages in the contents."
+msgstr ""
+
+#: includes/actions.php:172
+msgid "The story is not public."
+msgstr ""
+
+#: includes/actions.php:175
+msgid "Select a PDF or EPUB."
+msgstr ""
+
+#: includes/actions.php:182
+msgid "You do not have permission to manage this archive."
+msgstr ""
+
+#: includes/actions.php:194 includes/admin.php:302
+msgid "This entry cannot be edited."
+msgstr ""
+
+#: includes/actions.php:200
+msgid "There is no original exhibition to restore."
+msgstr ""
+
+#: includes/actions.php:228
+msgid "Unknown action."
+msgstr ""
+
+#: includes/actions.php:246
+msgid "Select the archive page in Settings first."
+msgstr ""
+
+#: includes/actions.php:250
+msgid "Select today or a future date for the last day."
+msgstr ""
+
+#: includes/actions.php:261
+msgid "Could not save the entry."
+msgstr ""
+
+#: includes/actions.php:280
+msgid "Save the exhibition first and reload the page."
+msgstr ""
+
+#: includes/actions.php:287
+msgid "Check the capture size and image format."
+msgstr ""
+
+#: includes/admin.php:14
+msgid "Preparing the scroll. Keep this tab open."
+msgstr ""
+
+#: includes/admin.php:15
+msgid "Capture failed. Check the exhibition and its images, or choose a prepared scroll."
+msgstr ""
+
+#: includes/admin.php:16
+msgid "The scroll is too large. Choose a reduced file."
+msgstr ""
+
+#: includes/admin.php:17
+msgid "Added to Media. Preview and save the draft."
+msgstr ""
+
+#: includes/admin.php:26
+msgid "Archive settings"
+msgstr ""
+
+#: includes/admin.php:83
+msgid "Media Library"
+msgstr ""
+
+#: includes/admin.php:84 includes/admin.php:266
+msgid "Remove"
+msgstr ""
+
+#: includes/admin.php:108
+msgid "Page and navigation"
+msgstr ""
+
+#: includes/admin.php:110
+msgid "Archive page"
+msgstr ""
+
+#: includes/admin.php:112
+msgid "Create and publish /archive/ if no page is selected"
+msgstr ""
+
+#: includes/admin.php:114
+msgid "Current exhibition"
+msgstr ""
+
+#. translators: %s is the shared URL for exhibitions.
+#: includes/admin.php:120
+#, php-format
+msgid "Use %s for the Exhibitions menu link. Between shows it opens the archive."
+msgstr ""
+
+#: includes/admin.php:125
+msgid "Link to past exhibitions at the end of an open exhibition"
+msgstr ""
+
+#: includes/admin.php:126
+msgid "Show editions first"
+msgstr ""
+
+#: includes/admin.php:130
+msgid "Headings and links"
+msgstr ""
+
+#: includes/admin.php:133
+msgid "Interface language"
+msgstr ""
+
+#: includes/admin.php:133
+msgid "WordPress default"
+msgstr ""
+
+#: includes/admin.php:135
+msgid "Exhibition section"
+msgstr ""
+
+#: includes/admin.php:135
+msgid "Edition section"
+msgstr ""
+
+#: includes/admin.php:136
+msgid "Link after an exhibition"
+msgstr ""
+
+#: includes/admin.php:143
+msgid "Archive overview"
+msgstr ""
+
+#: includes/admin.php:144
+msgid "The archive overview shows up to three past exhibitions and two editions. If a section has more, you can show a hint beside its heading. Exhibitions and editions are counted separately."
+msgstr ""
+
+#: includes/admin.php:146
+msgid "Show hint"
+msgstr ""
+
+#: includes/admin.php:147
+msgid "Hint format"
+msgstr ""
+
+#: includes/admin.php:148
+msgid "Text and arrow"
+msgstr ""
+
+#: includes/admin.php:149
+msgid "Arrow only"
+msgstr ""
+
+#: includes/admin.php:150
+msgid "Text only"
+msgstr ""
+
+#: includes/admin.php:155
+msgid "Show exhibition and edition counts"
+msgstr ""
+
+#: includes/admin.php:156
+msgid "Custom hint text (optional)"
+msgstr ""
+
+#: includes/admin.php:160
+msgid "Save settings"
+msgstr ""
+
+#: includes/admin.php:173
+msgid "One story from Reader"
+msgstr ""
+
+#: includes/admin.php:174
+msgid "Choose a story"
+msgstr ""
+
+#: includes/admin.php:182
+msgid "New collection title"
+msgstr ""
+
+#: includes/admin.php:183
+msgid "Create collection"
+msgstr ""
+
+#: includes/admin.php:194
+msgid "Last day"
+msgstr ""
+
+#: includes/admin.php:197
+msgid "In archive"
+msgstr ""
+
+#: includes/admin.php:200
+msgid "Check publication"
+msgstr ""
+
+#: includes/admin.php:202
+msgid "Open"
+msgstr ""
+
+#: includes/admin.php:202
+msgid "Draft"
+msgstr ""
+
+#: includes/admin.php:218
+msgid "Prepare the scroll while the exhibition is open. Its address will stay the same."
+msgstr ""
+
+#: includes/admin.php:221 includes/view.php:119 includes/view.php:138
+msgid "No entries yet."
+msgstr ""
+
+#: includes/admin.php:229 includes/admin.php:265 includes/view.php:42
+msgid "Story"
+msgstr ""
+
+#: includes/admin.php:229 includes/view.php:42
+msgid "Collection"
+msgstr ""
+
+#: includes/admin.php:240
+msgid "Has a draft"
+msgstr ""
+
+#: includes/admin.php:243 includes/view.php:204
+msgid "Edit"
+msgstr ""
+
+#: includes/admin.php:245
+msgid "View"
+msgstr ""
+
+#: includes/admin.php:252
+msgid "New exhibition"
+msgstr ""
+
+#: includes/admin.php:259 includes/view.php:177
+msgid "Contents"
+msgstr ""
+
+#: includes/admin.php:265
+msgid "Unavailable"
+msgstr ""
+
+#: includes/admin.php:266
+msgid "Up"
+msgstr ""
+
+#: includes/admin.php:266
+msgid "Down"
+msgstr ""
+
+#: includes/admin.php:271
+msgid "Add story"
+msgstr ""
+
+#: includes/admin.php:277
+msgid "Exhibition scroll"
+msgstr ""
+
+#: includes/admin.php:279
+msgid "Capture the saved exhibition without site controls. The first image becomes the cover if none is selected."
+msgstr ""
+
+#: includes/admin.php:280
+msgid "Also capture the phone layout"
+msgstr ""
+
+#: includes/admin.php:283
+msgid "Prepare scroll"
+msgstr ""
+
+#: includes/admin.php:287
+msgid "Or select an image up to 1200 px wide. One scroll works on all screens."
+msgstr ""
+
+#: includes/admin.php:290
+msgid "Main scroll"
+msgstr ""
+
+#: includes/admin.php:291
+msgid "Phone"
+msgstr ""
+
+#: includes/admin.php:294
+msgid "Image description for screen readers"
+msgstr ""
+
+#: includes/admin.php:317
+msgid "Original in WordPress"
+msgstr ""
+
+#: includes/admin.php:320
+msgid "Closure paused. Prepare the scroll again."
+msgstr ""
+
+#: includes/admin.php:325
+msgid "Archive entry"
+msgstr ""
+
+#: includes/admin.php:326
+msgid "Title in archive"
+msgstr ""
+
+#: includes/admin.php:330
+msgid "First day"
+msgstr ""
+
+#: includes/admin.php:332
+msgid "Last day, inclusive"
+msgstr ""
+
+#: includes/admin.php:332
+msgid "Publication date"
+msgstr ""
+
+#: includes/admin.php:336
+msgid "Exhibition description"
+msgstr ""
+
+#: includes/admin.php:338
+msgid "Text position"
+msgstr ""
+
+#: includes/admin.php:341
+msgid "Above the scroll"
+msgstr ""
+
+#: includes/admin.php:342
+msgid "Left of the scroll"
+msgstr ""
+
+#: includes/admin.php:344
+msgid "On narrow screens the title, dates and description always appear above the scroll."
+msgstr ""
+
+#: includes/admin.php:347
+msgid "Short note"
+msgstr ""
+
+#: includes/admin.php:356
+msgid "Download file (PDF or EPUB)"
+msgstr ""
+
+#: includes/admin.php:357
+msgid "Leave empty to hide the download link."
+msgstr ""
+
+#: includes/admin.php:363
+msgid "Cover"
+msgstr ""
+
+#: includes/admin.php:364
+msgid "Portrait on desktop, square on phones."
+msgstr ""
+
+#: includes/admin.php:364
+msgid "Landscape on desktop, square on phones."
+msgstr ""
+
+#: includes/admin.php:367
+msgid "Publication"
+msgstr ""
+
+#: includes/admin.php:369
+msgid "Save draft"
+msgstr ""
+
+#: includes/admin.php:370
+msgid "Save and preview"
+msgstr ""
+
+#: includes/admin.php:372
+msgid "Save and preview in list"
+msgstr ""
+
+#: includes/admin.php:375
+msgid "The archive replaces the exhibition after the last day in the site time zone."
+msgstr ""
+
+#: includes/admin.php:376
+msgid "Schedule closing"
+msgstr ""
+
+#: includes/admin.php:377
+msgid "Close now"
+msgstr ""
+
+#: includes/admin.php:377
+msgid "Replace the exhibition with the scroll now?"
+msgstr ""
+
+#: includes/admin.php:379
+msgid "Update in archive"
+msgstr ""
+
+#: includes/admin.php:379
+msgid "Publish in archive"
+msgstr ""
+
+#: includes/admin.php:382
+msgid "Discard draft"
+msgstr ""
+
+#: includes/admin.php:382
+msgid "Discard unpublished changes?"
+msgstr ""
+
+#: includes/admin.php:385
+msgid "Reopen exhibition"
+msgstr ""
+
+#: includes/admin.php:385
+msgid "Cancel closing"
+msgstr ""
+
+#: includes/admin.php:385
+msgid "Remove from archive"
+msgstr ""
+
+#: includes/admin.php:386
+msgid "Remove this collection from the archive and move it to drafts?"
+msgstr ""
+
+#: includes/admin.php:400 includes/catalogue.php:8
+msgid "Exhibitions"
+msgstr ""
+
+#: includes/admin.php:400
+msgid "Editions and stories"
+msgstr ""
+
+#: includes/admin.php:400
+msgid "Settings"
+msgstr ""
+
+#: includes/admin.php:403
+msgid "Saved."
+msgstr ""
+
+#: includes/admin.php:403
+msgid "Ready to edit."
+msgstr ""
+
+#: includes/admin.php:404
+msgid "Published in the archive."
+msgstr ""
+
+#: includes/admin.php:405
+msgid "Closing scheduled."
+msgstr ""
+
+#: includes/admin.php:406
+msgid "The story was removed from the archive. Its publication status is unchanged. A draft of the archive entry was kept."
+msgstr ""
+
+#: includes/admin.php:407
+msgid "The collection was removed from the archive and moved to drafts."
+msgstr ""
+
+#: includes/admin.php:408
+msgid "The exhibition is open again. A draft of the archive entry was kept."
+msgstr ""
+
+#: includes/admin.php:409
+msgid "The scheduled closing was canceled. A draft of the archive entry was kept."
+msgstr ""
+
+#: includes/admin.php:410
+msgid "Draft discarded."
+msgstr ""
+
+#: includes/admin.php:417
+msgid "View archive"
+msgstr ""
+
+#: includes/admin.php:430
+msgid "Set up an archive page first."
+msgstr ""
+
+#: includes/catalogue.php:8
+msgid "New Year editions"
+msgstr ""
+
+#: includes/catalogue.php:10
+msgid "Past exhibitions"
+msgstr ""
+
+#: includes/frontend.php:55
+msgid "Back to contents"
+msgstr ""
+
+#. translators: %s is the file format, PDF or EPUB.
+#: includes/view.php:11
+#, php-format
+msgid "Download %s"
+msgstr ""
+
+#. translators: %s is the total number of entries in the section.
+#: includes/view.php:66
+#, php-format
+msgid "All %s"
+msgstr ""
+
+#: includes/view.php:68
+msgid "View all"
+msgstr ""
+
+#: includes/view.php:204
+msgid "Private preview"
+msgstr ""
+
+#. Plugin Name
+#: kilka-archive.php:3
+msgid "Kilka Archive"
+msgstr ""
+
+#. Description
+#: kilka-archive.php:4
+msgid "Curate past exhibitions, reader stories and collections on a single WordPress page."
+msgstr ""
+
+#. Author
+#: kilka-archive.php:6
+msgid "Elvira (project owner)"
+msgstr ""

@@ -16,9 +16,37 @@
 }
 .kilka-reader-mode button[aria-pressed="true"] { background: var(--reader-control, #e3d7bd); border-radius: 4px; }
 .kilka-reader-pages button:disabled { opacity: 0.35; cursor: default; }
-.kilka-reader-mode button:focus-visible, .kilka-reader-pages button:focus-visible {
-  outline: 2px solid var(--reader-link, #34617b); outline-offset: 2px;
+/* WordPress page breaks divide a story into parts independently of screen size. */
+[data-reader-mode="pages"] .kilka-reader-ending { break-inside: avoid; }
+.kilka-reader-body .kilka-reader-parts {
+  margin: 0;
+  break-before: avoid;
+  break-inside: avoid;
+  font: 16px/1.5 system-ui, sans-serif;
+  text-align: center;
+  color: var(--reader-ink);
 }
+.kilka-reader-body .kilka-reader-parts .post-page-numbers {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  box-sizing: border-box;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 6px;
+  margin: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+}
+.kilka-reader-parts a.post-page-numbers { text-decoration: underline; }
+.kilka-reader-body .kilka-reader-parts .current,
+.kilka-reader-body .kilka-reader-parts a:hover {
+  background: var(--reader-control);
+}
+.kilka-reader-parts a:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
 .kilka-reader-pages {
   position: fixed;
   z-index: 1000;
@@ -83,7 +111,6 @@
   [data-reader-mode="pages"] .kilka-reader-body img { max-height: calc(var(--reader-page-height) * 0.6); width: auto; object-fit: contain; }
   [data-reader-mode="pages"] .kilka-reader-body figure { break-inside: avoid; }
   .kilka-reader-turn-stage,
-  .kilka-reader-turn-under,
   .kilka-reader-turn-sheet {
     position: absolute;
     top: 0;
@@ -92,21 +119,8 @@
     pointer-events: none;
   }
   .kilka-reader-turn-stage { position: fixed; top: 0; left: 0; z-index: 2; }
-  .kilka-reader-turn-window {
-    position: absolute;
-    top: 0;
-    left: 0;
-    overflow: hidden;
-    contain: layout paint;
-    background: var(--reader-background, #f5ecd9);
-  }
-  .kilka-reader-turn-under,
   .kilka-reader-turn-sheet {
     inset-inline: 0;
-    background: var(--reader-background, #f5ecd9);
-  }
-  .kilka-reader-turn-under { z-index: 1; contain: layout paint; }
-  .kilka-reader-turn-sheet {
     z-index: 2;
     background: transparent;
     overflow: visible;
@@ -183,6 +197,15 @@
 
 /* The full-screen sheet passes underneath controls, not behind opaque strips. */
 @media screen {
+  /* Extend the stationary page behind the transparent dock, above the site background. */
+  .kilka-reading[data-reader-turning]::before {
+    content: '';
+    position: fixed;
+    inset: var(--reader-admin-offset, 0px) 0 0;
+    z-index: -1;
+    background-color: inherit;
+    pointer-events: none;
+  }
   .kilka-reading[data-reader-turning] .kilka-reader-dock,
   .kilka-reading[data-reader-turning] .kilka-reader-pages {
     background: transparent;

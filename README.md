@@ -30,13 +30,46 @@ Use the individual ZIP files. GitHub's **Source code** archives contain the
 whole development repository and are not WordPress installation packages.
 `SHA256SUMS` lists checksums for the five release ZIPs.
 
+## Using other themes
+
+In the development version you can keep your current theme and install just
+the plugins you need. Keep the relevant plugins active when switching themes.
+Saved entries, settings and URLs stay in WordPress. Check the menu in the new
+theme, which may have different menu locations.
+
+| Plugin | What to expect after a theme change |
+|---|---|
+| Second Blog | The active theme displays the entries and their archive. The Kilka introduction and menu layout belong to the Kilka theme. |
+| Exhibitions | The sequence stays in the post. Themes without an exhibition template get an expandable information section when enabled. |
+| Reader | The plugin supplies a distraction-free reading template if the theme has none. |
+| Archive | Use Exhibitions for past shows and Reader for stories and collections. A block theme needs a Post Content block in the page and single templates. |
+
+## Languages
+
+The development version includes English and Russian (`ru_RU`) for the theme
+and all four plugins. Reader also retains its existing German controls.
+The v1.4.0 release has partial translations.
+Choose **Settings → General → Site Language** for
+visitors and **Users → Profile → Language** for the dashboard.
+
+Each ZIP includes its own translation template. See the
+[language and translation guide](docs/translations.md) to add a language,
+keep local translations across updates or contribute a translation.
+
 ## Settings
 
-- Manage navigation under **Appearance → Customize → Menus**. If you relied
-  on the automatic Second Blog link, add **Second Blog Archives** to the
-  primary menu when upgrading. Existing menu items are preserved.
+- Manage navigation under **Appearance → Customize → Menus** in Kilka or
+  in the Site Editor's Navigation block with a block theme. If you relied
+  on the automatic Second Blog link, add the Second Blog archive to your
+  menu when upgrading. Existing menu items are preserved.
+- In the development version, comment avatars are off by default, including
+  after an upgrade from 1.4.0. To show them, select **Appearance → Customize →
+  Kilka Theme Options → Comments → Show avatars in comments**. WordPress must
+  also allow avatars under **Settings → Discussion**. WordPress uses Gravatar
+  by default. Loading an avatar directly from that service shares the visitor’s
+  IP address with it. Kilka leaves the site-wide setting unchanged.
 - **Second Blog:** create entries under Second Blog. Set its URL slug in
-  Settings → Reading, its introduction in the Customizer, and fonts in the
+  Settings → Reading, its introduction in Kilka's Customizer, and fonts in the
   entry editor. An optional source-note marker follows the introduction's
   description; the note appears before the footer.
 - **Exhibitions:** create an Exhibition and arrange Image, Text and Pause
@@ -66,7 +99,10 @@ files, so a local build can include uncommitted edits. It does not create
 `SHA256SUMS` or publish a release.
 
 GitHub Actions checks PHP, JavaScript and shell syntax, package contents and diff
-whitespace. It also runs the Reader import, settings and browser regressions.
+whitespace. It checks the translation templates and compiled files, installs
+the five packages on disposable WordPress and checks navigation after a theme
+change. It also runs the Reader import, settings and browser tests.
+See [translation checks](docs/translations.md#maintainer-checks).
 
 ### Reader regression tests
 

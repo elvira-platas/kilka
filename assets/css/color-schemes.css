@@ -24,7 +24,9 @@
   --kilka-quiet: #aaaaaa;
   --kilka-link: #999999;
   --kilka-link-hover: #252525;
-  --kilka-focus: #21759b;
+  --kilka-focus: #36373b;
+  --kilka-card-hover: #141414;
+  --kilka-announcement-ink: #bf0087;
   --kilka-border: #d7d7d7;
   --kilka-border-hover: #aaaaaa;
   --kilka-border-soft: #eeeeee;
@@ -34,13 +36,19 @@
   --kilka-table-heading: #f9f9f9;
   --kilka-comment-surface: #dddddd;
   --kilka-footer-background: #f2f2f2;
+  --kilka-footer-text: #6e6e6e;
+  --kilka-404-link: #6e6e6e;
   --kilka-primary-button-background: #000000;
   --kilka-primary-button-ink: #ffffff;
   --kilka-primary-button-hover-background: #ffffff;
   --kilka-primary-button-hover-ink: #252525;
   --kilka-control-ink: #666666;
   --kilka-control-ink-hover: #444444;
-  --kilka-selection-background: rgba(33, 117, 155, 0.2);
+  --kilka-focus-fill: #949494;
+  --kilka-arrow-blend: multiply;
+  --kilka-focus-ink: #141414;
+  --kilka-world-focus: #7251b6;
+  --kilka-world-focus-ink: #fff;
   --kilka-control-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   --kilka-control-shadow-hover: 0 3px 12px rgba(0, 0, 0, 0.12);
   --kilka-panel-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
@@ -61,7 +69,7 @@
   --kilka-arrow-previous: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666666' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'%3E%3Cpath d='M19 12H5M12 5l-7 7 7 7'/%3E%3C/svg%3E");
   --kilka-arrow-next: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666666' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");
   --kilka-site-title-color: #252525;
-  --kilka-continue-reading-color: #000000;
+  --kilka-continue-reading-color: var(--kilka-reading-light, #000000);
 }
 
 html[data-color-scheme="dark"] {
@@ -81,7 +89,9 @@ html[data-color-scheme="dark"] {
   --kilka-quiet: #8b8e96;
   --kilka-link: #b8bac1;
   --kilka-link-hover: #ecedef;
-  --kilka-focus: #9fc8ff;
+  --kilka-focus: #f5f5f5;
+  --kilka-card-hover: #fff;
+  --kilka-announcement-ink: #ff7bd8;
   --kilka-border: #3b3e47;
   --kilka-border-hover: #565a66;
   --kilka-border-soft: #343740;
@@ -91,13 +101,19 @@ html[data-color-scheme="dark"] {
   --kilka-table-heading: #292c33;
   --kilka-comment-surface: #26292f;
   --kilka-footer-background: #141519;
+  --kilka-footer-text: var(--kilka-muted);
+  --kilka-404-link: var(--kilka-link);
   --kilka-primary-button-background: #d4d5d8;
   --kilka-primary-button-ink: #18191d;
   --kilka-primary-button-hover-background: #ecedef;
   --kilka-primary-button-hover-ink: #18191d;
   --kilka-control-ink: #d3d5da;
   --kilka-control-ink-hover: #ecedef;
-  --kilka-selection-background: rgba(159, 200, 255, 0.28);
+  --kilka-focus-fill: #69707b;
+  --kilka-arrow-blend: screen;
+  --kilka-focus-ink: #fff;
+  --kilka-world-focus: #b79aff;
+  --kilka-world-focus-ink: #18191d;
   --kilka-control-shadow:
     0 1px 0 rgba(255, 255, 255, 0.05),
     0 6px 18px rgba(0, 0, 0, 0.45);
@@ -122,7 +138,7 @@ html[data-color-scheme="dark"] {
   --kilka-arrow-previous: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d3d5da' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'%3E%3Cpath d='M19 12H5M12 5l-7 7 7 7'/%3E%3C/svg%3E");
   --kilka-arrow-next: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d3d5da' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");
   --kilka-site-title-color: var(--kilka-heading);
-  --kilka-continue-reading-color: var(--kilka-link);
+  --kilka-continue-reading-color: var(--kilka-reading-dark, #b8bac1);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -143,7 +159,9 @@ html[data-color-scheme="dark"] {
     --kilka-quiet: #8b8e96;
     --kilka-link: #b8bac1;
     --kilka-link-hover: #ecedef;
-    --kilka-focus: #9fc8ff;
+    --kilka-focus: #f5f5f5;
+    --kilka-card-hover: #fff;
+    --kilka-announcement-ink: #ff7bd8;
     --kilka-border: #3b3e47;
     --kilka-border-hover: #565a66;
     --kilka-border-soft: #343740;
@@ -153,13 +171,19 @@ html[data-color-scheme="dark"] {
     --kilka-table-heading: #292c33;
     --kilka-comment-surface: #26292f;
     --kilka-footer-background: #141519;
+    --kilka-footer-text: var(--kilka-muted);
+    --kilka-404-link: var(--kilka-link);
     --kilka-primary-button-background: #d4d5d8;
     --kilka-primary-button-ink: #18191d;
     --kilka-primary-button-hover-background: #ecedef;
     --kilka-primary-button-hover-ink: #18191d;
     --kilka-control-ink: #d3d5da;
     --kilka-control-ink-hover: #ecedef;
-    --kilka-selection-background: rgba(159, 200, 255, 0.28);
+    --kilka-focus-fill: #69707b;
+    --kilka-arrow-blend: screen;
+    --kilka-focus-ink: #fff;
+    --kilka-world-focus: #b79aff;
+    --kilka-world-focus-ink: #18191d;
     --kilka-control-shadow:
       0 1px 0 rgba(255, 255, 255, 0.05),
       0 6px 18px rgba(0, 0, 0, 0.45);
@@ -184,7 +208,7 @@ html[data-color-scheme="dark"] {
     --kilka-arrow-previous: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d3d5da' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'%3E%3Cpath d='M19 12H5M12 5l-7 7 7 7'/%3E%3C/svg%3E");
     --kilka-arrow-next: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d3d5da' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");
     --kilka-site-title-color: var(--kilka-heading);
-    --kilka-continue-reading-color: var(--kilka-link);
+    --kilka-continue-reading-color: var(--kilka-reading-dark, #b8bac1);
   }
 }
 
@@ -211,7 +235,9 @@ html[data-color-scheme-context="exhibition"] {
   --kilka-quiet: #aaaaaa;
   --kilka-link: #999999;
   --kilka-link-hover: #252525;
-  --kilka-focus: #21759b;
+  --kilka-focus: #36373b;
+  --kilka-card-hover: #141414;
+  --kilka-announcement-ink: #bf0087;
   --kilka-border: #d7d7d7;
   --kilka-border-hover: #aaaaaa;
   --kilka-border-soft: #eeeeee;
@@ -221,13 +247,18 @@ html[data-color-scheme-context="exhibition"] {
   --kilka-table-heading: #f9f9f9;
   --kilka-comment-surface: #dddddd;
   --kilka-footer-background: #f2f2f2;
+  --kilka-footer-text: #6e6e6e;
   --kilka-primary-button-background: #000000;
   --kilka-primary-button-ink: #ffffff;
   --kilka-primary-button-hover-background: #ffffff;
   --kilka-primary-button-hover-ink: #252525;
   --kilka-control-ink: #666666;
   --kilka-control-ink-hover: #444444;
-  --kilka-selection-background: rgba(33, 117, 155, 0.2);
+  --kilka-focus-fill: #949494;
+  --kilka-arrow-blend: multiply;
+  --kilka-focus-ink: #141414;
+  --kilka-world-focus: #7251b6;
+  --kilka-world-focus-ink: #fff;
   --kilka-control-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   --kilka-control-shadow-hover: 0 3px 12px rgba(0, 0, 0, 0.12);
   --kilka-panel-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
@@ -248,7 +279,7 @@ html[data-color-scheme-context="exhibition"] {
   --kilka-arrow-previous: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666666' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'%3E%3Cpath d='M19 12H5M12 5l-7 7 7 7'/%3E%3C/svg%3E");
   --kilka-arrow-next: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666666' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");
   --kilka-site-title-color: #252525;
-  --kilka-continue-reading-color: #000000;
+  --kilka-continue-reading-color: var(--kilka-reading-light, #000000);
 }
 
 html,
@@ -279,7 +310,8 @@ html[data-color-scheme="dark"] body.custom-background {
 }
 
 ::selection {
-  background: var(--kilka-selection-background);
+  background-color: var(--kilka-reading-text);
+  color: var(--kilka-selection-ink, var(--kilka-page-background));
 }
 
 p,
@@ -308,6 +340,10 @@ a,
   color: var(--kilka-link);
 }
 
+:where(.error-page) a.button {
+  color: var(--kilka-404-link);
+}
+
 a:hover,
 .entry-title a:hover,
 .entry-footer span a:hover,
@@ -319,20 +355,103 @@ a:focus {
   color: var(--kilka-focus);
 }
 
+/* Each section owns a single box, even when two images are available. */
+.kilka-section-logo {
+  --logo-size: var(--kilka-logo-desktop);
+  display: block;
+  flex: none;
+  width: var(--logo-size);
+  height: var(--logo-size);
+}
+.kilka-section-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: contain;
+}
+.kilka-section-logo.has-scheme-pair .kilka-logo-dark,
+html[data-color-scheme="dark"] .kilka-section-logo.has-scheme-pair .kilka-logo-light {
+  display: none;
+}
+html[data-color-scheme="dark"] .kilka-section-logo.has-scheme-pair .kilka-logo-dark {
+  display: block;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-color-scheme]) .kilka-section-logo.has-scheme-pair .kilka-logo-light { display: none; }
+  html:not([data-color-scheme]) .kilka-section-logo.has-scheme-pair .kilka-logo-dark { display: block; }
+}
+.kilka-archive-logo {
+  /* Optically align the outside edge of the illustration with the covers. */
+  margin-inline-start: calc(var(--logo-size) * -.073);
+  margin-bottom: clamp(16px, 2.4vh, 28px);
+}
+@media (max-width: 767px) {
+  .kilka-section-logo { --logo-size: var(--kilka-logo-mobile); }
+}
+
+/* Publication links inside the content need to stay distinct from prose. */
+:is(.kilka-main-blog-context, .kilka-second-blog-context) :is(.entry-title, .entry-meta, .entry-footer, .page-links) a,
+:is(.post-navigation, .posts-navigation) .nav-links a,
+.slicknav_nav a {
+  text-decoration: none;
+}
+
+:is(.kilka-main-blog-context, .kilka-second-blog-context) .tags-links,
+:is(.kilka-main-blog-context, .kilka-second-blog-context) .tags-links a,
+.kilka-main-blog-context :is(.posted-on, .cat-links, .posted-on a, .cat-links a) {
+  color: var(--kilka-link);
+}
+
+:is(.kilka-main-blog-context, .kilka-second-blog-context) :is(.entry-title, .tags-links, .kilka-reading-entry) a:hover,
+.kilka-main-blog-context :is(.posted-on, .cat-links) a:hover,
+.second-blog-title a:hover {
+  color: var(--kilka-card-hover);
+}
+
+.kilka-main-blog-context .entry-content a:not(:where(.button, .wp-element-button, .wp-block-button__link, .entry-footer a, .page-links a, .kilka-reading-entry a, :has(img))) {
+  color: var(--kilka-text);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.kilka-main-blog-context .entry-content a:hover,
+.footer-area a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.kilka-main-blog-context .entry-content .kilka-reading-entry a {
+  color: var(--kilka-text);
+  text-decoration: none;
+}
+
+.kilka-main-blog-context .entry-content a.button:hover {
+  color: color-mix(in srgb, var(--kilka-continue-reading-color) 78%, var(--kilka-surface));
+}
+
+.kilka-second-blog-context .entry-content a.button:hover {
+  color: var(--kilka-world-accent-hover);
+}
+
 .site-title a,
-.site-description,
+.site-description {
+  color: var(--kilka-site-title-color);
+}
+
 .site-title a:hover {
-  color: var(--kilka-site-title-color) !important;
+  color: var(--kilka-card-hover);
 }
 
 article.post,
 article.type-world_note,
 article.page,
 .widget {
+  --kilka-selection-ink: var(--kilka-surface);
   background-color: var(--kilka-surface);
 }
 
 article.sticky {
+  --kilka-selection-ink: var(--kilka-sticky-surface);
   background-color: var(--kilka-sticky-surface);
   border-color: var(--kilka-border-soft);
 }
@@ -496,12 +615,13 @@ pre {
 }
 
 .footer-area {
-  color: var(--kilka-muted);
+  color: var(--kilka-footer-text);
   background-color: var(--kilka-footer-background);
 }
 
 .footer-area a {
   color: inherit;
+  text-decoration: underline;
 }
 
 .skip-link.screen-reader-text:focus {
@@ -511,6 +631,7 @@ pre {
 }
 
 .kilka-second-blog-context {
+  --kilka-continue-reading-color: var(--kilka-world-accent);
   --kilka-second-blog-accent: var(--kilka-world-accent);
   --kilka-second-blog-accent-hover: var(--kilka-world-accent-hover);
   --kilka-second-blog-boundary: var(--kilka-world-boundary);
@@ -520,17 +641,13 @@ pre {
 }
 
 .kilka-second-blog-context article.type-world_note {
+  --kilka-selection-ink: var(--kilka-second-blog-surface);
   background-color: transparent;
 }
 
-/* Keep publication and source links within the Second Blog palette. */
-.kilka-second-blog-context :is(article.type-world_note, .second-blog-intro, .second-blog-source-note) a:is(:focus, :active) {
-  color: var(--kilka-second-blog-accent-hover);
-}
-
-.kilka-second-blog-context :is(article.type-world_note, .second-blog-intro, .second-blog-source-note) a:focus-visible {
-  outline: 2px solid var(--kilka-second-blog-accent-hover);
-  outline-offset: 4px;
+.kilka-second-blog-context :is(article.type-world_note, .second-blog-intro, .second-blog-source-note) {
+  --kilka-focus-fill: var(--kilka-world-focus);
+  --kilka-focus-ink: var(--kilka-world-focus-ink);
 }
 
 .second-blog-description {
@@ -590,14 +707,6 @@ pre {
   box-shadow: var(--kilka-control-shadow-hover);
 }
 
-.post-navigation .nav-links a:focus-visible::before,
-.post-navigation .nav-links a:focus-visible::after,
-.posts-navigation .nav-links a:focus-visible::before,
-.posts-navigation .nav-links a:focus-visible::after,
-.back-to-top:focus-visible {
-  outline-color: var(--kilka-focus);
-}
-
 .slicknav_btn {
   color: var(--kilka-control-ink) !important;
   background-color: var(--kilka-control-background) !important;
@@ -610,10 +719,6 @@ pre {
   background-color: var(--kilka-control-hover) !important;
   border-color: var(--kilka-border-hover) !important;
   box-shadow: var(--kilka-control-shadow-hover);
-}
-
-.slicknav_btn:focus-visible {
-  outline-color: var(--kilka-focus);
 }
 
 .slicknav_menu .slicknav_icon-bar {
@@ -711,9 +816,10 @@ pre {
   box-shadow: inset 0 0 0 1px var(--kilka-border), var(--kilka-control-shadow);
 }
 
-.kilka-color-scheme-options button:focus-visible {
-  outline: 2px solid var(--kilka-focus);
-  outline-offset: 2px;
+/* Keep the selected mode visible even when another control has focus. */
+.kilka-color-scheme-options button[aria-pressed="true"]:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
 
 .kilka-exhibition {
@@ -781,6 +887,42 @@ pre {
   }
 }
 
+/* Keyboard feedback stays inside the target. Native outlines remain in forced colors. */
+@media (forced-colors: none) {
+  body:not(.kilka-reader-active) #page a:focus-visible:not(.nav-links a, .ka-entry, .skip-link),
+  #page :is(.slicknav_btn, .kilka-search-icon-button, .kilka-color-scheme-options button,
+            .kilka-exhibition__information-toggle, .kilka-exhibition__information-close):focus-visible,
+  .back-to-top:focus-visible {
+    outline: none;
+    background-color: var(--kilka-focus-fill) !important;
+    color: var(--kilka-focus-ink) !important;
+    transition: none;
+  }
+
+  #page .slicknav_btn:focus-visible .slicknav_icon-bar {
+    background-color: var(--kilka-focus-ink) !important;
+  }
+
+  .kilka-exhibition__information-close:focus-visible {
+    border-radius: 50%;
+  }
+
+  :is(.post-navigation, .posts-navigation) .nav-links a:focus-visible::before,
+  :is(.post-navigation, .posts-navigation) .nav-links a:focus-visible::after {
+    outline: none;
+    background-color: var(--kilka-focus-fill);
+    background-blend-mode: var(--kilka-arrow-blend, multiply);
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  #page :is(a, button):focus-visible, .back-to-top:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
 @media print {
   :root,
   html[data-color-scheme="dark"] {
@@ -796,5 +938,10 @@ pre {
     --kilka-footer-background: #ffffff;
     --kilka-exhibition-image-shadow-scheme: none;
     --kilka-exhibition-image-shadow-mobile-scheme: none;
+  }
+
+  body {
+    --kilka-footer-text: var(--kilka-muted);
+    --kilka-404-link: var(--kilka-link);
   }
 }

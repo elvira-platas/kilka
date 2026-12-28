@@ -15,7 +15,9 @@ if ( '' === $kilka_source_note ) {
 ?>
 <aside id="second-blog-source-note" class="second-blog-source-note" aria-label="<?php esc_attr_e( 'Source note', 'kilka' ); ?>">
 	<p>
-		<sup><a href="#second-blog-source-marker" aria-label="<?php esc_attr_e( 'Back to source marker', 'kilka' ); ?>">1</a></sup>
+		<?php if ( trim( (string) get_theme_mod( 'kilka_second_blog_description', '' ) ) ) : ?>
+			<sup><a href="#second-blog-source-marker" aria-label="<?php esc_attr_e( 'Back to source marker', 'kilka' ); ?>">1</a></sup>
+		<?php endif; ?>
 		<?php echo esc_html( $kilka_source_note ); ?>
 		<?php if ( $kilka_source_title ) : ?>
 			<?php if ( $kilka_source_url ) : ?>

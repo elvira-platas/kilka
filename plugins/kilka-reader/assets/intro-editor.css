@@ -26,3 +26,20 @@
   .kilka-intro-workspace { grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr); }
   .kilka-intro-preview-panel { position: sticky; top: 48px; }
 }
+
+/* Long translated actions and titles must fit the document list on phones. */
+@media (max-width: 782px) {
+  .kilka-reader-admin .widefat { table-layout: fixed; }
+  .kilka-reader-admin .widefat th:last-child { width: 42%; }
+  .kilka-reader-admin .widefat :is(th, td, code) { overflow-wrap: anywhere; }
+  .kilka-reader-admin :is(.button, .button-link) {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    height: auto;
+    line-height: 1.5;
+    padding-block: 6px;
+  }
+  .kilka-reader-admin .card { min-width: 0; }
+  .kilka-reader-admin input { max-width: 100%; }
+}

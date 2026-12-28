@@ -1,0 +1,357 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kilka-second-blog\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: kilka-second-blog\n"
+
+#: includes/typography.php:139
+msgid "Fonts"
+msgstr ""
+
+#: includes/typography.php:140
+msgid "Select a paragraph or heading to change its font."
+msgstr ""
+
+#: includes/typography.php:141 includes/typography.php:171
+msgid "Entry text font"
+msgstr ""
+
+#: includes/typography.php:142 includes/typography.php:177
+msgid "Entry title font"
+msgstr ""
+
+#: includes/typography.php:143
+msgid "Paragraph font"
+msgstr ""
+
+#: includes/typography.php:144
+msgid "Heading font"
+msgstr ""
+
+#: includes/typography.php:145 includes/typography.php:178
+msgid "Use entry font"
+msgstr ""
+
+#: includes/typography.php:146
+msgid "Choose any font for this block, or inherit the entry font."
+msgstr ""
+
+#: includes/typography.php:163
+msgid "Second Blog typography"
+msgstr ""
+
+#: kilka-second-blog.php:205
+msgctxt "Post type general name"
+msgid "Second Blog"
+msgstr ""
+
+#: kilka-second-blog.php:206
+msgctxt "Post type singular name"
+msgid "Second Blog Entry"
+msgstr ""
+
+#: kilka-second-blog.php:207 kilka-second-blog.php:208
+msgid "Second Blog"
+msgstr ""
+
+#: kilka-second-blog.php:209
+msgid "Add New"
+msgstr ""
+
+#: kilka-second-blog.php:210
+msgid "Add New Second Blog Entry"
+msgstr ""
+
+#: kilka-second-blog.php:211
+msgid "New Second Blog Entry"
+msgstr ""
+
+#: kilka-second-blog.php:212
+msgid "Edit Second Blog Entry"
+msgstr ""
+
+#: kilka-second-blog.php:213
+msgid "View Second Blog Entry"
+msgstr ""
+
+#: kilka-second-blog.php:214
+msgid "All Second Blog Entries"
+msgstr ""
+
+#: kilka-second-blog.php:215
+msgid "Search Second Blog"
+msgstr ""
+
+#: kilka-second-blog.php:216
+msgid "Parent Second Blog Entries:"
+msgstr ""
+
+#: kilka-second-blog.php:217
+msgid "No second blog entries found."
+msgstr ""
+
+#: kilka-second-blog.php:218
+msgid "No second blog entries found in Trash."
+msgstr ""
+
+#: kilka-second-blog.php:219
+msgid "Second Blog Archives"
+msgstr ""
+
+#: kilka-second-blog.php:220
+msgid "Second Blog Attributes"
+msgstr ""
+
+#: kilka-second-blog.php:221
+msgid "Insert into second blog entry"
+msgstr ""
+
+#: kilka-second-blog.php:222
+msgid "Uploaded to this second blog entry"
+msgstr ""
+
+#: kilka-second-blog.php:264
+msgctxt "taxonomy general name"
+msgid "Second Blog Categories"
+msgstr ""
+
+#: kilka-second-blog.php:265
+msgctxt "taxonomy singular name"
+msgid "Second Blog Category"
+msgstr ""
+
+#: kilka-second-blog.php:266
+msgid "Search Second Blog Categories"
+msgstr ""
+
+#: kilka-second-blog.php:267
+msgid "All Second Blog Categories"
+msgstr ""
+
+#: kilka-second-blog.php:268
+msgid "Parent Second Blog Category"
+msgstr ""
+
+#: kilka-second-blog.php:269
+msgid "Parent Second Blog Category:"
+msgstr ""
+
+#: kilka-second-blog.php:270
+msgid "Edit Second Blog Category"
+msgstr ""
+
+#: kilka-second-blog.php:271
+msgid "Update Second Blog Category"
+msgstr ""
+
+#: kilka-second-blog.php:272
+msgid "Add New Second Blog Category"
+msgstr ""
+
+#: kilka-second-blog.php:273
+msgid "New Second Blog Category"
+msgstr ""
+
+#: kilka-second-blog.php:274
+msgid "Categories"
+msgstr ""
+
+#: kilka-second-blog.php:297
+msgctxt "taxonomy general name"
+msgid "Second Blog Types"
+msgstr ""
+
+#: kilka-second-blog.php:298
+msgctxt "taxonomy singular name"
+msgid "Second Blog Type"
+msgstr ""
+
+#: kilka-second-blog.php:299
+msgid "Search Second Blog Types"
+msgstr ""
+
+#: kilka-second-blog.php:300
+msgid "Popular Second Blog Types"
+msgstr ""
+
+#: kilka-second-blog.php:301
+msgid "All Second Blog Types"
+msgstr ""
+
+#: kilka-second-blog.php:302
+msgid "Edit Second Blog Type"
+msgstr ""
+
+#: kilka-second-blog.php:303
+msgid "View Second Blog Type"
+msgstr ""
+
+#: kilka-second-blog.php:304
+msgid "Update Second Blog Type"
+msgstr ""
+
+#: kilka-second-blog.php:305
+msgid "Add New Second Blog Type"
+msgstr ""
+
+#: kilka-second-blog.php:306
+msgid "New Second Blog Type"
+msgstr ""
+
+#: kilka-second-blog.php:307
+msgid "Separate entry types with commas"
+msgstr ""
+
+#: kilka-second-blog.php:308
+msgid "Add or remove entry types"
+msgstr ""
+
+#: kilka-second-blog.php:309
+msgid "Choose from the most used entry types"
+msgstr ""
+
+#: kilka-second-blog.php:310
+msgid "No entry types found."
+msgstr ""
+
+#: kilka-second-blog.php:311
+msgid "No entry types"
+msgstr ""
+
+#: kilka-second-blog.php:312
+msgid "Entry types list navigation"
+msgstr ""
+
+#: kilka-second-blog.php:313
+msgid "Entry types list"
+msgstr ""
+
+#: kilka-second-blog.php:314
+msgid "&larr; Go to Entry Types"
+msgstr ""
+
+#: kilka-second-blog.php:315
+msgid "Entry Type Link"
+msgstr ""
+
+#: kilka-second-blog.php:316
+msgid "A link to an entry type."
+msgstr ""
+
+#: kilka-second-blog.php:317
+msgid "Types"
+msgstr ""
+
+#: kilka-second-blog.php:339
+msgctxt "taxonomy general name"
+msgid "Second Blog Tags"
+msgstr ""
+
+#: kilka-second-blog.php:340
+msgctxt "taxonomy singular name"
+msgid "Second Blog Tag"
+msgstr ""
+
+#: kilka-second-blog.php:341
+msgid "Search Second Blog Tags"
+msgstr ""
+
+#: kilka-second-blog.php:342
+msgid "Popular Second Blog Tags"
+msgstr ""
+
+#: kilka-second-blog.php:343
+msgid "All Second Blog Tags"
+msgstr ""
+
+#: kilka-second-blog.php:344
+msgid "Edit Second Blog Tag"
+msgstr ""
+
+#: kilka-second-blog.php:345
+msgid "Update Second Blog Tag"
+msgstr ""
+
+#: kilka-second-blog.php:346
+msgid "Add New Second Blog Tag"
+msgstr ""
+
+#: kilka-second-blog.php:347
+msgid "New Second Blog Tag"
+msgstr ""
+
+#: kilka-second-blog.php:348
+msgid "Separate tags with commas"
+msgstr ""
+
+#: kilka-second-blog.php:349
+msgid "Add or remove tags"
+msgstr ""
+
+#: kilka-second-blog.php:350
+msgid "Choose from the most used tags"
+msgstr ""
+
+#: kilka-second-blog.php:351
+msgid "Tags"
+msgstr ""
+
+#: kilka-second-blog.php:381
+msgid "Continue Reading"
+msgstr ""
+
+#: kilka-second-blog.php:397
+msgid "Display format"
+msgstr ""
+
+#: kilka-second-blog.php:399
+msgid "Text"
+msgstr ""
+
+#: kilka-second-blog.php:400
+msgid "Arrow"
+msgstr ""
+
+#: kilka-second-blog.php:401
+msgid "Text + arrow"
+msgstr ""
+
+#: kilka-second-blog.php:403
+msgid "Set any wording in the More block, or choose Arrow to hide the visible text."
+msgstr ""
+
+#: kilka-second-blog.php:448
+msgid "Continue reading"
+msgstr ""
+
+#. translators: 1: custom More link text, 2: title of the Second Blog entry.
+#: kilka-second-blog.php:460
+#, php-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#: kilka-second-blog.php:573
+msgid "Example: second-blog. Use lowercase letters, numbers, and hyphens only."
+msgstr ""
+
+#: kilka-second-blog.php:596
+msgid "Second Blog URL Slug"
+msgstr ""
+
+#. Plugin Name
+#: kilka-second-blog.php:3
+msgid "Kilka Second Blog"
+msgstr ""
+
+#. Description
+#: kilka-second-blog.php:5
+msgid "Registers the Second Blog custom post type, taxonomies, and context helpers used by the Kilka theme."
+msgstr ""
+
+#. Author
+#: kilka-second-blog.php:7
+msgid "Elvira (project owner)"
+msgstr ""

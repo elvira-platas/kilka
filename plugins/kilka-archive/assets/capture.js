@@ -109,7 +109,8 @@
 			await frameLoaded( frame );
 			const doc = frame.contentDocument;
 			const win = frame.contentWindow;
-			const main = doc.querySelector( 'main.kilka-exhibition' );
+			// Other themes render the plugin's Sequence inside their own page layout.
+			const main = doc.querySelector( 'main.kilka-exhibition' ) || doc.querySelector( '.kilka-exhibition-sequence' );
 			check( main );
 			doc.documentElement.style.overflow = 'hidden';
 			const photos = Array.from( main.querySelectorAll( '.kilka-exhibition-image-space img' ) );
@@ -134,8 +135,18 @@
 			canvas.width = Math.ceil( width * scale );
 			canvas.height = Math.ceil( height * scale );
 			const ctx = canvas.getContext( '2d', { alpha: false } );
-			ctx.fillStyle = win.getComputedStyle( main ).backgroundColor;
-			ctx.fillRect( 0, 0, canvas.width, canvas.height );
+			// A transparent Sequence inherits its backdrop from the surrounding page.
+			const colors = [];
+			for ( let node = main; node; node = node.parentElement ) {
+				const color = win.getComputedStyle( node ).backgroundColor;
+				if ( color !== 'rgba(0, 0, 0, 0)' ) colors.unshift( color );
+				if ( color.startsWith( 'rgb(' ) ) break;
+			}
+			if ( ! colors.length || ! colors[ 0 ].startsWith( 'rgb(' ) ) colors.unshift( '#fff' );
+			for ( const color of colors ) {
+				ctx.fillStyle = color;
+				ctx.fillRect( 0, 0, canvas.width, canvas.height );
+			}
 			ctx.scale( scale, scale );
 			ctx.translate( 0, pad - top );
 			ctx.imageSmoothingQuality = 'high';

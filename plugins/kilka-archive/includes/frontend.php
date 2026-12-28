@@ -2,6 +2,27 @@
 namespace Kilka\Archive;
 defined( 'ABSPATH' ) || exit;
 
+// Keep the original fragment links usable alongside the separate section pages.
+const SECTION_ANCHORS = array( 'exhibitions' => 'exhibitions', 'issues' => 'new-year' );
+
+// Archive labels can differ from both the site dates and the Reader controls.
+function interface_language() {
+	return 'ru' === ( get_option( SETTINGS, array() )['language'] ?? '' ) ? 'ru' : get_bloginfo( 'language' );
+}
+
+function requested_section() {
+	return array_search( $_GET['ka_section'] ?? '', SECTION_ANCHORS, true ) ?: '';
+}
+
+function section_url( $key, $url = null ) {
+	$url ??= archive_url();
+	return $url && $key ? add_query_arg( 'ka_section', SECTION_ANCHORS[ $key ], $url ) : $url;
+}
+
+function section_return_url( $key ) {
+	return requested_section() === $key ? section_url( $key ) : archive_url( SECTION_ANCHORS[ $key ] );
+}
+
 function live_url() {
 	$id = settings()['live'];
 	return visible( $id, SHOW ) && ! published( $id ) ? get_permalink( $id ) : '';
@@ -20,13 +41,17 @@ function route_reader( $id ) {
 	$target = '';
 	$via = $_GET['via'] ?? '';
 	if ( 'archive' === $via && 'story' === ( published( $id )['kind'] ?? '' ) ) {
-		$target = archive_url( 'new-year' );
+		$target = section_return_url( 'issues' );
 		$label = settings()['issues'];
 	} else {
 		$parent = isset( $_GET['ka_issue'] ) ? absint( $_GET['ka_issue'] ) : wp_get_post_parent_id( $id );
 		$issue = $parent ? published( $parent ) : array();
 		if ( 'book' === ( $issue['kind'] ?? '' ) && in_array( $id, contents( $issue ), true ) ) {
-			$target = get_permalink( $parent ) . '#contents';
+			$target = get_permalink( $parent );
+			if ( 'issues' === requested_section() ) {
+				$target = section_url( 'issues', $target );
+			}
+			$target .= '#contents';
 			$label = __( 'Back to contents', 'kilka-archive' );
 		}
 	}
@@ -41,6 +66,7 @@ function route_reader( $id ) {
 		if ( $tags->next_tag( array( 'tag_name' => 'a', 'class_name' => 'kilka-reader-return' ) ) ) {
 			$tags->set_attribute( 'href', $target );
 			$tags->set_attribute( 'aria-label', $label );
+			$tags->set_attribute( 'lang', interface_language() );
 		}
 		return $tags->get_updated_html();
 	}, 50 );
@@ -80,20 +106,35 @@ function route() {
 	}
 	$item = $preview ? data( $id, WORKING ) : published( $id );
 	if ( $index || in_array( $item['kind'] ?? '', array( 'show', 'book' ), true ) ) {
+		$section = $index && ! $preview ? requested_section() : '';
+		if ( $section ) {
+			add_filter( 'document_title_parts', static function ( $parts ) use ( $s, $section ) {
+				$parts['title'] = esc_html( $s[ $section ] );
+				return $parts;
+			} );
+			add_filter( 'get_canonical_url', static function ( $url, $post ) use ( $id, $section ) {
+				return $post->ID === $id ? section_url( $section, $url ) : $url;
+			}, 10, 2 );
+		}
 		add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\\style', 110 );
 		add_filter( 'body_class', static function ( $classes ) {
 			$classes[] = 'ka-page';
 			return $classes;
 		} );
-		add_filter( 'template_include', static function () use ( $index, $preview, $item, $id, $entry_id ) {
-			set_query_var( 'kilka_archive_view', compact( 'index', 'preview', 'item', 'id', 'entry_id' ) );
+		add_filter( 'template_include', static function ( $template ) use ( $index, $preview, $item, $id, $entry_id, $section ) {
+			set_query_var( 'kilka_archive_view', compact( 'index', 'preview', 'item', 'id', 'entry_id', 'section' ) );
+			if ( wp_is_block_theme() ) {
+				// Let WordPress render the site's own template and its customized parts.
+				require_once PATH . 'includes/view.php';
+				return $template;
+			}
 			return PATH . 'includes/view.php';
 		}, 115 );
 	} elseif ( is_singular( SHOW ) && $s['after'] && archive_url() && catalogue()['exhibitions'] ) {
 		add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\\style', 110 );
 		add_filter( 'the_content', static function ( $html ) use ( $id, $s ) {
 			if ( in_the_loop() && is_main_query() && get_the_ID() === $id ) {
-				$html .= '<nav class="ka-after"><a href="' . esc_url( archive_url( 'exhibitions' ) ) . '">' . esc_html( $s['after_label'] ) . arrow() . '</a></nav>';
+				$html .= '<nav class="ka-after"><a lang="' . esc_attr( interface_language() ) . '" href="' . esc_url( section_url( 'exhibitions' ) ) . '">' . esc_html( $s['after_label'] ) . arrow() . '</a></nav>';
 			}
 			return $html;
 		}, 45 );

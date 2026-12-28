@@ -28,10 +28,14 @@ function kilka_reader_admin_screen() {
 		$post = kilka_reader_admin_document( $id );
 		echo '<p><a href="' . esc_url( kilka_reader_admin_url() ) . '">' . esc_html__( 'All reading documents', 'kilka-reader' ) . '</a></p><h2>' . esc_html( get_the_title( $post ) ) . '</h2>';
 		echo '<p><a class="button" href="' . esc_url( get_edit_post_link( $id ) ) . '">' . esc_html__( 'Edit story text', 'kilka-reader' ) . '</a> <a class="button" href="' . esc_url( get_permalink( $id ) ) . '">' . esc_html__( 'View reader', 'kilka-reader' ) . '</a></p>';
-		if ( isset( $_GET['saved'] ) ) { echo '<div class="notice notice-success"><p>' . esc_html__( 'Reader settings saved.', 'kilka-reader' ) . '</p></div>'; }
+		if ( isset( $_GET['invalid_language'] ) ) {
+			echo '<div class="notice notice-warning" role="alert"><p>' . esc_html__( 'Invalid language code. Use a code such as ru, ru-RU or ru_RU. The previous language setting was kept. Other settings were saved.', 'kilka-reader' ) . '</p></div>';
+		} elseif ( isset( $_GET['saved'] ) ) {
+			echo '<div class="notice notice-success"><p>' . esc_html__( 'Reader settings saved.', 'kilka-reader' ) . '</p></div>';
+		}
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="kilka_reader_settings"><input type="hidden" name="document" value="' . esc_attr( $id ) . '">';
 		wp_nonce_field( 'kilka_reader_settings_' . $id );
-		echo '<h2>' . esc_html__( 'Introduction — Space', 'kilka-reader' ) . '</h2>';
+		echo '<h2>' . esc_html__( 'Cover page', 'kilka-reader' ) . '</h2>';
 		kilka_reader_intro_editor( $post );
 		echo '<h2>' . esc_html__( 'Reading document', 'kilka-reader' ) . '</h2>';
 		kilka_reader_meta_box( $post, true );
@@ -53,8 +57,8 @@ function kilka_reader_admin_screen() {
 	echo '</form></div>';
 	if ( $import_open ) { kilka_reader_import_form(); }
 	echo '</section><h2>' . esc_html__( 'Reading documents', 'kilka-reader' ) . '</h2>';
-	echo '<p>' . esc_html__( 'Choose a document to set its opening image and text, or edit the story itself.', 'kilka-reader' ) . '</p>';
-	echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Document', 'kilka-reader' ) . '</th><th>' . esc_html__( 'Introduction', 'kilka-reader' ) . '</th><th>' . esc_html__( 'Actions', 'kilka-reader' ) . '</th></tr></thead><tbody>';
+	echo '<p>' . esc_html__( 'Choose a document to edit its cover page or story text.', 'kilka-reader' ) . '</p>';
+	echo '<table class="widefat striped"><thead><tr><th>' . esc_html__( 'Document', 'kilka-reader' ) . '</th><th>' . esc_html_x( 'Cover page', 'Reading documents column heading', 'kilka-reader' ) . '</th><th>' . esc_html__( 'Actions', 'kilka-reader' ) . '</th></tr></thead><tbody>';
 	$current = isset( $_GET['paged'] ) && is_scalar( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
 	$args = array( 'post_type' => 'page', 'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future' ), 'posts_per_page' => 20, 'paged' => $current, 'meta_key' => '_wp_page_template', 'meta_value' => KILKA_READER_TEMPLATE );
 	if ( ! current_user_can( 'edit_others_pages' ) ) { $args['author'] = get_current_user_id(); }
@@ -62,7 +66,10 @@ function kilka_reader_admin_screen() {
 	foreach ( $query->posts as $post ) {
 		if ( ! current_user_can( 'edit_post', $post->ID ) ) { continue; }
 		$status = get_post_status_object( $post->post_status );
-		echo '<tr><td><strong><a href="' . esc_url( kilka_reader_admin_url( $post->ID ) ) . '">' . esc_html( get_the_title( $post ) ?: __( '(Untitled)', 'kilka-reader' ) ) . '</a></strong><br><code>/' . esc_html( $post->post_name ) . '/</code><br>' . esc_html( $status ? $status->label : '' ) . '</td><td>' . esc_html( kilka_reader_intro_settings( $post->ID )['enabled'] ? __( 'Space', 'kilka-reader' ) : __( 'None', 'kilka-reader' ) ) . '</td><td><a class="button" href="' . esc_url( kilka_reader_admin_url( $post->ID ) ) . '">' . esc_html__( 'Reader settings', 'kilka-reader' ) . '</a> <a href="' . esc_url( get_edit_post_link( $post->ID ) ) . '">' . esc_html__( 'Edit story text', 'kilka-reader' ) . '</a> | <a href="' . esc_url( get_permalink( $post ) ) . '">' . esc_html__( 'View', 'kilka-reader' ) . '</a>';
+		$cover = kilka_reader_intro_settings( $post->ID )['enabled']
+			? _x( 'Yes', 'Cover page enabled', 'kilka-reader' )
+			: _x( 'No', 'Cover page enabled', 'kilka-reader' );
+		echo '<tr><td><strong><a href="' . esc_url( kilka_reader_admin_url( $post->ID ) ) . '">' . esc_html( get_the_title( $post ) ?: __( '(Untitled)', 'kilka-reader' ) ) . '</a></strong><br><code>/' . esc_html( $post->post_name ) . '/</code><br>' . esc_html( $status ? $status->label : '' ) . '</td><td>' . esc_html( $cover ) . '</td><td><a class="button" href="' . esc_url( kilka_reader_admin_url( $post->ID ) ) . '">' . esc_html__( 'Reader settings', 'kilka-reader' ) . '</a> <a href="' . esc_url( get_edit_post_link( $post->ID ) ) . '">' . esc_html__( 'Edit story text', 'kilka-reader' ) . '</a> | <a href="' . esc_url( get_permalink( $post ) ) . '">' . esc_html__( 'View', 'kilka-reader' ) . '</a>';
 		if ( EMPTY_TRASH_DAYS && current_user_can( 'delete_post', $post->ID ) ) {
 			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" style="display:inline"><input type="hidden" name="action" value="kilka_reader_trash"><input type="hidden" name="document" value="' . esc_attr( $post->ID ) . '">';
 			wp_nonce_field( 'kilka_reader_trash_' . $post->ID );
@@ -84,9 +91,17 @@ add_action( 'admin_post_kilka_reader_settings', function () {
 	update_post_meta( $id, '_kilka_reader_intro', $_POST['kilka_intro'] );
 	$target = isset( $_POST['kilka_reader_publication'] ) && is_scalar( $_POST['kilka_reader_publication'] ) ? absint( $_POST['kilka_reader_publication'] ) : 0;
 	update_post_meta( $id, '_kilka_reader_publication', kilka_reader_publication( $target ) ? $target : 0 );
-	$language = isset( $_POST['kilka_reader_language'] ) && is_string( $_POST['kilka_reader_language'] ) ? trim( wp_unslash( $_POST['kilka_reader_language'] ) ) : '';
-	update_post_meta( $id, '_kilka_reader_language', kilka_reader_language( $language ) );
-	wp_safe_redirect( add_query_arg( 'saved', 1, kilka_reader_admin_url( $id ) ) );
+	$notice = 'saved';
+	if ( isset( $_POST['kilka_reader_language'] ) ) {
+		$input = is_string( $_POST['kilka_reader_language'] ) ? trim( wp_unslash( $_POST['kilka_reader_language'] ) ) : null;
+		$language = kilka_reader_language( $input );
+		if ( '' !== $input && '' === $language ) {
+			$notice = 'invalid_language';
+		} else {
+			update_post_meta( $id, '_kilka_reader_language', $language );
+		}
+	}
+	wp_safe_redirect( add_query_arg( $notice, 1, kilka_reader_admin_url( $id ) ) );
 	exit;
 } );
 add_action( 'admin_post_kilka_reader_create', function () {

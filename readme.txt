@@ -24,6 +24,12 @@ Fork maintainer: Elvira
 Fork repository: https://github.com/elvira-platas/kilka
 Code development: Code for this fork and its companion plugins was generated and modified by OpenAI Codex and Google Gemini. These tools were also used for code review, documentation and testing. Elvira is the project owner and maintainer: she sets requirements, evaluates results and decides what to publish. She does not write the code.
 
+== Translations ==
+
+English and Russian (ru_RU) are included. Choose the site language in Settings > General and your dashboard language in Users > Profile. Saved content keeps its original wording.
+
+To add a language, start with languages/kilka.pot. See https://github.com/elvira-platas/kilka/blob/main/docs/translations.md for file names and installation.
+
 == Installation ==
 
 1. In your admin panel, go to Appearance > Themes and click Add New.
@@ -31,6 +37,10 @@ Code development: Code for this fork and its companion plugins was generated and
 3. Click Activate.
 
 == Changelog ==
+
+= Unreleased =
+* The site title size in Site Identity now sets a maximum. Large titles scale down on narrower screens and wrap beside the menu.
+* Comment avatars are off by default, including after an upgrade. To restore them, enable Show avatars in comments under Appearance > Customize > Kilka Theme Options > Comments. Avatars must also be enabled in Settings > Discussion. WordPress uses Gravatar by default. Kilka leaves the site-wide setting unchanged.
 
 = 1.4.0 =
 * Added Kilka Archive 0.1.0 to the collection as a separate plugin.

@@ -11,16 +11,30 @@ $document = wp_insert_post( array(
 ), true );
 if ( is_wp_error( $document ) ) { throw new RuntimeException( $document->get_error_message() ); }
 $redirect_stop = new RuntimeException( 'Expected settings redirect.' );
-$stop_redirect = function ( $url ) use ( $redirect_stop ) { throw $redirect_stop; };
+$stop_redirect = function ( $url ) use ( $redirect_stop, &$redirect_url ) {
+	$redirect_url = $url;
+	throw $redirect_stop;
+};
 add_filter( 'wp_redirect', $stop_redirect );
 try {
-	$text = 'Папка C:\\Books; literal \\n; "quoted"; apostrophe\'s; slash \\"';
-	foreach ( array( $text, $text . ' — saved again' ) as $expected ) {
-		$_POST = wp_slash( array(
+	// WordPress passes an array as the second argument of a meta box callback.
+	ob_start();
+	kilka_reader_meta_box( get_post( $document ), array( 'id' => 'kilka-reader' ) );
+	$box = ob_get_clean();
+	if ( false === strpos( $box, esc_url( kilka_reader_admin_url( $document ) ) ) || false !== strpos( $box, 'name="kilka_reader_' ) ) {
+		throw new RuntimeException( 'The page editor should link to Reader without duplicating settings fields.' );
+	}
+	ob_start();
+	kilka_reader_meta_box( get_post( $document ), true );
+	$form = ob_get_clean();
+	if ( false === strpos( $form, 'name="kilka_reader_language"' ) || false === strpos( $form, 'name="kilka_reader_publication"' ) ) {
+		throw new RuntimeException( 'The Reader form must retain both fields.' );
+	}
+	$save = function ( $fields ) use ( $document, $redirect_stop, &$redirect_url ) {
+		$_POST = wp_slash( array_merge( array(
 			'document' => $document,
-			'kilka_intro' => array( 'title' => $expected, 'author' => $expected, 'line' => $expected ),
 			'_wpnonce' => wp_create_nonce( 'kilka_reader_settings_' . $document ),
-		) );
+		), $fields ) );
 		$_REQUEST = $_POST;
 		try {
 			do_action( 'admin_post_kilka_reader_settings' );
@@ -28,12 +42,35 @@ try {
 		} catch ( RuntimeException $error ) {
 			if ( $error !== $redirect_stop ) { throw $error; }
 		}
+		return $redirect_url;
+	};
+	$text = 'Папка C:\\Books; literal \\n; "quoted"; apostrophe\'s; slash \\"';
+	foreach ( array( $text, $text . ' — saved again' ) as $expected ) {
+		$save( array(
+			'kilka_intro' => array( 'title' => $expected, 'author' => $expected, 'line' => $expected ),
+		) );
 		$stored = get_post_meta( $document, '_kilka_reader_intro', true );
 		foreach ( array( 'title', 'author', 'line' ) as $key ) {
 			if ( $stored[$key] !== $expected ) { throw new RuntimeException( 'Saved text changed: ' . $key ); }
 		}
 	}
 	echo "PASS Reader settings preserve backslashes, quotes and Unicode on initial save and update.\n";
+	foreach ( array(
+		array( 'ru_RU', 'ru-RU', 'saved' ),
+		array( 'de-DE', 'de-DE', 'saved' ),
+		array( 'ru_RU', 'ru-RU', 'saved' ),
+		array( 'ru__RU', 'ru-RU', 'invalid_language' ),
+		array( '   ', '', 'saved' ),
+	) as $case ) {
+		list( $input, $expected, $notice ) = $case;
+		$url = $save( array( 'kilka_intro' => array( 'title' => $notice ), 'kilka_reader_language' => $input ) );
+		if ( get_post_meta( $document, '_kilka_reader_language', true ) !== $expected ||
+			add_query_arg( $notice, 1, kilka_reader_admin_url( $document ) ) !== $url ||
+			kilka_reader_intro_settings( $document )['title'] !== $notice ) {
+			throw new RuntimeException( 'Incorrect language, notice or cover after saving ' . $input );
+		}
+	}
+	echo "PASS Reader sidebar link, settings form, language tags, invalid input and clearing.\n";
 } finally {
 	remove_filter( 'wp_redirect', $stop_redirect );
 	$_POST = $original_post;

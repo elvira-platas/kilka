@@ -209,11 +209,13 @@ if ( ! function_exists( 'kilka_get_continue_reading_screen_reader_text' ) ) :
 	 * @return string Screen-reader label markup.
 	 */
 	function kilka_get_continue_reading_screen_reader_text( $post_id ) {
-		$label = sprintf(
+		$title = trim( wp_strip_all_tags( get_the_title( $post_id ) ) );
+		if ( '' === $title ) {
+			$label = __( 'Continue reading', 'kilka' );
+		} else {
 			/* translators: %s: post title. */
-			__( 'Continue reading: %s', 'kilka' ),
-			wp_strip_all_tags( get_the_title( $post_id ) )
-		);
+			$label = sprintf( __( 'Continue reading: %s', 'kilka' ), $title );
+		}
 
 		return '<span class="screen-reader-text">' . esc_html( $label ) . '</span>';
 	}

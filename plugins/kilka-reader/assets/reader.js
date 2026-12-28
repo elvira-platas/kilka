@@ -1,6 +1,113 @@
 /* Reading settings live only in this document; no storage or network calls. */
 (function () {
   'use strict';
+  // Conservative Russian syllable breaks. Keep a vowel on either side,
+  // split doubled consonants and keep й, ь and ъ with the preceding letters.
+  function breakPoints(word) {
+    var lower = word.toLowerCase(), previous = -1, points = [];
+    var prefix = /^(пере|предо|при|про|вы|за|на|по(?!д)|не|до|со)/.exec(lower);
+    for (var i = 0; i < lower.length; i++) {
+      if (!/[аеёиоуыэюя]/.test(lower[i])) continue;
+      if (previous >= 0) {
+        var cluster = lower.slice(previous + 1, i);
+        var cut = previous + 1;
+        if (cluster.length > 1) {
+          var pair = cluster.search(/(.)\1/);
+          // Prefer a common prefix boundary to splitting the next syllable.
+          if (pair >= 0) cut += pair + 1;
+          else if (!prefix || prefix[0].length !== cut) cut++;
+        }
+        while (cut < i && /[йьъ]/.test(lower[cut])) cut++;
+        if (cut >= 3 && word.length - cut >= 3 && lower[cut] !== 'ы') points.push(cut);
+      }
+      previous = i;
+    }
+    return points;
+  }
+  function setCopyBreaks(text, part, show, selection) {
+    if (selection.rangeCount === 1 && text !== selection.anchorNode && text !== selection.focusNode) {
+      text.data = show ? part.marked : part.source;
+      return;
+    }
+    // Replacing an entire boundary node would collapse the selection.
+    // Remove marks from the end and reinsert them in their original order.
+    if (show) {
+      for (var i = 0; i < part.marked.length; i++) {
+        if (part.marked[i] === '\u00ad') text.insertData(i, '\u00ad');
+      }
+    } else {
+      for (var j = part.marked.length - 1; j >= 0; j--) {
+        if (part.marked[j] === '\u00ad') text.deleteData(j, 1);
+      }
+    }
+  }
+  // Keep the source and the screen version of each changed text node. Formatting
+  // and the nodes themselves stay in place, including references from pagination.
+  function prepareProse(body) {
+    var walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+    var parts = new Map(), words = new Map(), node;
+    function markWord(token) {
+      // Skip URLs, addresses, abbreviations and compound words.
+      var match = token.match(/^([«„“"'(\[—–]*)([А-ЯЁа-яё][а-яё]{5,})([»”"'.,;:!?…)\]—–]*)$/);
+      if (!match) return token;
+      var word = match[2];
+      if (!words.has(word)) {
+        var pieces = [], start = 0;
+        breakPoints(word).forEach(function (cut) {
+          pieces.push(word.slice(start, cut));
+          start = cut;
+        });
+        pieces.push(word.slice(start));
+        words.set(word, pieces.join('\u00ad'));
+      }
+      return match[1] + words.get(word) + match[3];
+    }
+    while ((node = walker.nextNode())) {
+      var parent = node.parentElement;
+      if (!/[А-ЯЁа-яё]{6}/.test(node.data) || !parent.matches(':lang(ru)') || !parent.closest('p,li')) continue;
+      if (parent.closest('a,code,pre,kbd,samp,script,style,textarea,button,svg,math,figcaption,h1,h2,h3,h4,h5,h6,[contenteditable],.is-style-kilka-reading-byline,.is-style-kilka-reading-note,.wp-block-footnotes')) continue;
+      if (node.data.includes('\u00ad')) continue;
+      var marked = node.data.replace(/\S+/g, markWord);
+      if (marked !== node.data) parts.set(node, {source: node.data, marked: marked});
+    }
+    words.clear();
+    var justified = false;
+    if (parts.size) document.addEventListener('copy', function (event) {
+      if (!justified || event.defaultPrevented) return;
+      var selection = window.getSelection();
+      if (!selection || selection.isCollapsed || !selection.containsNode(body, true)) return;
+      var selected = [];
+      parts.forEach(function (part, text) {
+        if (text.data === part.marked && selection.containsNode(text, true)) selected.push(text);
+      });
+      if (!selected.length) return;
+      // Let the browser copy the original text with its formatting, even when
+      // the selection extends outside the story. Restore breaks before paint.
+      selected.forEach(function (text) { setCopyBreaks(text, parts.get(text), false, selection); });
+      requestAnimationFrame(function () {
+        if (!justified) return;
+        selected.forEach(function (text) {
+          var part = parts.get(text);
+          if (text.data === part.source) setCopyBreaks(text, part, true, selection);
+        });
+      });
+    });
+    return function (active, place) {
+      justified = active;
+      parts.forEach(function (part, text) {
+        var next = active ? part.marked : part.source;
+        if (text.data === next) return;
+        if (place && place.node === text) {
+          if (active) {
+            for (var i = 0; i <= place.offset && i < next.length; i++) {
+              if (next[i] === '\u00ad') place.offset++;
+            }
+          } else place.offset = text.data.slice(0, place.offset).replace(/\u00ad/g, '').length;
+        }
+        text.data = next;
+      });
+    };
+  }
   document.querySelectorAll('[data-kilka-reader]').forEach(function (reader) {
     var controls = reader.querySelector('.kilka-reader-size');
     var body = reader.querySelector('.kilka-reader-body');
@@ -45,15 +152,23 @@
     });
     var alignment = reader.querySelector('.kilka-reader-alignment');
     if (alignment) {
+      var hyphenate = prepareProse(body);
+      window.addEventListener('beforeprint', function () { hyphenate(false); });
+      window.addEventListener('afterprint', function () { hyphenate(reader.dataset.readerAlign === 'justify'); });
+      function align(value, place) {
+        hyphenate(value === 'justify', place);
+        reader.dataset.readerAlign = value;
+        alignment.querySelectorAll('button').forEach(function (item) {
+          item.setAttribute('aria-pressed', String(item.dataset.readerAlignment === value));
+        });
+      }
+      align(body.matches(':lang(ru)') ? 'justify' : 'left');
       alignment.addEventListener('click', function (event) {
         var button = event.target.closest('button[data-reader-alignment]');
         if (!button) return;
         var place = pagination && pagination.capture();
-        reader.dataset.readerAlign = button.dataset.readerAlignment;
+        align(button.dataset.readerAlignment, place);
         if (pagination) pagination.reflow(place);
-        alignment.querySelectorAll('button').forEach(function (item) {
-          item.setAttribute('aria-pressed', String(item === button));
-        });
       });
       alignment.hidden = false;
     }
@@ -85,7 +200,7 @@
       if (contents) {
         var list = contents.querySelector('ol');
         var chapters = [];
-        var contentsFrame;
+        var contentsFrame, chosenChapter;
         body.querySelectorAll('h2, h3').forEach(function (heading) {
           var label = heading.textContent.replace(/\s+/g, ' ').trim();
           if (!label) return;
@@ -95,16 +210,18 @@
           button.type = 'button';
           button.textContent = label;
           button.addEventListener('click', function () {
-            var paged = pagination && pagination.active();
-            // Reveal the text before moving focus away from the cover/menu.
-            if (paged && !pagination.goToElement(heading)) return;
+            // Reveal the chapter and remember it before moving focus.
+            if (pagination && !pagination.goToElement(heading)) return;
             closeSettings(false);
             if (!heading.hasAttribute('tabindex')) {
               heading.setAttribute('tabindex', '-1');
               heading.addEventListener('blur', function () { heading.removeAttribute('tabindex'); }, {once: true});
             }
             heading.focus({preventScroll: true});
-            if (!paged) surface.scrollTop += heading.getBoundingClientRect().top - surface.getBoundingClientRect().top - 24;
+            if (!pagination) surface.scrollTop += heading.getBoundingClientRect().top - surface.getBoundingClientRect().top - 24;
+            // Several short chapters can share the same final scroll position.
+            chosenChapter = button;
+            scheduleChapter();
           });
           item.append(button);
           list.append(item);
@@ -116,6 +233,8 @@
           var paged = pagination && pagination.active();
           var viewport = paged ? body.parentElement : surface;
           var box = viewport.getBoundingClientRect();
+          var atEnd = !paged && surface.scrollHeight - surface.clientHeight - surface.scrollTop <= 1;
+          if (paged || (!pagination && !atEnd)) chosenChapter = null;
           if (!surface.hasAttribute('data-reader-intro-active')) {
             for (var i = 0; i < chapters.length; i++) {
               var rect = chapters[i].heading.getClientRects()[0];
@@ -125,6 +244,11 @@
                 current = chapters[i];
                 // Name the first chapter starting on this page, if there is one.
                 if (rect.left >= box.left - 1) break;
+              } else if (atEnd && (surface.scrollTop > 0 || chosenChapter)) {
+                // The last heading cannot always be scrolled up to the top.
+                if (rect.top >= box.bottom) break;
+                current = chapters[i];
+                if (current.button === chosenChapter && rect.bottom > box.top) break;
               } else {
                 if (rect.top > box.top + 32) break;
                 current = chapters[i];
@@ -140,7 +264,12 @@
           cancelAnimationFrame(contentsFrame);
           contentsFrame = requestAnimationFrame(updateChapter);
         }
-        surface.addEventListener('scroll', scheduleChapter, {passive: true});
+        surface.addEventListener('scroll', function () {
+          // Reflow can move the selected heading away from the bottom.
+          // Clear the choice only when scrolling away from the saved position.
+          if (chosenChapter && pagination && !pagination.atMarkedPlace()) chosenChapter = null;
+          scheduleChapter();
+        }, {passive: true});
         reader.addEventListener('kilka-reader-location', scheduleChapter);
         toggle.addEventListener('click', updateChapter);
         window.addEventListener('resize', scheduleChapter);

@@ -1,5 +1,5 @@
 <?php
-/** Optional, portable full-screen introduction for a reading document. */
+/** Optional, portable full-screen cover page for a reading document. */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 function kilka_reader_intro_defaults() {
@@ -83,8 +83,8 @@ function kilka_reader_intro_markup( $id ) {
 	$s = kilka_reader_intro_settings( $id );
 	if ( ! $s['enabled'] ) { return ''; }
 	$title = '' !== $s['title'] ? $s['title'] : get_the_title( $id );
-	$language = kilka_reader_language( get_post_meta( $id, '_kilka_reader_language', true ) );
-	$html = '<section' . ( $language ? ' lang="' . esc_attr( $language ) . '"' : '' ) . ' class="kilka-reader-intro" aria-label="' . esc_attr__( 'Story introduction', 'kilka-reader' ) . '" data-position="' . esc_attr( $s['position'] ) . '" data-mobile-position="' . esc_attr( $s['mobile_position'] ) . '" data-align="' . esc_attr( $s['align'] ) . '" style="' . esc_attr( kilka_reader_intro_style( $s ) ) . '">';
+	$language_attr = kilka_reader_text_language_attribute( $id );
+	$html = '<section' . $language_attr . ' class="kilka-reader-intro" aria-label="' . esc_attr__( 'Cover page', 'kilka-reader' ) . '" data-position="' . esc_attr( $s['position'] ) . '" data-mobile-position="' . esc_attr( $s['mobile_position'] ) . '" data-align="' . esc_attr( $s['align'] ) . '" style="' . esc_attr( kilka_reader_intro_style( $s ) ) . '">';
 	if ( $s['image'] ) {
 		$html .= '<picture class="kilka-reader-intro__picture">';
 		if ( $s['mobile_image'] ) {
@@ -113,8 +113,8 @@ function kilka_reader_intro_editor( $post ) {
 	$checkbox = function ( $key, $label, $disabled = false ) use ( $s ) {
 		echo '<label class="kilka-intro-check"><input type="checkbox" name="kilka_intro[' . esc_attr( $key ) . ']" value="1" ' . checked( $s[$key], true, false ) . ' ' . disabled( $disabled, true, false ) . '> ' . esc_html( $label ) . '</label>';
 	};
-	echo '<div class="kilka-intro-editor" data-page-title="' . esc_attr( get_the_title( $post ) ) . '"><p>' . esc_html__( 'Optional introduction for the Reading template. The next page opens the story. Image cropping never changes the original file.', 'kilka-reader' ) . '</p>';
-	$checkbox( 'enabled', __( 'Enable introduction', 'kilka-reader' ) );
+	echo '<div class="kilka-intro-editor" data-page-title="' . esc_attr( get_the_title( $post ) ) . '"><p>' . esc_html__( 'The optional cover page appears before the story. You can use text alone or add an image. Cropping leaves the original file unchanged.', 'kilka-reader' ) . '</p>';
+	$checkbox( 'enabled', __( 'Show cover page', 'kilka-reader' ) );
 	echo '<div class="kilka-intro-workspace"><div class="kilka-intro-sections"><details open><summary>' . esc_html__( 'Text', 'kilka-reader' ) . '</summary><div class="kilka-intro-fields">';
 	echo '<label>' . esc_html__( 'Title (empty uses page title)', 'kilka-reader' ) . '<textarea name="kilka_intro[title]" rows="3" aria-describedby="kilka-intro-title-help">' . esc_textarea( $s['title'] ) . '</textarea><span class="description" id="kilka-intro-title-help">' . esc_html__( 'Press Enter to start a new line. Narrow screens may wrap each line further.', 'kilka-reader' ) . '</span></label>';
 	echo '<div class="kilka-intro-phone-breaks"><label><span>' . esc_html__( 'Separate title line breaks on phones', 'kilka-reader' ) . '</span><input type="checkbox" name="kilka_intro[phone_breaks_enabled]" value="1" ' . checked( $s['phone_breaks_enabled'], true, false ) . '></label><input type="hidden" name="kilka_intro[phone_breaks]" value="' . esc_attr( $s['phone_breaks'] ) . '"><div data-intro-break-panel hidden><p>' . esc_html__( 'Select where a new line starts. With none selected, phones wrap automatically. Editing the title words clears these choices.', 'kilka-reader' ) . '</p><div data-intro-break-buttons></div></div></div>';
@@ -160,12 +160,13 @@ function kilka_reader_intro_editor( $post ) {
 		echo '<label>' . esc_html( $label ) . '<input type="color" name="kilka_intro[' . esc_attr( $key ) . ']" value="' . esc_attr( $s[$key] ) . '"></label>';
 	}
 	echo '</div></details></div>';
-	echo '<div class="kilka-intro-preview-panel"><p><label>' . esc_html__( 'Preview size', 'kilka-reader' ) . ' <select data-intro-preview-size><option value="desktop">' . esc_html__( 'Desktop', 'kilka-reader' ) . '</option><option value="tablet">' . esc_html__( 'Tablet', 'kilka-reader' ) . '</option><option value="phone">' . esc_html__( 'Phone', 'kilka-reader' ) . '</option></select></label></p><div class="kilka-intro-preview"><iframe title="' . esc_attr__( 'Introduction preview', 'kilka-reader' ) . '" sandbox="allow-same-origin"></iframe></div><p>' . esc_html__( 'Preview shows layout, not reader controls. Check readability on a real phone before publishing. Reading colors and text size are independent of this introduction.', 'kilka-reader' ) . '</p></div></div></div>';
+	echo '<div class="kilka-intro-preview-panel"><p><label>' . esc_html__( 'Preview size', 'kilka-reader' ) . ' <select data-intro-preview-size><option value="desktop">' . esc_html__( 'Desktop', 'kilka-reader' ) . '</option><option value="tablet">' . esc_html__( 'Tablet', 'kilka-reader' ) . '</option><option value="phone">' . esc_html__( 'Phone', 'kilka-reader' ) . '</option></select></label></p><div class="kilka-intro-preview"><iframe title="' . esc_attr__( 'Cover page preview', 'kilka-reader' ) . '" sandbox="allow-same-origin"></iframe></div><p>' . esc_html__( 'The preview shows the layout without the reading controls. Check readability on a phone before publishing. The story has its own colors and text size.', 'kilka-reader' ) . '</p></div></div></div>';
 }
 add_action( 'admin_enqueue_scripts', function ( $hook ) {
 	if ( 'toplevel_page_kilka-reader' !== $hook ) { return; }
 	wp_enqueue_media();
 	wp_enqueue_style( 'kilka-intro-editor', plugins_url( 'assets/intro-editor.css', dirname( __DIR__ ) . '/kilka-reader.php' ), array(), filemtime( __DIR__ . '/../assets/intro-editor.css' ) );
 	wp_enqueue_script( 'kilka-intro-editor', plugins_url( 'assets/intro-editor.js', dirname( __DIR__ ) . '/kilka-reader.php' ), array( 'media-editor', 'wp-data' ), filemtime( __DIR__ . '/../assets/intro-editor.js' ), true );
+	/* translators: %s is a word in the author’s title. Keep the placeholder unchanged. */
 	wp_localize_script( 'kilka-intro-editor', 'kilkaIntroPreview', array( 'breakLabel' => __( 'Line break after %s', 'kilka-reader' ), 'fonts' => kilka_reader_intro_font_catalog(), 'css' => add_query_arg( 'ver', filemtime( __DIR__ . '/../assets/intro.css' ), plugins_url( 'assets/intro.css', dirname( __DIR__ ) . '/kilka-reader.php' ) ) ) );
 } );

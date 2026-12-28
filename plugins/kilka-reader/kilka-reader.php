@@ -61,7 +61,10 @@ function kilka_reader_publication( $id ) {
 }
 
 function kilka_reader_language( $value ) {
-	return is_string( $value ) && strlen( $value ) <= 35 && preg_match( '/^[a-zA-Z]{2,3}(?:-[a-zA-Z0-9]{2,8})*$/D', $value ) ? $value : '';
+	if ( ! is_string( $value ) ) { return ''; }
+	// Accept WordPress locales as well as the language tags used in HTML.
+	$value = str_replace( '_', '-', trim( $value ) );
+	return strlen( $value ) <= 35 && preg_match( '/^[a-zA-Z]{2,3}(?:-[a-zA-Z0-9]{2,8})*$/D', $value ) ? $value : '';
 }
 
 add_action( 'init', function () {
@@ -82,7 +85,8 @@ add_action( 'add_meta_boxes_page', function () {
 } );
 
 function kilka_reader_meta_box( $post, $settings = false ) {
-	if ( ! $settings ) {
+	// WordPress passes the meta box definition here. Only Reader's form passes true.
+	if ( true !== $settings ) {
 		$url = KILKA_READER_TEMPLATE === get_page_template_slug( $post ) ? kilka_reader_admin_url( $post->ID ) : kilka_reader_admin_url();
 		echo '<p><a class="button" href="' . esc_url( $url ) . '">' . esc_html__( 'Reader settings', 'kilka-reader' ) . '</a></p>';
 		return;
@@ -99,8 +103,9 @@ function kilka_reader_meta_box( $post, $settings = false ) {
 		echo '<option value="' . esc_attr( $item->ID ) . '" ' . selected( $selected, $item->ID, false ) . '>' . esc_html( get_the_title( $item ) ) . '</option>';
 	}
 	echo '</select>';
-	echo '<p><label for="kilka-reader-language">' . esc_html__( 'Text language', 'kilka-reader' ) . '</label><input id="kilka-reader-language" name="kilka_reader_language" type="text" maxlength="35" placeholder="ru, en, de" value="' . esc_attr( get_post_meta( $post->ID, '_kilka_reader_language', true ) ) . '" class="widefat"></p>';
-	echo '<p>' . esc_html__( 'Language tag for pronunciation and automatic hyphenation. Leave empty to use the site language.', 'kilka-reader' ) . '</p>';
+	echo '<p><label for="kilka-reader-language">' . esc_html__( 'Text language', 'kilka-reader' ) . '</label><input id="kilka-reader-language" name="kilka_reader_language" type="text" maxlength="35" placeholder="ru, ru-RU, ru_RU" value="' . esc_attr( get_post_meta( $post->ID, '_kilka_reader_language', true ) ) . '" class="widefat"></p>';
+	echo '<p>' . esc_html__( 'Language tag for pronunciation and automatic hyphenation. Leave empty to use the site language.', 'kilka-reader' ) . ' ';
+	echo esc_html__( 'Reader controls use the text language when available, then the site language, then English.', 'kilka-reader' ) . '</p>';
 }
 
 /** Portable block styles and pattern; Kilka retains its no-plugin fallback. */
@@ -174,7 +179,9 @@ add_filter( 'the_content', function ( $content ) {
 	}
 	$toolbar .= '</div><button type="button" class="kilka-reader-fullscreen" aria-label="' . esc_attr__( 'Enter fullscreen', 'kilka-reader' ) . '" aria-pressed="false" data-enter-label="' . esc_attr__( 'Enter fullscreen', 'kilka-reader' ) . '" data-exit-label="' . esc_attr__( 'Exit fullscreen', 'kilka-reader' ) . '" data-error="' . esc_attr__( 'Fullscreen could not be changed. You can continue reading here.', 'kilka-reader' ) . '" hidden><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button><p class="kilka-reader-fullscreen-status" role="status" aria-live="polite"></p><nav class="kilka-reader-contents" aria-label="' . esc_attr__( 'Contents', 'kilka-reader' ) . '" hidden><h2>' . esc_html__( 'Contents', 'kilka-reader' ) . '</h2><ol></ol></nav></div>';
 	$toolbar .= '<p class="kilka-reader-hint" lang="' . esc_attr( $ui_language ) . '" role="status" aria-live="polite" data-message="' . esc_attr__( 'Tap the text to show reading controls.', 'kilka-reader' ) . '"></p>';
+	/* translators: 1: current page, 2: total pages. Both placeholders are replaced by JavaScript. */
 	$toolbar .= '<nav class="kilka-reader-pages" lang="' . esc_attr( $ui_language ) . '" aria-label="' . esc_attr__( 'Reading pages', 'kilka-reader' ) . '" hidden><button type="button" data-reader-turn="previous" aria-label="' . esc_attr__( 'Previous page', 'kilka-reader' ) . '"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6l-6 6 6 6"/></svg></button><span class="kilka-reader-page-number" role="status" aria-live="polite" aria-atomic="true" data-label="' . esc_attr__( 'Page %1$s of %2$s', 'kilka-reader' ) . '"></span><button type="button" data-reader-turn="next" aria-label="' . esc_attr__( 'Next page', 'kilka-reader' ) . '"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6l6 6-6 6"/></svg></button></nav>';
-	$language = kilka_reader_language( get_post_meta( get_the_ID(), '_kilka_reader_language', true ) );
-	return '<div class="kilka-reader" data-kilka-reader data-reader-align="left">' . $toolbar . kilka_reader_intro_markup( get_the_ID() ) . '<div class="kilka-reader-body"' . ( $language ? ' lang="' . esc_attr( $language ) . '"' : '' ) . '>' . $content . '</div>' . '</div>';
+	$language_attr = kilka_reader_text_language_attribute( get_the_ID() );
+	$parts = ! empty( $GLOBALS['multipage'] ) ? ' data-parts-label="' . esc_attr__( 'Parts', 'kilka-reader' ) . '"' : '';
+	return '<div class="kilka-reader" data-kilka-reader data-reader-align="left"' . $parts . '>' . $toolbar . kilka_reader_intro_markup( get_the_ID() ) . '<div class="kilka-reader-body"' . $language_attr . '>' . $content . '</div>' . '</div>';
 }, 20 );

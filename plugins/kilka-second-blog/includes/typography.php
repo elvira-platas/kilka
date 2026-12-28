@@ -101,6 +101,20 @@ function kilka_note_title_class( $classes, $class, $post_id ) {
 }
 add_filter( 'post_class', 'kilka_note_title_class', 10, 3 );
 
+// Block templates can render a Post Title without a post_class() wrapper.
+function kilka_note_block_title_font( $html, $parsed, $block = null ) {
+	$id = isset( $block->context['postId'] ) ? $block->context['postId'] : 0;
+	if ( ! $id || 'world_note' !== get_post_type( $id ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+		return $html;
+	}
+	$tags = new WP_HTML_Tag_Processor( $html );
+	if ( $tags->next_tag( array( 'class_name' => 'wp-block-post-title' ) ) ) {
+		$tags->set_attribute( 'data-kilka-note-title-font', kilka_note_title_font( $id ) );
+	}
+	return $tags->get_updated_html();
+}
+add_filter( 'render_block_core/post-title', 'kilka_note_block_title_font', 10, 3 );
+
 function kilka_note_editor_styles() {
 	if ( is_admin() && kilka_note_editor_context() ) {
 		kilka_note_styles();
@@ -123,7 +137,7 @@ function kilka_note_editor_config() {
 		'titleFont' => $post ? kilka_note_sanitize_title_font( get_post_meta( $post->ID, '_kilka_note_title_font', true ) ) : '',
 		'labels'    => array(
 			'panel'     => __( 'Fonts', 'kilka-second-blog' ),
-			'selectBlock' => __( 'Click a paragraph or heading in the text to change its font here.', 'kilka-second-blog' ),
+			'selectBlock' => __( 'Select a paragraph or heading to change its font.', 'kilka-second-blog' ),
 			'entry'     => __( 'Entry text font', 'kilka-second-blog' ),
 			'title'     => __( 'Entry title font', 'kilka-second-blog' ),
 			'paragraph' => __( 'Paragraph font', 'kilka-second-blog' ),

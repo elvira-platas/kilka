@@ -27,7 +27,7 @@ jobs:
           sudo apt-get install \
             --no-install-recommends \
             --yes \
-            ripgrep rsync zip unzip
+            ripgrep rsync zip unzip gettext python3-polib
 
       - name: Show tool versions
         run: |
@@ -48,6 +48,17 @@ jobs:
 
       - name: Build and validate packages
         run: ./scripts/build-packages.sh
+
+      - name: Check translation templates and files inside the ZIPs
+        run: /usr/bin/python3 scripts/translations.py check --packages dist
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Check installed translations and theme switching in disposable WordPress
+        run: node scripts/test-translations.mjs
 
       - name: Check repository diff
         run: git diff --check

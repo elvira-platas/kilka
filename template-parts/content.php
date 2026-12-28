@@ -63,29 +63,28 @@
 		<?php
 
 		if ( is_single() || ( ! is_singular() && 'world_note' === get_post_type() ) ) {
-			the_content(
-				sprintf(
+			$more_title = trim( wp_strip_all_tags( get_the_title() ) );
+			if ( '' === $more_title ) {
+				$more_text = esc_html__( 'Continue reading', 'kilka' );
+			} else {
+				$more_text = sprintf(
 					wp_kses(
-						/* translators: %s: Name of current post. Only visible to screen readers */
+						/* translators: %s: Post title, for screen readers only. */
 						__( 'Continue reading<span class="screen-reader-text"> "%s"</span>', 'kilka' ),
-						array(
-							'span' => array(
-								'class' => array(),
-							),
-						)
+						array( 'span' => array( 'class' => array() ) )
 					),
-					wp_kses_post( get_the_title() )
-				)
-			);
+					esc_html( $more_title )
+				);
+			}
+			the_content( $more_text );
 		}else{
 			the_excerpt();
 			$continue_reading_text   = get_theme_mod( 'kilka_continue_reading_text', esc_html__('Continue Reading','kilka') );
 			$continue_reading_format = get_theme_mod( 'kilka_continue_reading_format', 'arrow' );
-			
-			$button_content     = '';
-			$arrow_html        = kilka_get_button_arrow();
+
+			$arrow_html         = kilka_get_button_arrow();
 			$screen_reader_text = kilka_get_continue_reading_screen_reader_text( $post->ID );
-			
+
 			if ( 'arrow' === $continue_reading_format ) {
 				$button_content = $arrow_html . $screen_reader_text;
 			} elseif ( 'text_arrow' === $continue_reading_format ) {

@@ -28,32 +28,28 @@ if ( post_password_required() ) {
 		?>
 		<h2 class="comments-title">
 			<?php
-			$kilka_comment_count = get_comments_number();
-			if ( '1' === $kilka_comment_count ) {
-				printf(
-					/* translators: 1: title. */
-					esc_html__( 'One thought on &ldquo;%1$s&rdquo;', 'kilka' ),
-					'<span>' . wp_kses_post( get_the_title() ) . '</span>'
-				);
-			} else {
-				printf( 
-					/* translators: 1: comment count number, 2: title. */
-					esc_html( _nx( '%1$s thought on &ldquo;%2$s&rdquo;', '%1$s thoughts on &ldquo;%2$s&rdquo;', $kilka_comment_count, 'comments title', 'kilka' ) ),
-					number_format_i18n( $kilka_comment_count ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-					'<span>' . wp_kses_post( get_the_title() ) . '</span>'
-				);
-			}
+			$kilka_comment_count = (int) get_comments_number();
+			printf(
+				/* translators: 1: number of comments, 2: post title. */
+				esc_html( _nx( '%1$s comment on “%2$s”', '%1$s comments on “%2$s”', $kilka_comment_count, 'comments title', 'kilka' ) ),
+				number_format_i18n( $kilka_comment_count ),
+				'<span>' . wp_kses_post( get_the_title() ) . '</span>'
+			);
 			?>
 		</h2><!-- .comments-title -->
 
-		<?php the_comments_navigation(); ?>
+		<?php
+		the_comments_navigation();
+		$kilka_show_avatars = get_theme_mod( 'kilka_show_comment_avatars', false ) && get_option( 'show_avatars' );
+		?>
 
-		<ol class="comment-list">
+		<ol class="comment-list<?php echo $kilka_show_avatars ? ' kilka-comment-avatars' : ''; ?>">
 			<?php
 			wp_list_comments(
 				array(
-					'style'      => 'ol',
-					'short_ping' => true,
+					'style'       => 'ol',
+					'short_ping'  => true,
+					'avatar_size' => $kilka_show_avatars ? 32 : 0,
 				)
 			);
 			?>

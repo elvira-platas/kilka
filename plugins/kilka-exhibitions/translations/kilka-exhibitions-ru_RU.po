@@ -1,0 +1,540 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kilka-exhibitions\n"
+"PO-Revision-Date: 2026-12-27 13:06+0400\n"
+"Last-Translator: Kilka project contributors\n"
+"Language-Team: Russian\n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Domain: kilka-exhibitions\n"
+
+#: kilka-exhibitions.php:67
+msgctxt "Post type general name"
+msgid "Exhibitions"
+msgstr "Выставки"
+
+#: kilka-exhibitions.php:68
+msgctxt "Post type singular name"
+msgid "Exhibition"
+msgstr "Выставка"
+
+#: kilka-exhibitions.php:69
+msgid "Exhibitions"
+msgstr "Выставки"
+
+#: kilka-exhibitions.php:70
+msgid "Exhibition"
+msgstr "Выставка"
+
+#: kilka-exhibitions.php:71
+msgid "Add New"
+msgstr "Добавить"
+
+#: kilka-exhibitions.php:72
+msgid "Add New Exhibition"
+msgstr "Добавить выставку"
+
+#: kilka-exhibitions.php:73
+msgid "New Exhibition"
+msgstr "Новая выставка"
+
+#: kilka-exhibitions.php:74
+msgid "Edit Exhibition"
+msgstr "Редактировать выставку"
+
+#: kilka-exhibitions.php:75
+msgid "View Exhibition"
+msgstr "Посмотреть выставку"
+
+#: kilka-exhibitions.php:76
+msgid "All Exhibitions"
+msgstr "Все выставки"
+
+#: kilka-exhibitions.php:77
+msgid "Search Exhibitions"
+msgstr "Найти выставку"
+
+#: kilka-exhibitions.php:78
+msgid "Parent Exhibitions:"
+msgstr "Родительские выставки"
+
+#: kilka-exhibitions.php:79
+msgid "No exhibitions found."
+msgstr "Выставок не найдено."
+
+#: kilka-exhibitions.php:80
+msgid "No exhibitions found in Trash."
+msgstr "В корзине нет выставок."
+
+#: kilka-exhibitions.php:81
+msgid "Exhibition Archives"
+msgstr "Архив выставок"
+
+#: kilka-exhibitions.php:82
+msgid "Exhibition Attributes"
+msgstr "Атрибуты выставки"
+
+#: kilka-exhibitions.php:83
+msgid "Insert into exhibition"
+msgstr "Вставить в выставку"
+
+#: kilka-exhibitions.php:84
+msgid "Uploaded to this exhibition"
+msgstr "Загружено для этой выставки"
+
+#: kilka-exhibitions.php:85
+msgid "Exhibition Preview Image"
+msgstr "Изображение для анонса выставки"
+
+#: kilka-exhibitions.php:86
+msgid "Set exhibition preview image"
+msgstr "Задать изображение для анонса"
+
+#: kilka-exhibitions.php:87
+msgid "Remove exhibition preview image"
+msgstr "Удалить изображение из анонса"
+
+#: kilka-exhibitions.php:88
+msgid "Use as exhibition preview image"
+msgstr "Использовать для анонса выставки"
+
+#: kilka-exhibitions.php:89
+msgid "Exhibition published."
+msgstr "Выставка опубликована."
+
+#: kilka-exhibitions.php:90
+msgid "Exhibition published privately."
+msgstr "Выставка опубликована как личная."
+
+#: kilka-exhibitions.php:91
+msgid "Exhibition reverted to draft."
+msgstr "Выставка возвращена в черновики."
+
+#: kilka-exhibitions.php:92
+msgid "Exhibition moved to Trash."
+msgstr "Выставка перемещена в корзину."
+
+#: kilka-exhibitions.php:93
+msgid "Exhibition scheduled for publication."
+msgstr "Публикация выставки запланирована."
+
+#: kilka-exhibitions.php:94
+msgid "Exhibition updated."
+msgstr "Выставка обновлена."
+
+#: kilka-exhibitions.php:147
+msgid "Exhibition Spaces"
+msgstr "Пространства выставки"
+
+#: assets/js/editor-blocks.js:31
+msgid "Short"
+msgstr "Короткий"
+
+#: assets/js/editor-blocks.js:32 assets/js/editor-blocks.js:608
+msgid "Normal"
+msgstr "Обычный"
+
+#: assets/js/editor-blocks.js:33
+msgid "Long"
+msgstr "Длинный"
+
+#: assets/js/editor-blocks.js:171
+msgid "Exhibition Sequence"
+msgstr "Последовательность выставки"
+
+#: assets/js/editor-blocks.js:172
+msgid "Contains the ordered spaces that form an exhibition."
+msgstr "Объединяет пространства выставки в нужном порядке."
+
+#: assets/js/editor-blocks.js:199
+msgid "Exhibition sequence"
+msgstr "Последовательность выставки"
+
+#: assets/js/editor-blocks.js:203
+msgid "Add Image, Text, or Pause spaces, then reorder them in the sequence or List View."
+msgstr "Добавляйте изображения, тексты и паузы. Меняйте их порядок здесь или в режиме списка."
+
+#: assets/js/editor-blocks.js:214
+msgid "Add space"
+msgstr "Добавить пространство"
+
+#: assets/js/editor-blocks.js:227
+msgid "Image"
+msgstr "Изображение"
+
+#: assets/js/editor-blocks.js:238
+msgid "Text"
+msgstr "Текст"
+
+#: assets/js/editor-blocks.js:249 assets/js/editor-blocks.js:730
+msgid "Pause"
+msgstr "Пауза"
+
+#: assets/js/editor-blocks.js:266 assets/js/editor-blocks.js:473
+msgid "Image Space"
+msgstr "Пространство изображения"
+
+#: assets/js/editor-blocks.js:267
+msgid "Presents one media-library image within the exhibition sequence."
+msgstr "Показывает одно изображение из медиатеки."
+
+#: assets/js/editor-blocks.js:332
+msgid "Composition"
+msgstr "Композиция"
+
+#: assets/js/editor-blocks.js:334
+msgid "Image presence"
+msgstr "Масштаб изображения"
+
+#: assets/js/editor-blocks.js:335
+msgid "Controls the visual presence of the work without exposing pixel dimensions."
+msgstr "Определяет, сколько места займёт работа. Указывать размер в пикселях не нужно."
+
+#: assets/js/editor-blocks.js:345
+msgid "Alignment"
+msgstr "Выравнивание"
+
+#: assets/js/editor-blocks.js:348 assets/js/editor-blocks.js:584 assets/js/editor-blocks.js:596
+msgid "Left"
+msgstr "Слева"
+
+#: assets/js/editor-blocks.js:349 assets/js/editor-blocks.js:585 assets/js/editor-blocks.js:597 assets/js/editor-blocks.js:638
+msgid "Center"
+msgstr "По центру"
+
+#: assets/js/editor-blocks.js:350 assets/js/editor-blocks.js:586
+msgid "Right"
+msgstr "Справа"
+
+#: assets/js/editor-blocks.js:357
+msgid "Interval after image"
+msgstr "Интервал после изображения"
+
+#: assets/js/editor-blocks.js:367
+msgid "Image information"
+msgstr "Сведения об изображении"
+
+#: assets/js/editor-blocks.js:369
+msgid "Alternative text"
+msgstr "Альтернативный текст"
+
+#: assets/js/editor-blocks.js:370
+msgid "Inherited from the media library when selected. Describe the image meaningfully for people who cannot see it."
+msgstr "При выборе изображения текст берётся из медиатеки. Опишите, что важно знать о работе тем, кто её не видит."
+
+#: assets/js/editor-blocks.js:377
+msgid "Caption or work description"
+msgstr "Подпись или описание работы"
+
+#: assets/js/editor-blocks.js:384
+msgid "Caption display"
+msgstr "Где показывать подпись"
+
+#: assets/js/editor-blocks.js:387
+msgid "Information panel"
+msgstr "На панели сведений"
+
+#: assets/js/editor-blocks.js:388
+msgid "Visible below image"
+msgstr "Под изображением"
+
+#: assets/js/editor-blocks.js:389
+msgid "Hidden"
+msgstr "Скрыть"
+
+#: assets/js/editor-blocks.js:398
+msgid "Rights overrides"
+msgstr "Автор и права на эту работу"
+
+#: assets/js/editor-blocks.js:400
+msgid "Creator override"
+msgstr "Автор работы"
+
+#: assets/js/editor-blocks.js:401 assets/js/editor-blocks.js:409
+msgid "Leave empty to use the exhibition default."
+msgstr "Оставьте поле пустым, чтобы использовать общие сведения о выставке."
+
+#: assets/js/editor-blocks.js:408
+msgid "Copyright override"
+msgstr "Права на работу"
+
+#: assets/js/editor-blocks.js:433
+msgid "Add alternative text in the block settings."
+msgstr "Добавьте альтернативный текст в настройках блока."
+
+#: assets/js/editor-blocks.js:449
+msgid "Replace image"
+msgstr "Заменить изображение"
+
+#: assets/js/editor-blocks.js:457
+msgid "Remove image"
+msgstr "Убрать изображение"
+
+#: assets/js/editor-blocks.js:474
+msgid "Choose one image from the WordPress media library."
+msgstr "Выберите одно изображение из медиатеки WordPress."
+
+#: assets/js/editor-blocks.js:479
+msgid "Select image"
+msgstr "Выбрать изображение"
+
+#: assets/js/editor-blocks.js:521
+msgid "Text Space"
+msgstr "Пространство текста"
+
+#: assets/js/editor-blocks.js:522
+msgid "Adds a short curatorial passage or transition."
+msgstr "Добавляет короткий кураторский текст или переход между работами."
+
+#: assets/js/editor-blocks.js:564
+msgid "Text composition"
+msgstr "Композиция текста"
+
+#: assets/js/editor-blocks.js:566
+msgid "Width"
+msgstr "Ширина"
+
+#: assets/js/editor-blocks.js:569
+msgid "Compact"
+msgstr "Компактная"
+
+#: assets/js/editor-blocks.js:570
+msgid "Narrow"
+msgstr "Узкая"
+
+#: assets/js/editor-blocks.js:571
+msgid "Standard"
+msgstr "Обычная"
+
+#: assets/js/editor-blocks.js:572
+msgid "Wide"
+msgstr "Широкая"
+
+#: assets/js/editor-blocks.js:573
+msgid "Full width"
+msgstr "Во всю ширину"
+
+#: assets/js/editor-blocks.js:580
+msgid "Position"
+msgstr "Положение"
+
+#: assets/js/editor-blocks.js:581
+msgid "Moves the text block within the full exhibition width."
+msgstr "Перемещает текстовый блок по ширине выставки."
+
+#: assets/js/editor-blocks.js:593
+msgid "Text alignment"
+msgstr "Выравнивание текста"
+
+#: assets/js/editor-blocks.js:604
+msgid "Text size"
+msgstr "Размер текста"
+
+#: assets/js/editor-blocks.js:607
+msgid "Small"
+msgstr "Маленький"
+
+#: assets/js/editor-blocks.js:609
+msgid "Large"
+msgstr "Крупный"
+
+#: assets/js/editor-blocks.js:610
+msgid "Statement"
+msgstr "Акцентный"
+
+#: assets/js/editor-blocks.js:617
+msgid "Space height"
+msgstr "Высота пространства"
+
+#: assets/js/editor-blocks.js:618
+msgid "Sets a minimum height; longer text can still expand the space."
+msgstr "Задаёт минимальную высоту. Если текста много, пространство увеличится."
+
+#: assets/js/editor-blocks.js:621
+msgid "By content"
+msgstr "По содержимому"
+
+#: assets/js/editor-blocks.js:622
+msgid "Half viewport"
+msgstr "Половина экрана"
+
+#: assets/js/editor-blocks.js:623
+msgid "Full viewport"
+msgstr "Весь экран"
+
+#: assets/js/editor-blocks.js:630
+msgid "Vertical position"
+msgstr "Положение по вертикали"
+
+#: assets/js/editor-blocks.js:632
+msgid "Choose Half viewport or Full viewport to create vertical space."
+msgstr "Чтобы перемещать текст по вертикали, выберите «Половина экрана» или «Весь экран»."
+
+#: assets/js/editor-blocks.js:633
+msgid "Places the text within the selected space height."
+msgstr "Определяет положение текста в пределах выбранной высоты."
+
+#: assets/js/editor-blocks.js:637
+msgid "Top"
+msgstr "Сверху"
+
+#: assets/js/editor-blocks.js:639
+msgid "Bottom"
+msgstr "Снизу"
+
+#: assets/js/editor-blocks.js:646
+msgid "Text marker"
+msgstr "Знак перед текстом"
+
+#: assets/js/editor-blocks.js:647
+msgid "Adds one restrained visual cue before the text."
+msgstr "Добавляет неброский акцент перед текстом."
+
+#: assets/js/editor-blocks.js:650
+msgid "None"
+msgstr "Без знака"
+
+#: assets/js/editor-blocks.js:651
+msgid "Short line"
+msgstr "Короткая линия"
+
+#: assets/js/editor-blocks.js:658
+msgid "Interval after text"
+msgstr "Интервал после текста"
+
+#: assets/js/editor-blocks.js:675
+msgid "Write a short curatorial passage or transition…"
+msgstr "Напишите короткий кураторский текст или переход между работами…"
+
+#: assets/js/editor-blocks.js:697
+msgid "Pause Space"
+msgstr "Пространство паузы"
+
+#: assets/js/editor-blocks.js:698
+msgid "Creates an intentional empty interval in the sequence."
+msgstr "Оставляет свободное место между работами."
+
+#: assets/js/editor-blocks.js:712
+msgctxt "pause length"
+msgid "Short"
+msgstr "Короткая"
+
+#: assets/js/editor-blocks.js:713
+msgctxt "pause length"
+msgid "Normal"
+msgstr "Обычная"
+
+#: assets/js/editor-blocks.js:714
+msgctxt "pause length"
+msgid "Long"
+msgstr "Длинная"
+
+#: assets/js/editor-blocks.js:715
+msgctxt "pause length"
+msgid "Extra long"
+msgstr "Очень длинная"
+
+#: assets/js/editor-blocks.js:732
+msgid "Length"
+msgstr "Длительность"
+
+#. translators: %s is the selected pause length.
+#: assets/js/editor-blocks.js:745
+#, javascript-format
+msgid "Pause: %s"
+msgstr "Пауза · %s"
+
+#: kilka-exhibitions.php:607 assets/js/editor-settings.js:50
+msgid "Exhibition information"
+msgstr "Сведения о выставке"
+
+#: assets/js/editor-settings.js:54
+msgid "Information heading"
+msgstr "Заголовок панели"
+
+#: assets/js/editor-settings.js:55
+msgid "Optional. Leave blank to omit the visible heading from the public information panel."
+msgstr "Оставьте поле пустым, чтобы скрыть заголовок панели на сайте."
+
+#: assets/js/editor-settings.js:62
+msgid "Brief description"
+msgstr "Краткое описание"
+
+#: assets/js/editor-settings.js:63
+msgid "Shown near the beginning of the public information panel."
+msgstr "Появится в начале панели сведений о выставке."
+
+#: assets/js/editor-settings.js:70
+msgid "Creator"
+msgstr "Автор"
+
+#: assets/js/editor-settings.js:77
+msgid "Rights notice"
+msgstr "Сведения о правах"
+
+#: assets/js/editor-settings.js:84
+msgid "Show information panel"
+msgstr "Показывать панель сведений"
+
+#: assets/js/editor-settings.js:86
+msgid "The ⓘ button appears when the panel is enabled and has a heading, description, creator, rights notice or at least one caption."
+msgstr "Кнопка ⓘ появится, если панель включена и на ней есть заголовок, описание, имя автора, сведения о правах или хотя бы одна подпись к работе."
+
+#. Plugin Name
+#: kilka-exhibitions.php:3
+msgid "Kilka Exhibitions"
+msgstr "Kilka Exhibitions"
+
+#. Description
+#: kilka-exhibitions.php:5
+msgid "Provides portable exhibition content and editor foundations for the Kilka ecosystem."
+msgstr "Позволяет создавать выставки из изображений, текстов и пауз в редакторе блоков WordPress."
+
+#. Author
+#: kilka-exhibitions.php:7
+msgid "Elvira (project owner)"
+msgstr "Эльвира (владелица проекта)"
+
+#: blocks/image-space/block.json
+msgctxt "block title"
+msgid "Image Space"
+msgstr "Пространство изображения"
+
+#: blocks/image-space/block.json
+msgctxt "block description"
+msgid "Presents one media-library image within the exhibition sequence."
+msgstr "Показывает одно изображение из медиатеки."
+
+#: blocks/pause-space/block.json
+msgctxt "block title"
+msgid "Pause Space"
+msgstr "Пространство паузы"
+
+#: blocks/pause-space/block.json
+msgctxt "block description"
+msgid "Creates an intentional empty interval in the sequence."
+msgstr "Оставляет свободное место между работами."
+
+#: blocks/sequence/block.json
+msgctxt "block title"
+msgid "Exhibition Sequence"
+msgstr "Последовательность выставки"
+
+#: blocks/sequence/block.json
+msgctxt "block description"
+msgid "Contains the ordered spaces that form an exhibition."
+msgstr "Объединяет пространства выставки в нужном порядке."
+
+#: blocks/text-space/block.json
+msgctxt "block title"
+msgid "Text Space"
+msgstr "Пространство текста"
+
+#: blocks/text-space/block.json
+msgctxt "block description"
+msgid "Adds a short curatorial passage or transition."
+msgstr "Добавляет короткий кураторский текст или переход между работами."

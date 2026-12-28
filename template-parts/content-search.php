@@ -59,8 +59,7 @@
 
 		$continue_reading_text   = get_theme_mod( 'kilka_continue_reading_text', esc_html__( 'Continue Reading', 'kilka' ) );
 		$continue_reading_format = get_theme_mod( 'kilka_continue_reading_format', 'arrow' );
-		$button_content     = '';
-		$arrow_html        = kilka_get_button_arrow();
+		$arrow_html         = kilka_get_button_arrow();
 		$screen_reader_text = kilka_get_continue_reading_screen_reader_text( get_the_ID() );
 
 		if ( 'arrow' === $continue_reading_format ) {

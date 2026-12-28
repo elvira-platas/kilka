@@ -1,3 +1,10 @@
+/* Keep navigation out of Select All without intercepting copy or hiding live announcements. */
+.kilka-reader-fallback > a[href="#content"],
+.kilka-reader-dock, .kilka-reader-toolbar, .kilka-reader-hint,
+.kilka-reader-pages, .kilka-reader-parts {
+  -webkit-user-select: none;
+  user-select: none;
+}
 .kilka-reader-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -31,22 +38,15 @@
   align-items: center;
   gap: 10px;
   min-height: 48px;
-  color: var(--kilka-focus, #175e83);
+  color: var(--kilka-focus, #40382e);
   font-size: 15px;
   font-weight: 500;
   line-height: 1.5;
   text-decoration: none;
 }
 .kilka-reader-return svg { flex: 0 0 22px; }
-.kilka-reader-size button:focus-visible,
-.kilka-reader-alignment button:focus-visible,
-.kilka-reader a.kilka-reader-return:focus-visible {
-  outline: 2px solid var(--kilka-focus, #175e83);
-  outline-offset: 3px;
-}
-.kilka-reader-end { margin-block-start: 32px; }
 @media print {
-  .kilka-reader-toolbar, .kilka-reader-end { display: none; }
+  .kilka-reader-toolbar { display: none; }
 }
 
 .kilka-reader-status {
@@ -80,14 +80,17 @@
 .kilka-reader-body h3 { font-size: 1.1em; }
 
 /* Restrict alignment to prose: preserve headings, byline, captions and notes. */
-.kilka-reader[data-reader-align] .kilka-reader-body :is(p, li):not(.is-style-kilka-reading-byline):not(.is-style-kilka-reading-note *):not(figcaption *) {
+.kilka-reader[data-reader-align] .kilka-reader-body :is(p, li):not(.is-style-kilka-reading-byline):not(.is-style-kilka-reading-note *, .wp-block-footnotes *):not(figcaption *) {
   text-align: left;
   text-align-last: auto;
+  -webkit-hyphens: manual;
   hyphens: manual;
 }
-.kilka-reader[data-reader-align="justify"] .kilka-reader-body :is(p, li):not(.is-style-kilka-reading-byline):not(.is-style-kilka-reading-note *):not(figcaption *) {
+.kilka-reader[data-reader-align="justify"] .kilka-reader-body :is(p, li):not(.is-style-kilka-reading-byline):not(.is-style-kilka-reading-note *, .wp-block-footnotes *):not(figcaption *) {
   text-align: justify;
   text-align-last: left;
+}
+.kilka-reader[data-reader-align="justify"] .kilka-reader-body :is(p, li):not(:lang(ru)):not(.is-style-kilka-reading-byline):not(.is-style-kilka-reading-note *, .wp-block-footnotes *):not(figcaption *) {
   -webkit-hyphens: auto;
   hyphens: auto;
   hyphenate-limit-chars: 6 3 3;
@@ -143,10 +146,6 @@ body.kilka-reader-active.admin-bar { --reader-admin-offset: 32px; }
 }
 .kilka-reader-settings-toggle[hidden],
 .kilka-reader-toolbar[hidden] { display: none; }
-.kilka-reader-settings-toggle:focus-visible {
-  outline: 2px solid var(--reader-link, #34617b);
-  outline-offset: 3px;
-}
 .kilka-reader-toolbar {
   position: fixed;
   z-index: 1001;
@@ -197,7 +196,6 @@ body.kilka-reader-active.admin-bar { --reader-admin-offset: 32px; }
 }
 .kilka-reader-fullscreen[hidden] { display: none; }
 .kilka-reader-fullscreen[aria-pressed="true"] { background: var(--reader-control, #e3d7bd); }
-.kilka-reader-fullscreen:focus-visible { outline: 2px solid var(--reader-link, #34617b); outline-offset: 3px; }
 .kilka-reader-fullscreen:disabled { opacity: 0.5; cursor: default; }
 .kilka-reader-fullscreen-status { width: 100%; font-size: 14px; line-height: 1.5; margin: 0; }
 .kilka-reader-fullscreen-status:empty { display: none; }
@@ -269,10 +267,6 @@ html[data-reader-chrome] #wpadminbar { display: none; }
   cursor: pointer;
 }
 .kilka-reader-contents button:hover { background: var(--reader-control, #e3d7bd); }
-.kilka-reader-contents button:focus-visible {
-  outline: 2px solid var(--reader-link, #34617b);
-  outline-offset: -2px;
-}
 
 .kilka-reader-contents button[aria-current="location"] {
   background: var(--reader-control, #e3d7bd);
@@ -300,10 +294,6 @@ html[data-reader-chrome] #wpadminbar { display: none; }
   background: var(--reader-control, #e3d7bd);
   font-weight: 600;
 }
-.kilka-reader-tabs button:focus-visible {
-  outline: 2px solid var(--reader-link, #34617b);
-  outline-offset: -2px;
-}
 .kilka-reader-options { display: flex; flex-wrap: wrap; width: 100%; gap: 12px 24px; }
 .kilka-reader-options[hidden], .kilka-reader-contents h2[hidden] { display: none; }
 @media (max-width: 767px) {
@@ -330,5 +320,4 @@ html[data-reader-chrome] #wpadminbar { display: none; }
   cursor: pointer;
 }
 :fullscreen .kilka-reader-cover-fullscreen { display: none; }
-.kilka-reader-cover-fullscreen:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .kilka-reader-cover-fullscreen:disabled { opacity: 0.6; }

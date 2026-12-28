@@ -8,6 +8,7 @@
  * License:     GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: kilka-second-blog
+ * Domain Path: /languages
  *
  * Code generated and modified by OpenAI Codex and Google Gemini.
  * These tools were also used for code review, documentation and testing.
@@ -26,6 +27,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( function_exists( 'kilka_register_world_note_post_type' ) ) {
 	return;
 }
+
+add_action( 'init', static function () {
+	load_plugin_textdomain( 'kilka-second-blog', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+}, 1 );
 
 if ( ! function_exists( 'kilka_get_world_note_slug' ) ) :
 	/**
@@ -289,15 +294,27 @@ if ( ! function_exists( 'kilka_register_world_note_taxonomies' ) ) :
 		);
 
 		$type_labels = array(
-			'name'              => _x( 'Second Blog Types', 'taxonomy general name', 'kilka-second-blog' ),
-			'singular_name'     => _x( 'Second Blog Type', 'taxonomy singular name', 'kilka-second-blog' ),
-			'search_items'      => __( 'Search Second Blog Types', 'kilka-second-blog' ),
-			'all_items'         => __( 'All Second Blog Types', 'kilka-second-blog' ),
-			'edit_item'         => __( 'Edit Second Blog Type', 'kilka-second-blog' ),
-			'update_item'       => __( 'Update Second Blog Type', 'kilka-second-blog' ),
-			'add_new_item'      => __( 'Add New Second Blog Type', 'kilka-second-blog' ),
-			'new_item_name'     => __( 'New Second Blog Type', 'kilka-second-blog' ),
-			'menu_name'         => __( 'Types', 'kilka-second-blog' ),
+			'name'                       => _x( 'Second Blog Types', 'taxonomy general name', 'kilka-second-blog' ),
+			'singular_name'              => _x( 'Second Blog Type', 'taxonomy singular name', 'kilka-second-blog' ),
+			'search_items'               => __( 'Search Second Blog Types', 'kilka-second-blog' ),
+			'popular_items'              => __( 'Popular Second Blog Types', 'kilka-second-blog' ),
+			'all_items'                  => __( 'All Second Blog Types', 'kilka-second-blog' ),
+			'edit_item'                  => __( 'Edit Second Blog Type', 'kilka-second-blog' ),
+			'view_item'                  => __( 'View Second Blog Type', 'kilka-second-blog' ),
+			'update_item'                => __( 'Update Second Blog Type', 'kilka-second-blog' ),
+			'add_new_item'               => __( 'Add New Second Blog Type', 'kilka-second-blog' ),
+			'new_item_name'              => __( 'New Second Blog Type', 'kilka-second-blog' ),
+			'separate_items_with_commas' => __( 'Separate entry types with commas', 'kilka-second-blog' ),
+			'add_or_remove_items'        => __( 'Add or remove entry types', 'kilka-second-blog' ),
+			'choose_from_most_used'      => __( 'Choose from the most used entry types', 'kilka-second-blog' ),
+			'not_found'                  => __( 'No entry types found.', 'kilka-second-blog' ),
+			'no_terms'                   => __( 'No entry types', 'kilka-second-blog' ),
+			'items_list_navigation'      => __( 'Entry types list navigation', 'kilka-second-blog' ),
+			'items_list'                 => __( 'Entry types list', 'kilka-second-blog' ),
+			'back_to_items'              => __( '&larr; Go to Entry Types', 'kilka-second-blog' ),
+			'item_link'                  => __( 'Entry Type Link', 'kilka-second-blog' ),
+			'item_link_description'      => __( 'A link to an entry type.', 'kilka-second-blog' ),
+			'menu_name'                  => __( 'Types', 'kilka-second-blog' ),
 		);
 
 		register_taxonomy(
@@ -427,23 +444,34 @@ function kilka_filter_world_note_more_link( $link, $more_link_text ) {
 		$screen_reader = $match[1];
 		$visible_link  = str_replace( $screen_reader, '', $link );
 	}
-	if ( '' === $screen_reader ) {
-		$post_title = wp_strip_all_tags( get_the_title( $post_id ) );
-		if ( 'arrow' === $format ) {
-			$accessible_action  = trim( wp_strip_all_tags( $more_link_text ) );
-			$accessible_action  = '' !== $accessible_action ? $accessible_action : __( 'Continue reading', 'kilka-second-blog' );
-			$screen_reader_text = $accessible_action . ': ' . $post_title;
-		} else {
-			$screen_reader_text = ': ' . $post_title;
-		}
-		$screen_reader = '<span class="screen-reader-text">' . esc_html( $screen_reader_text ) . '</span>';
-	}
 	$visible_text = trim( wp_strip_all_tags( $visible_link ) );
-	$visible_text = '' !== $visible_text ? $visible_text : $more_link_text;
+	$visible_text = '' !== $visible_text ? $visible_text : __( 'Continue reading', 'kilka-second-blog' );
+	$post_title   = trim( wp_strip_all_tags( get_the_title( $post_id ) ) );
 	$arrow        = '<span class="kilka-button-arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span>';
-	$replacement  = 'arrow' === $format ? $arrow . $screen_reader : '<span class="kilka-more-text">' . esc_html( $visible_text ) . '</span>' . $arrow . $screen_reader;
 
-	return preg_replace( '/(<a\b[^>]*>).*?(<\/a>)/s', '$1' . $replacement . '$2', $link, 1 );
+	if ( 'arrow' === $format ) {
+		// The default link has a visible action and a hidden title.
+		// A custom More label replaces both. An untitled entry needs only the action.
+		$label = $visible_text;
+		if ( '' !== $post_title && '' !== $screen_reader ) {
+			$label = wptexturize( trim( wp_strip_all_tags( $more_link_text ) ) );
+		} elseif ( '' !== $post_title ) {
+			/* translators: 1: custom More link text, 2: title of the Second Blog entry. */
+			$label = sprintf( __( '%1$s: %2$s', 'kilka-second-blog' ), $visible_text, $post_title );
+		}
+		$replacement = $arrow . '<span class="screen-reader-text">' . esc_html( $label ) . '</span>';
+	} else {
+		if ( '' === $post_title ) {
+			$screen_reader = '';
+		} elseif ( '' === $screen_reader ) {
+			$screen_reader = '<span class="screen-reader-text">: ' . esc_html( $post_title ) . '</span>';
+		}
+		$replacement = '<span class="kilka-more-text">' . esc_html( $visible_text ) . '</span>' . $arrow . $screen_reader;
+	}
+
+	return preg_replace_callback( '/(<a\b[^>]*>).*?(<\/a>)/s', static function ( $parts ) use ( $replacement ) {
+		return $parts[1] . $replacement . $parts[2];
+	}, $link, 1 );
 }
 add_filter( 'the_content_more_link', 'kilka_filter_world_note_more_link', 10, 2 );
 

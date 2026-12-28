@@ -4,11 +4,6 @@ function kilka_custom_css() {
     wp_register_style( 'kilka-custom', false, array( 'kilka-style' ), null );
     wp_enqueue_style( 'kilka-custom' );
 
-    $header_text_color = sanitize_hex_color_no_hash( get_header_textcolor() );
-    if ( ! $header_text_color ) {
-        $header_text_color = '000000';
-    }
-
     $site_title_font = get_theme_mod( 'kilka_site_title_font', 'system-ui' );
     if ( function_exists( 'kilka_sanitize_site_title_font' ) ) {
         $site_title_font = kilka_sanitize_site_title_font( $site_title_font );
@@ -27,10 +22,8 @@ function kilka_custom_css() {
 
     $site_title_size = min( 100, max( 14, absint( get_theme_mod( 'kilka_site_title_size', 14 ) ) ) );
 
-    $continue_reading_color = sanitize_hex_color( get_theme_mod( 'kilka_continue_reading_color', '#000000' ) );
-    if ( ! $continue_reading_color ) {
-        $continue_reading_color = '#000000';
-    }
+    $reading_light = sanitize_hex_color( get_theme_mod( 'kilka_continue_reading_color' ) ) ?: '#000000';
+    $reading_dark  = sanitize_hex_color( get_theme_mod( 'kilka_continue_reading_color_dark' ) ) ?: '#b8bac1';
 
     $continue_reading_weight = get_theme_mod( 'kilka_continue_reading_weight', '400' );
     if ( function_exists( 'kilka_sanitize_continue_reading_weight' ) ) {
@@ -39,28 +32,22 @@ function kilka_custom_css() {
 
     $kilka_custom_css = '.kilka-site-announcement { font-family: ' . $announcement_family . '; font-weight: ' . $announcement_weight . '; font-synthesis: none; }';
     
-    // User-selected light-scheme colors. The scheme layer supplies readable
-    // dark defaults until separate dark Customizer colors are introduced.
     $kilka_custom_css .= '
         :root {
-            --kilka-site-title-color: #'.esc_attr( $header_text_color ).';
-            --kilka-continue-reading-color: '.esc_attr( $continue_reading_color ).';
-        }
-
-        .site-title a,
-        .site-description,
-        .site-title a:hover {
-            color: var(--kilka-site-title-color, #'.esc_attr( $header_text_color ).') !important;
+            --kilka-reading-light: '.esc_attr( $reading_light ).';
+            --kilka-reading-dark: '.esc_attr( $reading_dark ).';
         }
     ';
 
-    // Site Title Typography
-    $font_family = $site_title_font === 'system-ui' ? 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' : '"' . esc_attr( $site_title_font ) . '", sans-serif';
-    $font_weight = '700'; // Default bold for site title
-    
+    // Shafarik needs more room between lines than the system font.
+    $font_family = 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    $font_weight = '700';
+    $title_line_height = '1.2em';
+
     if ( 'Shafarik' === $site_title_font ) {
-        $font_family = '"' . esc_attr( $site_title_font ) . '", serif';
-        $font_weight = '400'; 
+        $font_family = '"Shafarik", serif';
+        $font_weight = '400';
+        $title_line_height = '1.6em';
         wp_enqueue_style( 'kilka-site-title-font', get_template_directory_uri() . '/assets/css/site-title-font.css', array(), filemtime( get_template_directory() . '/assets/css/site-title-font.css' ) );
     }
 
@@ -68,21 +55,25 @@ function kilka_custom_css() {
         .site-title a {
             font-family: '.$font_family.' !important;
             font-size: '.esc_attr( $site_title_size ).'px !important;
+            font-size: min(var(--kilka-site-title-size), 1rem + 6vw) !important;
             font-weight: '.$font_weight.' !important;
             font-synthesis: none;
+            line-height: max(26px, '.$title_line_height.');
+            max-width: 100%;
+            overflow-wrap: anywhere;
         }
     ';
 
     $kilka_custom_css .= '
         .entry-content a.button {
-            color: var(--kilka-continue-reading-color, '.esc_attr( $continue_reading_color ).') !important;
+            color: var(--kilka-continue-reading-color);
             font-weight: '.esc_attr( $continue_reading_weight ).' !important;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
             text-decoration: none;
-            transition: all 0.3s ease;
+            transition: none;
             min-height: 48px;
             min-width: 48px;
             padding: 8px 0;
@@ -117,26 +108,6 @@ function kilka_custom_css() {
         .entry-content a.button:hover .kilka-button-arrow {
             transform: translateX(3px);
         }
-
-        .entry-content a.button:focus-visible {
-            outline: 2px solid currentColor;
-            outline-offset: 3px;
-        }
-
-        /* Second Blog More links use the shared navigation arrow language. */
-        .kilka-second-blog-context .entry-content a.more-link.button {
-            color: var(--kilka-second-blog-accent) !important;
-        }
-
-        .kilka-second-blog-context .entry-content a.more-link.button:hover,
-        .kilka-second-blog-context .entry-content a.more-link.button:focus {
-            color: var(--kilka-second-blog-accent-hover) !important;
-        }
-
-        .kilka-second-blog-context .entry-content a.more-link.button:focus-visible {
-            outline: 2px solid currentColor;
-            outline-offset: 3px;
-        }
     ';
 
     $kilka_custom_css .= '
@@ -147,6 +118,8 @@ function kilka_custom_css() {
             display: block;
             position: relative;
             width: 100%;
+            --kilka-header-row-height: 48px;
+            --kilka-menu-size: 42px;
             --kilka-site-title-size: '.esc_attr( $site_title_size ).'px;
             overflow: visible;
         }
@@ -161,7 +134,7 @@ function kilka_custom_css() {
             display: flex;
             gap: 20px;
             justify-content: space-between;
-            min-height: 48px;
+            min-height: var(--kilka-header-row-height);
             width: 100%;
         }
 
@@ -177,12 +150,12 @@ function kilka_custom_css() {
         .site-title a {
             align-items: center;
             display: inline-flex;
-            min-height: 48px;
+            min-height: var(--kilka-header-row-height);
         }
 
         .kilka-responsive-menu { 
             display: block !important;
-            flex: 0 0 42px;
+            flex: 0 0 var(--kilka-menu-size);
             position: relative;
             left: auto;
             right: auto;
@@ -198,10 +171,6 @@ function kilka_custom_css() {
             margin-bottom: 0 !important;
         }
 
-        .header-margin-top {
-            margin-top: 20px !important;
-        }
-
         /* Reduce distance to content */
         #content {
             margin-top: 0 !important;
@@ -215,7 +184,7 @@ function kilka_custom_css() {
             margin: 0 !important;
             padding: 0 !important;
             position: relative;
-            width: 42px;
+            width: var(--kilka-menu-size);
             z-index: 11000;
         }
 
@@ -228,14 +197,14 @@ function kilka_custom_css() {
             cursor: pointer;
             display: flex !important;
             float: none !important;
-            height: 42px;
+            height: var(--kilka-menu-size);
             justify-content: center;
             left: auto !important;
             margin: 0 !important;
             padding: 0 !important;
             text-shadow: none !important;
             transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-            width: 42px;
+            width: var(--kilka-menu-size);
         }
 
         .slicknav_btn:hover,
@@ -315,10 +284,32 @@ function kilka_custom_css() {
             display: block !important;
         }
         
-        .slicknav_nav ul, .slicknav_nav li {
-            display: block !important;
+        .slicknav_nav li {
             margin: 0 !important;
             padding: 0 !important;
+        }
+
+        /* Let SlickNav hide and show each list. Keep the parent link and arrow separate. */
+        .slicknav_nav .slicknav_parent {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 44px;
+            overflow-wrap: anywhere;
+        }
+
+        .slicknav_nav ul {
+            grid-column: 1 / -1;
+            margin: 0;
+            padding-inline-start: 14px;
+        }
+
+        .slicknav_nav .slicknav_item {
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slicknav_nav .slicknav_arrow {
+            margin: 0;
         }
 
         .slicknav_nav li + li {
@@ -361,28 +352,15 @@ function kilka_custom_css() {
         /* Mobile responsiveness */
         @media (max-width: 767px) {
             .site-branding-main {
-                display: flex;
                 gap: 12px;
-            }
-
-            .site-branding-main::before {
-                display: none;
             }
 
             .site-branding-identity {
                 flex: 1 1 auto;
-                min-width: 0;
             }
 
             .kilka-responsive-menu {
-                display: block !important;
-                left: auto;
-                margin: 0 !important;
-                position: relative;
-                right: auto;
-                top: auto;
-                transform: none;
-                width: 42px;
+                width: var(--kilka-menu-size);
             }
         }
     ';

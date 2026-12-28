@@ -20,12 +20,22 @@ function allowed( $id ) {
 	return $id && current_user_can( 'edit_post', $id ) && current_user_can( 'manage_options' );
 }
 
+function can_use_archive_page( $id ) {
+	return allowed( $id ) && visible( $id ) && ! reader( $id )
+		&& ! get_post_meta( $id, '_kilka_archive_collection', true ) && ! data( $id ) && ! data( $id, WORKING )
+		&& ! in_array( $id, array( (int) get_option( 'page_on_front' ), (int) get_option( 'page_for_posts' ) ), true );
+}
+
 function setup_archive() {
 	$s = settings();
 	$page = absint( field( 'page_id' ) );
 	if ( ! $page && field( 'create' ) ) {
-		if ( get_page_by_path( 'archive' ) ) {
-			stop( __( 'An archive page already exists. Select it in the list.', 'kilka-archive' ) );
+		$existing = get_page_by_path( 'archive' );
+		if ( $existing ) {
+			if ( isset( public_pages( 'page' )[ $existing->ID ] ) ) {
+				stop( __( 'A page already exists at /archive/. Select it from the list.', 'kilka-archive' ) );
+			}
+			stop( __( 'The address /archive/ is in use. Check the page at that address or choose another published page.', 'kilka-archive' ) );
 		}
 		$page = wp_insert_post( wp_slash( array(
 			'post_title' => __( 'Archive', 'kilka-archive' ), 'post_type' => 'page',
@@ -35,8 +45,7 @@ function setup_archive() {
 			stop( $page->get_error_message() );
 		}
 	}
-	if ( ! allowed( $page ) || ! visible( $page ) || reader( $page ) || data( $page ) || data( $page, WORKING )
-		|| in_array( $page, array( (int) get_option( 'page_on_front' ), (int) get_option( 'page_for_posts' ) ), true ) ) {
+	if ( ! can_use_archive_page( $page ) ) {
 		stop( __( 'Choose a published archive page.', 'kilka-archive' ) );
 	}
 	$s['page'] = $page;
@@ -44,12 +53,19 @@ function setup_archive() {
 	if ( $s['live'] && ! visible( $s['live'], SHOW ) ) {
 		stop( __( 'Choose a published exhibition.', 'kilka-archive' ) );
 	}
-	foreach ( array( 'after', 'books_first' ) as $key ) {
+	foreach ( array( 'after', 'books_first', 'hint', 'hint_count' ) as $key ) {
 		$s[ $key ] = (int) (bool) field( $key );
 	}
 	foreach ( array( 'after_label', 'exhibitions', 'issues' ) as $key ) {
-		$s[ $key ] = field( $key ) ?: $s[ $key ];
+		// Store only author-supplied labels so the defaults follow language changes.
+		$s[ $key ] = field( $key );
+		if ( '' === $s[ $key ] ) {
+			unset( $s[ $key ] );
+		}
 	}
+	$format = field( 'hint_format' );
+	$s['hint_format'] = in_array( $format, array( 'text_arrow', 'arrow', 'text' ), true ) ? $format : 'text_arrow';
+	$s['hint_text'] = field( 'hint_text' );
 	$s['language'] = 'ru' === field( 'language' ) ? 'ru' : '';
 	update_option( SETTINGS, $s );
 	finish( 'settings' );
@@ -112,8 +128,11 @@ function payload( $id ) {
 
 function problem( $id, $item ) {
 	$show = 'show' === $item['kind'];
-	if ( ! date_ok( $item['end'] ) || ( $show && ( ! date_ok( $item['start'] ) || $item['start'] > $item['end'] ) ) ) {
-		return __( 'Check the dates. The last day cannot precede the first.', 'kilka-archive' );
+	if ( ! date_ok( $item['end'] ) || ( $show && ! date_ok( $item['start'] ) ) ) {
+		return $show ? __( 'Enter the first and last days of the exhibition.', 'kilka-archive' ) : __( 'Enter a publication date.', 'kilka-archive' );
+	}
+	if ( $show && $item['start'] > $item['end'] ) {
+		return __( 'The exhibition cannot end before it starts.', 'kilka-archive' );
 	}
 	if ( ! image( $item['cover'] ) ) {
 		return __( 'Select a cover.', 'kilka-archive' );
@@ -122,8 +141,11 @@ function problem( $id, $item ) {
 		if ( ! visible( $id, SHOW ) ) {
 			return __( 'Publish the exhibition first.', 'kilka-archive' );
 		}
-		if ( ! image( $item['scroll'] ) || ( $item['mobile'] && ! image( $item['mobile'] ) ) ) {
-			return __( 'Prepare a scroll before closing the exhibition.', 'kilka-archive' );
+		if ( ! image( $item['scroll'] ) ) {
+			return __( 'Prepare the main scroll or select one from the Media Library.', 'kilka-archive' );
+		}
+		if ( $item['mobile'] && ! image( $item['mobile'] ) ) {
+			return __( 'The phone scroll is unavailable. Replace it or remove it.', 'kilka-archive' );
 		}
 		foreach ( array( $item['scroll'], $item['mobile'] ) as $scroll ) {
 			if ( ! $scroll ) {
@@ -140,7 +162,10 @@ function problem( $id, $item ) {
 			}
 		}
 	} elseif ( 'book' === $item['kind'] ) {
-		if ( ! $item['stories'] || contents( $item ) !== $item['stories'] ) {
+		if ( ! $item['stories'] ) {
+			return __( 'Add at least one story to the table of contents.', 'kilka-archive' );
+		}
+		if ( contents( $item ) !== $item['stories'] ) {
 			return __( 'Use only published, unprotected Reader pages in the contents.', 'kilka-archive' );
 		}
 	} elseif ( ! visible( $id ) || ! reader( $id ) ) {
@@ -154,7 +179,7 @@ function problem( $id, $item ) {
 
 add_action( 'admin_post_kilka_archive', static function () {
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_die( esc_html__( 'Sorry, you are not allowed to do that.' ), '', 403 );
+		wp_die( esc_html__( 'You do not have permission to manage this archive.', 'kilka-archive' ), '', 403 );
 	}
 	$id = absint( field( 'item' ) );
 	check_admin_referer( 'kilka_archive_' . $id );
@@ -174,18 +199,23 @@ add_action( 'admin_post_kilka_archive', static function () {
 		if ( ! $old || ( $show && ! get_post_field( 'post_content', $id ) ) ) {
 			stop( __( 'There is no original exhibition to restore.', 'kilka-archive' ) );
 		}
-		if ( 'book' === kind( $id ) ) {
+		if ( $show ) {
+			$notice = published( $id ) ? 'reopened' : 'closing_canceled';
+		} elseif ( 'book' === kind( $id ) ) {
+			$notice = 'collection_withdrawn';
 			$result = wp_update_post( array( 'ID' => $id, 'post_status' => 'draft' ), true );
 			if ( is_wp_error( $result ) ) {
 				stop( $result->get_error_message() );
 			}
+		} else {
+			$notice = 'story_withdrawn';
 		}
 		if ( ! data( $id, WORKING ) ) {
 			update_post_meta( $id, WORKING, wp_slash( $old ) );
 		}
 		delete_post_meta( $id, RELEASE );
 		delete_post_meta( $id, '_kilka_archive_closed' );
-		finish( $show ? 'shows' : 'issues', 0, 'withdrawn' );
+		finish( $show ? 'shows' : 'issues', 0, $notice );
 	}
 	if ( 'discard' === $mode && ( $old || 'book' !== kind( $id ) ) ) {
 		delete_post_meta( $id, WORKING );
@@ -215,7 +245,7 @@ add_action( 'admin_post_kilka_archive', static function () {
 	if ( ! archive_url() ) {
 		$error = __( 'Select the archive page in Settings first.', 'kilka-archive' );
 	}
-	if ( 'schedule' === $mode ) {
+	if ( ! $error && 'schedule' === $mode ) {
 		if ( ! $show || $item['end'] < current_time( 'Y-m-d' ) || published( $id ) ) {
 			$error = __( 'Select today or a future date for the last day.', 'kilka-archive' );
 		}

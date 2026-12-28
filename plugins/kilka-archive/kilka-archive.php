@@ -41,8 +41,14 @@ function version( $file ) {
 }
 
 add_action( 'init', static function () {
+	load_plugin_textdomain( 'kilka-archive', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+
+	// Keep the existing per-archive override local to this domain. Dates use the site locale.
 	$language = get_option( SETTINGS, array() )['language'] ?? '';
-	if ( 'ru' === $language || ( ! $language && str_starts_with( determine_locale(), 'ru' ) ) ) {
-		load_textdomain( 'kilka-archive', PATH . 'languages/kilka-archive-ru_RU.mo' );
+	if ( 'ru' !== $language || 'ru_RU' === determine_locale() ) {
+		return;
 	}
+	$name = 'kilka-archive-ru_RU.mo';
+	$site = WP_LANG_DIR . '/plugins/' . $name;
+	load_textdomain( 'kilka-archive', is_readable( $site ) ? $site : PATH . 'languages/' . $name );
 }, 1 );

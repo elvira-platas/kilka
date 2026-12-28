@@ -1,5 +1,4 @@
 body.kilka-reader-fallback { margin: 0; background: #fff; color: #333; font: 18px/1.75 system-ui, sans-serif; }
-.kilka-reader-fallback .kilka-reader-site { padding: 20px; }
 .kilka-reader-fallback .kilka-reading { padding: 24px 20px 64px; }
 .kilka-reader-fallback .kilka-reading__document { max-width: 70ch; margin: auto; overflow-wrap: anywhere; }
 .kilka-reader-fallback .kilka-reading__document h1 { font-size: 1.7em; text-align: center; }

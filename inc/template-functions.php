@@ -106,6 +106,70 @@ function kilka_is_blog_search_context() {
 	return false;
 }
 
+/** Image sizes are shared by both colour schemes within a section. */
+function kilka_logo_sizes( $section ) {
+	return 'archive' === $section
+		? array( 'desktop' => 88, 'mobile' => 68 )
+		: array( 'desktop' => 64, 'mobile' => 50 );
+}
+
+/** Keep Customizer bounds, rendered sizes and responsive image hints in sync. */
+function kilka_logo_size_limit( $device ) {
+	return 'mobile' === $device ? 144 : 256;
+}
+
+/** Keep the media control empty when an attachment was removed. */
+function kilka_logo_attachment( $value ) {
+	$id = absint( $value );
+	return $id && wp_attachment_is_image( $id ) && 'trash' !== get_post_status( $id ) ? $id : 0;
+}
+
+/**
+ * The home link or archive heading supplies the accessible name. Only render
+ * distinct, available images so one selection can serve both schemes.
+ */
+function kilka_get_section_logo( $section ) {
+	$prefix = 'kilka_' . $section . '_logo_';
+	$images = array();
+	foreach ( array( 'light', 'dark' ) as $scheme ) {
+		$id = kilka_logo_attachment( get_theme_mod( $prefix . $scheme, 0 ) );
+		if ( ! $id || isset( $images[ $id ] ) ) {
+			continue;
+		}
+		$image = wp_get_attachment_image( $id, 'medium', false, array(
+			'class'   => 'kilka-logo-' . $scheme,
+			'alt'     => '',
+			'loading' => 'eager',
+			'sizes'   => sprintf( '(max-width: 767px) %dpx, %dpx', kilka_logo_size_limit( 'mobile' ), kilka_logo_size_limit( 'desktop' ) ),
+		) );
+		if ( $image ) {
+			$images[ $id ] = $image;
+		}
+	}
+	if ( ! $images ) {
+		return '';
+	}
+	$style = '';
+	foreach ( kilka_logo_sizes( $section ) as $device => $default ) {
+		$size   = absint( get_theme_mod( $prefix . $device, $default ) );
+		$size   = min( kilka_logo_size_limit( $device ), max( 24, $size ) );
+		$style .= '--kilka-logo-' . $device . ':' . $size . 'px;';
+	}
+	return sprintf(
+		'<span class="kilka-section-logo kilka-%s-logo%s" style="%s" aria-hidden="true">%s</span>',
+		esc_attr( $section ),
+		count( $images ) > 1 ? ' has-scheme-pair' : '',
+		esc_attr( $style ),
+		implode( '', $images )
+	);
+}
+
+/** The archive plugin calls this only on the catalogue page. */
+function kilka_print_archive_logo() {
+	echo kilka_get_section_logo( 'archive' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the template helper.
+}
+add_action( 'kilka_archive_before_heading', 'kilka_print_archive_logo' );
+
 /**
  * Add contextual search to the primary menu for both blogs.
  *

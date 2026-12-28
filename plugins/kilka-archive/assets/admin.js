@@ -40,6 +40,14 @@
 		} );
 	} );
 
+	const format = screen.querySelector( '[name="hint_format"]' );
+	if ( format ) {
+		const text = screen.querySelector( '[data-hint-text]' );
+		const updateHint = () => { text.hidden = format.value === 'arrow'; };
+		format.addEventListener( 'change', updateHint );
+		updateHint();
+	}
+
 	const list = document.getElementById( 'ka-contents' );
 	if ( ! list ) return;
 	const add = document.getElementById( 'ka-add' );

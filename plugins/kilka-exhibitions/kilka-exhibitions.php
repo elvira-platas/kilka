@@ -8,6 +8,7 @@
  * License:     GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: kilka-exhibitions
+ * Domain Path: /translations
  *
  * Code generated and modified by OpenAI Codex and Google Gemini.
  * These tools were also used for code review, documentation and testing.
@@ -33,10 +34,10 @@ if ( ! function_exists( 'kilka_exhibitions_load_textdomain' ) ) :
 	 * Load plugin translations.
 	 */
 	function kilka_exhibitions_load_textdomain() {
-		load_plugin_textdomain( 'kilka-exhibitions', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+		load_plugin_textdomain( 'kilka-exhibitions', false, dirname( plugin_basename( __FILE__ ) ) . '/translations' );
 	}
 endif;
-add_action( 'plugins_loaded', 'kilka_exhibitions_load_textdomain' );
+add_action( 'init', 'kilka_exhibitions_load_textdomain', 1 );
 
 if ( ! function_exists( 'kilka_exhibitions_get_rewrite_slug' ) ) :
 	/**
@@ -63,28 +64,34 @@ if ( ! function_exists( 'kilka_exhibitions_register_post_type' ) ) :
 	 */
 	function kilka_exhibitions_register_post_type() {
 		$labels = array(
-			'name'                  => _x( 'Exhibitions', 'Post type general name', 'kilka-exhibitions' ),
-			'singular_name'         => _x( 'Exhibition', 'Post type singular name', 'kilka-exhibitions' ),
-			'menu_name'             => __( 'Exhibitions', 'kilka-exhibitions' ),
-			'name_admin_bar'        => __( 'Exhibition', 'kilka-exhibitions' ),
-			'add_new'               => __( 'Add New', 'kilka-exhibitions' ),
-			'add_new_item'          => __( 'Add New Exhibition', 'kilka-exhibitions' ),
-			'new_item'              => __( 'New Exhibition', 'kilka-exhibitions' ),
-			'edit_item'             => __( 'Edit Exhibition', 'kilka-exhibitions' ),
-			'view_item'             => __( 'View Exhibition', 'kilka-exhibitions' ),
-			'all_items'             => __( 'All Exhibitions', 'kilka-exhibitions' ),
-			'search_items'          => __( 'Search Exhibitions', 'kilka-exhibitions' ),
-			'parent_item_colon'     => __( 'Parent Exhibitions:', 'kilka-exhibitions' ),
-			'not_found'             => __( 'No exhibitions found.', 'kilka-exhibitions' ),
-			'not_found_in_trash'    => __( 'No exhibitions found in Trash.', 'kilka-exhibitions' ),
-			'archives'              => __( 'Exhibition Archives', 'kilka-exhibitions' ),
-			'attributes'            => __( 'Exhibition Attributes', 'kilka-exhibitions' ),
-			'insert_into_item'      => __( 'Insert into exhibition', 'kilka-exhibitions' ),
-			'uploaded_to_this_item' => __( 'Uploaded to this exhibition', 'kilka-exhibitions' ),
-			'featured_image'        => __( 'Exhibition Preview Image', 'kilka-exhibitions' ),
-			'set_featured_image'    => __( 'Set exhibition preview image', 'kilka-exhibitions' ),
-			'remove_featured_image' => __( 'Remove exhibition preview image', 'kilka-exhibitions' ),
-			'use_featured_image'    => __( 'Use as exhibition preview image', 'kilka-exhibitions' ),
+			'name'                     => _x( 'Exhibitions', 'Post type general name', 'kilka-exhibitions' ),
+			'singular_name'            => _x( 'Exhibition', 'Post type singular name', 'kilka-exhibitions' ),
+			'menu_name'                => __( 'Exhibitions', 'kilka-exhibitions' ),
+			'name_admin_bar'           => __( 'Exhibition', 'kilka-exhibitions' ),
+			'add_new'                  => __( 'Add New', 'kilka-exhibitions' ),
+			'add_new_item'             => __( 'Add New Exhibition', 'kilka-exhibitions' ),
+			'new_item'                 => __( 'New Exhibition', 'kilka-exhibitions' ),
+			'edit_item'                => __( 'Edit Exhibition', 'kilka-exhibitions' ),
+			'view_item'                => __( 'View Exhibition', 'kilka-exhibitions' ),
+			'all_items'                => __( 'All Exhibitions', 'kilka-exhibitions' ),
+			'search_items'             => __( 'Search Exhibitions', 'kilka-exhibitions' ),
+			'parent_item_colon'        => __( 'Parent Exhibitions:', 'kilka-exhibitions' ),
+			'not_found'                => __( 'No exhibitions found.', 'kilka-exhibitions' ),
+			'not_found_in_trash'       => __( 'No exhibitions found in Trash.', 'kilka-exhibitions' ),
+			'archives'                 => __( 'Exhibition Archives', 'kilka-exhibitions' ),
+			'attributes'               => __( 'Exhibition Attributes', 'kilka-exhibitions' ),
+			'insert_into_item'         => __( 'Insert into exhibition', 'kilka-exhibitions' ),
+			'uploaded_to_this_item'    => __( 'Uploaded to this exhibition', 'kilka-exhibitions' ),
+			'featured_image'           => __( 'Exhibition Preview Image', 'kilka-exhibitions' ),
+			'set_featured_image'       => __( 'Set exhibition preview image', 'kilka-exhibitions' ),
+			'remove_featured_image'    => __( 'Remove exhibition preview image', 'kilka-exhibitions' ),
+			'use_featured_image'       => __( 'Use as exhibition preview image', 'kilka-exhibitions' ),
+			'item_published'           => __( 'Exhibition published.', 'kilka-exhibitions' ),
+			'item_published_privately' => __( 'Exhibition published privately.', 'kilka-exhibitions' ),
+			'item_reverted_to_draft'   => __( 'Exhibition reverted to draft.', 'kilka-exhibitions' ),
+			'item_trashed'             => __( 'Exhibition moved to Trash.', 'kilka-exhibitions' ),
+			'item_scheduled'           => __( 'Exhibition scheduled for publication.', 'kilka-exhibitions' ),
+			'item_updated'             => __( 'Exhibition updated.', 'kilka-exhibitions' ),
 		);
 
 		register_post_type(
@@ -386,9 +393,8 @@ if ( ! function_exists( 'kilka_exhibitions_information_panel_enabled' ) ) :
 	 * @return bool
 	 */
 	function kilka_exhibitions_information_panel_enabled( $post_id ) {
-		$value = get_post_meta( absint( $post_id ), 'kilka_exhibition_information_panel', true );
-
-		return '' === $value ? true : kilka_exhibitions_sanitize_boolean( $value );
+		// The registered default is true. WordPress stores an explicit false as ''.
+		return kilka_exhibitions_sanitize_boolean( get_post_meta( absint( $post_id ), 'kilka_exhibition_information_panel', true ) );
 	}
 endif;
 
@@ -471,6 +477,17 @@ if ( ! function_exists( 'kilka_exhibitions_render_image_space' ) ) :
 	}
 endif;
 
+/** Allow site-owned editor translations to survive plugin updates. */
+function kilka_exhibitions_script_translations( $handle ) {
+	if ( ! function_exists( 'wp_set_script_translations' ) ) {
+		return;
+	}
+
+	$file = 'kilka-exhibitions-' . determine_locale() . '-' . $handle . '.json';
+	$site = WP_LANG_DIR . '/plugins';
+	wp_set_script_translations( $handle, 'kilka-exhibitions', is_readable( $site . '/' . $file ) ? $site : __DIR__ . '/translations' );
+}
+
 if ( ! function_exists( 'kilka_exhibitions_register_blocks' ) ) :
 	/**
 	 * Register the constrained Sequence and Space editor blocks.
@@ -519,9 +536,7 @@ if ( ! function_exists( 'kilka_exhibitions_register_blocks' ) ) :
 			);
 		}
 
-		if ( function_exists( 'wp_set_script_translations' ) ) {
-			wp_set_script_translations( 'kilka-exhibitions-editor-blocks', 'kilka-exhibitions' );
-		}
+		kilka_exhibitions_script_translations( 'kilka-exhibitions-editor-blocks' );
 	}
 endif;
 add_action( 'init', 'kilka_exhibitions_register_blocks', 12 );
@@ -545,9 +560,7 @@ if ( ! function_exists( 'kilka_exhibitions_enqueue_editor_settings' ) ) :
 			true
 		);
 
-		if ( function_exists( 'wp_set_script_translations' ) ) {
-			wp_set_script_translations( 'kilka-exhibitions-editor-settings', 'kilka-exhibitions' );
-		}
+		kilka_exhibitions_script_translations( 'kilka-exhibitions-editor-settings' );
 	}
 endif;
 add_action( 'enqueue_block_editor_assets', 'kilka_exhibitions_enqueue_editor_settings' );
@@ -572,3 +585,45 @@ if ( ! function_exists( 'kilka_exhibitions_deactivate' ) ) :
 	}
 endif;
 register_deactivation_hook( __FILE__, 'kilka_exhibitions_deactivate' );
+
+/**
+ * Keep captions and credits available when the theme has no exhibition panel.
+ * Attach them to the rendered Sequence so a closed show's scroll stays separate.
+ */
+function kilka_exhibitions_sequence_information( $html ) {
+	$id = get_the_ID();
+	if ( ! is_singular( 'kilka_exhibition' ) || $id !== get_queried_object_id() || is_feed() || is_embed()
+		|| post_password_required( $id ) || ! kilka_exhibitions_information_panel_enabled( $id )
+		|| current_theme_supports( 'kilka-exhibition-information' ) || locate_template( 'single-kilka_exhibition.php' ) ) {
+		return $html;
+	}
+
+	$context = kilka_exhibitions_get_information_context( $id );
+	$items   = kilka_exhibitions_get_information_items( $id );
+	if ( ! array_filter( $context ) && ! $items ) {
+		return $html;
+	}
+
+	$heading = $context['heading'] ?: __( 'Exhibition information', 'kilka-exhibitions' );
+	$credits = array_filter( array( $context['creator'], $context['copyright'] ) );
+	$html .= '<details class="kilka-exhibition-credits"><summary>' . esc_html( $heading ) . '</summary>';
+	$html .= wpautop( esc_html( $context['description'] ) );
+	if ( $credits ) {
+		$html .= '<p>' . esc_html( implode( ' · ', $credits ) ) . '</p>';
+	}
+	if ( $items ) {
+		$html .= '<ol>';
+		foreach ( $items as $item ) {
+			$parts = array( $item['caption'] );
+			foreach ( array( 'creator', 'copyright' ) as $key ) {
+				if ( $item[ $key ] && $item[ $key ] !== $context[ $key ] ) {
+					$parts[] = $item[ $key ];
+				}
+			}
+			$html .= '<li value="' . (int) $item['position'] . '">' . esc_html( implode( ' · ', $parts ) ) . '</li>';
+		}
+		$html .= '</ol>';
+	}
+	return $html . '</details>';
+}
+add_filter( 'render_block_kilka-exhibitions/sequence', 'kilka_exhibitions_sequence_information' );

@@ -1,14 +1,29 @@
-/* Preserve WordPress's original light embed, including external-site embeds.
- * Only our host page can opt its own card into the dark reading palette.
- * Images and layout are intentionally left to the standard embed template.
- */
+/* Only a card embedded by this site receives the host scheme. */
 @media screen {
+  html[data-kilka-embed-scheme] {
+    --embed-ink: #252525;
+    --embed-fill: #949494;
+    --embed-focus-ink: #141414;
+    --embed-icon: .35;
+    --embed-surface: #fff;
+  }
+
   html[data-kilka-embed-scheme="dark"] {
     color-scheme: dark;
+    --embed-ink: #d4d5d8;
+    --embed-fill: #69707b;
+    --embed-focus-ink: #fff;
+    --embed-icon: .83;
+    --embed-surface: #24262c;
+  }
+
+  html[data-kilka-embed-scheme] ::selection {
+    background: var(--embed-ink);
+    color: var(--embed-surface);
   }
 
   html[data-kilka-embed-scheme="dark"] .wp-embed {
-    background: #24262c;
+    background: var(--embed-surface);
     color: #d4d5d8;
     border-color: #41444e;
     box-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
@@ -23,23 +38,43 @@
     color: #ecedef;
   }
 
-  html[data-kilka-embed-scheme="dark"] .wp-embed .wp-embed-more {
-    color: #9fc8ff;
+  html[data-kilka-embed-scheme] .wp-embed .wp-embed-more {
+    color: var(--embed-ink);
   }
 
-  html[data-kilka-embed-scheme="dark"] .wp-embed a:focus-visible {
-    outline: 2px solid #9fc8ff;
-    outline-offset: 2px;
+  html[data-kilka-embed-scheme] .wp-embed-share-dialog {
+    background: #26292f;
+    color: #ecedef;
+    --embed-fill: #69707b;
+    --embed-focus-ink: #fff;
+    --embed-icon: .92;
   }
 
-  /* Only the monochrome UI icons change; the cover and site icon do not. */
-  html[data-kilka-embed-scheme="dark"] .dashicons-share,
-  html[data-kilka-embed-scheme="dark"] .dashicons-admin-comments {
-    filter: brightness(0) invert(0.83);
+  html[data-kilka-embed-scheme] .wp-embed-share-dialog a {
+    color: #ecedef;
   }
 
-  html[data-kilka-embed-scheme="dark"] .wp-embed-share-dialog-open:focus .dashicons,
-  html[data-kilka-embed-scheme="dark"] .wp-embed-share-dialog-close:focus .dashicons {
-    box-shadow: 0 0 0 1.5px #9fc8ff;
+  html[data-kilka-embed-scheme] .dashicons {
+    filter: brightness(0) invert(var(--embed-icon));
+    box-shadow: none;
+  }
+}
+
+@media screen and (forced-colors: none) {
+  html[data-kilka-embed-scheme] .wp-embed :is(a,button):focus-visible,
+  html[data-kilka-embed-scheme] .wp-embed-share-dialog :is(a,button):focus-visible {
+    outline: none;
+    color: var(--embed-focus-ink);
+    background-color: var(--embed-fill);
+    box-shadow: none;
+  }
+
+  html[data-kilka-embed-scheme] :focus-visible .dashicons {
+    filter: brightness(0) invert(1);
+    box-shadow: none;
+  }
+
+  html[data-kilka-embed-scheme="light"] .wp-embed-share-dialog-open:focus-visible .dashicons {
+    filter: brightness(0);
   }
 }

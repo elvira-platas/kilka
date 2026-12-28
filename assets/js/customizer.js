@@ -8,35 +8,35 @@
  */
 
 ( function( $ ) {
-	// Site title and description.
-	wp.customize( 'blogname', function( value ) {
-		value.bind( function( to ) {
-			$( '.site-title a' ).text( to );
-		} );
-	} );
-	wp.customize( 'blogdescription', function( value ) {
-		value.bind( function( to ) {
-			$( '.site-description' ).text( to );
+	[ 'blog', 'archive' ].forEach( function( section ) {
+		[ 'desktop', 'mobile' ].forEach( function( device ) {
+			wp.customize( 'kilka_' + section + '_logo_' + device, function( setting ) {
+				setting.bind( function( value ) {
+					var logo = document.querySelector( '.kilka-' + section + '-logo' );
+					if ( logo ) {
+						logo.style.setProperty( '--kilka-logo-' + device, Number( value ) + 'px' );
+					}
+				} );
+			} );
 		} );
 	} );
 
-	// Header text color.
-	wp.customize( 'header_textcolor', function( value ) {
-		value.bind( function( to ) {
-			if ( 'blank' === to ) {
-				$( '.site-title, .site-description' ).css( {
-					clip: 'rect(1px, 1px, 1px, 1px)',
-					position: 'absolute',
-				} );
-			} else {
-				$( '.site-title, .site-description' ).css( {
-					clip: 'auto',
-					position: 'relative',
-				} );
-				$( '.site-title a, .site-description' ).css( {
-					color: to,
-				} );
-			}
+	// WordPress stores the visibility checkbox in header_textcolor.
+	wp.customize.when( 'blogname', 'blogdescription', 'header_textcolor', function( title, description, color ) {
+		function updateVisibility() {
+			var hidden = 'blank' === color.get();
+			$( '#masthead .site-title' ).prop( 'hidden', hidden || ! title.get().trim() );
+			$( '#masthead .site-description' ).prop( 'hidden', hidden || ! description.get().trim() );
+		}
+
+		title.bind( function( to ) {
+			$( '#masthead .site-title a' ).text( to );
+			updateVisibility();
 		} );
+		description.bind( function( to ) {
+			$( '#masthead .site-description' ).text( to );
+			updateVisibility();
+		} );
+		color.bind( updateVisibility );
 	} );
 }( jQuery ) );

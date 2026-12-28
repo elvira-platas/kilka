@@ -16,19 +16,32 @@ function kilka_header_style_1(){ ?>
 			<div class="row align-items-center">
 				<div class="col-lg-12">
 					<div class="header-main-flex">
-						<div class="site-branding text-center">
-							<?php
-							$kilka_second_blog_context = function_exists( 'kilka_is_second_blog_context' ) && kilka_is_second_blog_context();
-							$kilka_exhibition_context  = function_exists( 'kilka_is_exhibition_context' ) && kilka_is_exhibition_context();
-							$kilka_has_primary_menu   = has_nav_menu( 'menu-1' );
-							$kilka_show_responsive_menu = $kilka_has_primary_menu || ! $kilka_exhibition_context;
-							?>
+						<?php
+						$kilka_second_blog_context  = function_exists( 'kilka_is_second_blog_context' ) && kilka_is_second_blog_context();
+						$kilka_exhibition_context   = function_exists( 'kilka_is_exhibition_context' ) && kilka_is_exhibition_context();
+						$kilka_has_primary_menu     = has_nav_menu( 'menu-1' );
+						$kilka_show_responsive_menu = $kilka_has_primary_menu || ! $kilka_exhibition_context;
+						$kilka_blog_logo            = ! $kilka_second_blog_context && kilka_is_blog_search_context() ? kilka_get_section_logo( 'blog' ) : '';
+						$kilka_site_name            = get_bloginfo( 'name', 'display' );
+						$kilka_show_header_text     = display_header_text();
+						$kilka_show_title           = $kilka_show_header_text && '' !== trim( $kilka_site_name );
+
+						// Keep hidden elements in the preview so edits can reveal them without a reload.
+						$kilka_preview = is_customize_preview();
+						?>
+						<div class="site-branding text-center<?php echo $kilka_blog_logo ? ' has-blog-logo' : ''; ?>">
 							<div class="site-branding-main">
 								<div class="site-branding-identity">
-									<?php
-									the_custom_logo();
-									?>
-									<p class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php echo esc_html( get_bloginfo( 'name', 'display' ) ); ?></a></p>
+									<?php if ( $kilka_blog_logo ) : ?>
+										<a class="kilka-blog-home" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( $kilka_site_name ?: __( 'Home', 'kilka' ) ); ?>">
+											<?php echo $kilka_blog_logo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by kilka_get_section_logo(). ?>
+										</a>
+									<?php else : ?>
+										<?php the_custom_logo(); ?>
+										<?php if ( $kilka_show_title || $kilka_preview ) : ?>
+											<p class="site-title"<?php echo $kilka_show_title ? '' : ' hidden'; ?>><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php echo esc_html( $kilka_site_name ); ?></a></p>
+										<?php endif; ?>
+									<?php endif; ?>
 								</div>
 								<?php if ( $kilka_show_responsive_menu ) : ?>
 									<div class="kilka-responsive-menu" data-menu-label="<?php esc_attr_e( 'Menu', 'kilka' ); ?>">
@@ -51,10 +64,11 @@ function kilka_header_style_1(){ ?>
 								<?php endif; ?>
 							</div>
 							<?php
-							$kilka_description = get_bloginfo( 'description', 'display' );
-							if ( is_home() && ! $kilka_second_blog_context && ( $kilka_description || is_customize_preview() ) ) :
+							$kilka_description      = get_bloginfo( 'description', 'display' );
+							$kilka_show_description = $kilka_show_header_text && '' !== trim( $kilka_description );
+							if ( is_home() && ! $kilka_second_blog_context && ( $kilka_show_description || $kilka_preview ) ) :
 								?>
-								<p class="site-description"><?php echo esc_html($kilka_description); ?></p>
+								<p class="site-description"<?php echo $kilka_show_description ? '' : ' hidden'; ?>><?php echo esc_html( $kilka_description ); ?></p>
 							<?php endif; ?>
 							<?php
 							if ( $kilka_second_blog_context ) :
@@ -86,7 +100,7 @@ function kilka_header_style_1(){ ?>
 										<?php if ( $second_blog_description || is_customize_preview() ) : ?>
 											<p class="second-blog-description">
 												<?php echo wp_kses_post( nl2br( esc_html( $second_blog_description ) ) ); ?>
-												<?php if ( $second_blog_source_note ) : ?>
+												<?php if ( $second_blog_source_note && $second_blog_description && is_post_type_archive( 'world_note' ) ) : ?>
 													<sup><a id="second-blog-source-marker" class="second-blog-source-marker" href="#second-blog-source-note" aria-label="<?php esc_attr_e( 'Go to source note', 'kilka' ); ?>">1</a></sup>
 												<?php endif; ?>
 											</p>

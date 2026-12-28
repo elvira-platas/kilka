@@ -34,13 +34,14 @@ jobs:
       - name: Install build tools
         run: |
           sudo apt-get update
-          sudo apt-get install --no-install-recommends --yes ripgrep rsync zip unzip
+          sudo apt-get install --no-install-recommends --yes ripgrep rsync zip unzip gettext python3-polib
 
       - name: Validate and build
         run: |
           git ls-files -z '*.php' | xargs -0 -n1 php -l
           bash -n scripts/build-packages.sh
           ./scripts/build-packages.sh
+          /usr/bin/python3 scripts/translations.py check --packages dist
           git diff --check
 
       - name: Prepare checksums and release notes

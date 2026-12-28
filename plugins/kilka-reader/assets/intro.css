@@ -328,7 +328,7 @@
   [data-reader-mode="pages"] .kilka-reader-intro__copy { margin-block: auto; flex-shrink: 0; }
   [data-reader-mode="pages"] .kilka-reader-intro[data-position="top"] .kilka-reader-intro__copy { margin-top: 0; }
   [data-reader-mode="pages"] .kilka-reader-intro[data-position="bottom"] .kilka-reader-intro__copy { margin-bottom: 0; }
-  [data-reader-intro-active] .kilka-reader-viewport { visibility: hidden; }
+  [data-reader-intro-active]:not([data-reader-turning]) .kilka-reader-viewport { visibility: hidden; }
   .kilka-reading[data-reader-intro-active] .kilka-reader-dock,
   .kilka-reading[data-reader-intro-active] .kilka-reader-pages { background: transparent; }
   .kilka-reading[data-reader-intro-active] .kilka-reader-pages button { background: transparent; }
@@ -351,6 +351,22 @@
     content: '';
     -webkit-backdrop-filter: blur(2px);
     backdrop-filter: blur(2px);
+  }
+  @media (forced-colors: none) {
+    /* The bare forward arrow sits over the illustration on small and touch screens. */
+    @media (max-width: 1023px), (hover: none) {
+      .kilka-reading[data-reader-intro-active] .kilka-reader-pages button:enabled:not(:focus-visible) svg {
+        color: #fff;
+        filter: drop-shadow(0 0 1px #181b20) drop-shadow(0 1px 1px #181b20);
+      }
+    }
+    /* Invert the cover's own disc and icon, independently of the text palette. */
+    .kilka-reading[data-reader-intro-active] .kilka-reader-dock :is(.kilka-reader-return, .kilka-reader-settings-toggle):focus-visible {
+      color: #181b20;
+    }
+    .kilka-reading[data-reader-intro-active] .kilka-reader-dock :is(.kilka-reader-return, .kilka-reader-settings-toggle):focus-visible::before {
+      background: #fff;
+    }
   }
   :fullscreen [data-reader-mode="pages"] .kilka-reader-intro { inset: 0; }
   @media (max-width: 767px) {

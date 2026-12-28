@@ -1,135 +1,199 @@
+#
 msgid ""
-msgstr "Project-Id-Version: Kilka Reader 0.1.0\nLanguage: de_DE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr ""
+"Project-Id-Version: kilka-reader\n"
+"PO-Revision-Date: 2026-12-28 22:21+0400\n"
+"Last-Translator: Kilka project contributors\n"
+"Language-Team: German\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: kilka-reader\n"
 
-msgid "Add the text here. Use paragraphs, headings, images, and separators in their reading order."
-msgstr "Fügen Sie hier den Text ein. Verwenden Sie Absätze, Überschriften, Bilder und Trennlinien in der gewünschten Lesereihenfolge."
-
-msgid "Align left"
-msgstr "Linksbündig"
-
-msgid "Author name"
-msgstr "Name der Autorin oder des Autors"
-
-msgid "Close reader"
-msgstr "Leseansicht schließen"
-
-msgid "Cream"
-msgstr "Creme"
-
-msgid "Decrease text size"
-msgstr "Text verkleinern"
-
-msgid "Document pages"
-msgstr "Seiten des Dokuments"
-
-msgid "Enter fullscreen"
-msgstr "Vollbild öffnen"
-
-msgid "Exit fullscreen"
-msgstr "Vollbild verlassen"
-
-msgid "Fullscreen could not be changed. You can continue reading here."
-msgstr "Der Vollbildmodus konnte nicht umgeschaltet werden. Sie können hier weiterlesen."
-
-msgid "Graphite"
-msgstr "Graphit"
-
-msgid "Increase text size"
-msgstr "Text vergrößern"
-
-msgid "Justify"
-msgstr "Blocksatz"
-
-msgid "Language tag for pronunciation and automatic hyphenation. Leave empty to use the site language."
-msgstr "Sprachcode für Aussprache und automatische Silbentrennung. Leer lassen, um die Sprache der Website zu verwenden."
-
-msgid "Light"
-msgstr "Hell"
-
-msgid "None"
-msgstr "Keine"
-
-msgid "Neutral"
-msgstr "Neutral"
-
-msgid "Optional source or rights note. Remove this group if it is not needed."
-msgstr "Optionaler Hinweis zu Quelle oder Nutzungsrechten. Entfernen Sie diese Gruppe, wenn sie nicht benötigt wird."
-
-msgid "Page color"
-msgstr "Seitenfarbe"
-
+#: includes/admin.php:16 includes/admin.php:26 kilka-reader.php:84
 msgid "Reader"
 msgstr "Leseansicht"
 
-msgid "Reading"
-msgstr "Lesen"
+#: includes/admin.php:32
+msgid "Invalid language code. Use a code such as ru, ru-RU or ru_RU. The previous language setting was kept. Other settings were saved."
+msgstr "Ungültiger Sprachcode. Geben Sie beispielsweise ru, ru-RU oder ru_RU ein. Die bisherige Spracheinstellung bleibt erhalten. Die übrigen Einstellungen wurden gespeichert."
 
-msgid "Reading byline"
-msgstr "Autorenangabe"
+#: includes/admin.php:34
+msgid "Reader settings saved."
+msgstr "Leseeinstellungen gespeichert."
 
+#: includes/admin.php:40 kilka-reader.php:123
 msgid "Reading document"
 msgstr "Lesedokument"
 
-msgid "Reading note"
-msgstr "Anmerkung zum Text"
-
-msgid "Reading settings"
+#: includes/admin.php:72 includes/import.php:303 kilka-reader.php:91
+msgid "Reader settings"
 msgstr "Leseeinstellungen"
 
-msgid "Reading text"
-msgstr "Lesetext"
-
-msgid "Related publication"
-msgstr "Zugehöriger Beitrag"
-
-msgid "Reset text size"
-msgstr "Textgröße zurücksetzen"
-
-msgid "Skip to content"
-msgstr "Zum Inhalt springen"
-
+#: includes/intro.php:155 kilka-reader.php:166
 msgid "Text alignment"
 msgstr "Textausrichtung"
 
-msgid "Text language"
-msgstr "Sprache des Textes"
+#: kilka-reader.php:42
+msgid "Reading"
+msgstr "Lesen"
 
-msgid "Text size"
-msgstr "Textgröße"
-
+#: kilka-reader.php:96
 msgid "Use the Reading page template. Optionally choose the publication readers can return to."
 msgstr "Verwenden Sie die Seitenvorlage „Lesen“. Wählen Sie bei Bedarf den Beitrag, zu dem die Lesenden zurückkehren können."
 
-msgid "Tap the text to show reading controls."
-msgstr "Tippen Sie auf den Text, um die Lesesteuerung einzublenden."
+#: kilka-reader.php:97
+msgid "Related publication"
+msgstr "Zugehöriger Beitrag"
 
+#: kilka-reader.php:98
+msgid "None"
+msgstr "Keine"
+
+#: kilka-reader.php:106
+msgid "Text language"
+msgstr "Sprache des Textes"
+
+#: kilka-reader.php:107
+msgid "Language tag for pronunciation and automatic hyphenation. Leave empty to use the site language."
+msgstr "Sprachcode für Aussprache und automatische Silbentrennung. Leer lassen, um die Sprache der Website zu verwenden."
+
+#: kilka-reader.php:113
+msgid "Reading byline"
+msgstr "Autorenangabe"
+
+#: kilka-reader.php:113
+msgid "Reading text"
+msgstr "Lesetext"
+
+#: kilka-reader.php:113
+msgid "Reading note"
+msgstr "Anmerkung zum Text"
+
+#: kilka-reader.php:147
+msgid "Close reader"
+msgstr "Leseansicht schließen"
+
+#: kilka-reader.php:160 kilka-reader.php:161
+msgid "Reading settings"
+msgstr "Leseeinstellungen"
+
+#: kilka-reader.php:161 kilka-reader.php:165
+msgid "Text size"
+msgstr "Textgröße"
+
+#: kilka-reader.php:162
+msgid "Decrease text size"
+msgstr "Text verkleinern"
+
+#: kilka-reader.php:162
+msgid "Reset text size"
+msgstr "Textgröße zurücksetzen"
+
+#: kilka-reader.php:162
+msgid "Increase text size"
+msgstr "Text vergrößern"
+
+#: kilka-reader.php:167
+msgid "Align left"
+msgstr "Linksbündig"
+
+#: kilka-reader.php:167
+msgid "Justify"
+msgstr "Blocksatz"
+
+#: kilka-reader.php:171
+msgid "Page color"
+msgstr "Seitenfarbe"
+
+#: kilka-reader.php:172
+msgid "Cream"
+msgstr "Creme"
+
+#: kilka-reader.php:172
+msgid "Neutral"
+msgstr "Neutral"
+
+#: kilka-reader.php:172
+msgid "Light"
+msgstr "Hell"
+
+#: kilka-reader.php:172
+msgid "Graphite"
+msgstr "Graphit"
+
+#: kilka-reader.php:175
 msgid "Reading mode"
 msgstr "Lesemodus"
 
+#: kilka-reader.php:176
 msgid "Continuous scrolling"
 msgstr "Fortlaufendes Scrollen"
 
+#: kilka-reader.php:176
 msgid "Paginated reading"
 msgstr "Seitenweise lesen"
 
+#: kilka-reader.php:180
+msgid "Enter fullscreen"
+msgstr "Vollbild öffnen"
+
+#: kilka-reader.php:180
+msgid "Exit fullscreen"
+msgstr "Vollbild verlassen"
+
+#: kilka-reader.php:180
+msgid "Fullscreen could not be changed. You can continue reading here."
+msgstr "Der Vollbildmodus konnte nicht umgeschaltet werden. Sie können hier weiterlesen."
+
+#: kilka-reader.php:180
+msgid "Contents"
+msgstr "Inhaltsverzeichnis"
+
+#: kilka-reader.php:181
+msgid "Tap the text to show reading controls."
+msgstr "Tippen Sie auf den Text, um die Lesesteuerung einzublenden."
+
+#. translators: 1: current page, 2: total pages. Both placeholders are replaced by JavaScript.
+#: kilka-reader.php:183
 msgid "Reading pages"
 msgstr "Leseseiten"
 
+#: kilka-reader.php:183
 msgid "Previous page"
 msgstr "Vorherige Seite"
 
-msgid "Next page"
-msgstr "Nächste Seite"
-
+#: kilka-reader.php:183
 #, php-format
 msgid "Page %1$s of %2$s"
 msgstr "Seite %1$s von %2$s"
 
-msgid "Page-turn animation"
-msgstr "Animation beim Umblättern"
+#: kilka-reader.php:183
+msgid "Next page"
+msgstr "Nächste Seite"
 
-msgid "Animation is disabled by your reduced motion setting."
-msgstr "Die Animation ist durch Ihre Einstellung für reduzierte Bewegung deaktiviert."
+#: kilka-reader.php:185
+msgid "Parts"
+msgstr "Teile"
 
-msgid "Contents"
-msgstr "Inhaltsverzeichnis"
+#: templates/document-pattern.php:13
+msgid "Author name"
+msgstr "Name der Autorin oder des Autors"
+
+#: templates/document-pattern.php:18
+msgid "Add the text here. Use paragraphs, headings, images, and separators in their reading order."
+msgstr "Fügen Sie hier den Text ein. Verwenden Sie Absätze, Überschriften, Bilder und Trennlinien in der gewünschten Lesereihenfolge."
+
+#: templates/document-pattern.php:24
+msgid "Optional source or rights note. Remove this group if it is not needed."
+msgstr "Optionaler Hinweis zu Quelle oder Nutzungsrechten. Entfernen Sie diese Gruppe, wenn sie nicht benötigt wird."
+
+#: templates/reading.php:15
+msgid "Skip to content"
+msgstr "Zum Inhalt springen"
+
+#: templates/reading.php:21
+msgid "Document pages"
+msgstr "Seiten des Dokuments"

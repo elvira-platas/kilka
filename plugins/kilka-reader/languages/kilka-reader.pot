@@ -1,0 +1,718 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kilka-reader\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: kilka-reader\n"
+
+#: includes/admin.php:11
+msgid "This reading document is not available."
+msgstr ""
+
+#: includes/admin.php:16 includes/admin.php:26 kilka-reader.php:84
+msgid "Reader"
+msgstr ""
+
+#: includes/admin.php:29
+msgid "All reading documents"
+msgstr ""
+
+#: includes/admin.php:30 includes/admin.php:72
+msgid "Edit story text"
+msgstr ""
+
+#: includes/admin.php:30
+msgid "View reader"
+msgstr ""
+
+#: includes/admin.php:32
+msgid "Invalid language code. Use a code such as ru, ru-RU or ru_RU. The previous language setting was kept. Other settings were saved."
+msgstr ""
+
+#: includes/admin.php:34
+msgid "Reader settings saved."
+msgstr ""
+
+#: includes/admin.php:38 includes/intro.php:87
+msgid "Cover page"
+msgstr ""
+
+#: includes/admin.php:40 kilka-reader.php:123
+msgid "Reading document"
+msgstr ""
+
+#: includes/admin.php:42
+msgid "Save reader settings"
+msgstr ""
+
+#: includes/admin.php:47
+msgid "Reading document moved to Trash."
+msgstr ""
+
+#: includes/admin.php:47
+msgid "Open Trash to restore it"
+msgstr ""
+
+#: includes/admin.php:50
+msgid "New document"
+msgstr ""
+
+#: includes/admin.php:51
+msgid "Upload a file or paste your whole story into the editor. Both options create a draft for you to review."
+msgstr ""
+
+#: includes/admin.php:53
+msgid "Upload file — DOCX or TXT"
+msgstr ""
+
+#: includes/admin.php:56
+msgid "Paste text"
+msgstr ""
+
+#: includes/admin.php:59
+msgid "Reading documents"
+msgstr ""
+
+#: includes/admin.php:60
+msgid "Choose a document to edit its cover page or story text."
+msgstr ""
+
+#: includes/admin.php:61
+msgid "Document"
+msgstr ""
+
+#: includes/admin.php:61
+msgctxt "Reading documents column heading"
+msgid "Cover page"
+msgstr ""
+
+#: includes/admin.php:61
+msgid "Actions"
+msgstr ""
+
+#: includes/admin.php:70
+msgctxt "Cover page enabled"
+msgid "Yes"
+msgstr ""
+
+#: includes/admin.php:71
+msgctxt "Cover page enabled"
+msgid "No"
+msgstr ""
+
+#: includes/admin.php:72
+msgid "(Untitled)"
+msgstr ""
+
+#: includes/admin.php:72 includes/import.php:303 kilka-reader.php:91
+msgid "Reader settings"
+msgstr ""
+
+#: includes/admin.php:72
+msgid "View"
+msgstr ""
+
+#: includes/admin.php:76
+msgid "Move to Trash"
+msgstr ""
+
+#: includes/admin.php:80
+msgid "No reading documents yet."
+msgstr ""
+
+#: includes/admin.php:89
+msgid "Missing settings."
+msgstr ""
+
+#: includes/admin.php:108 includes/import.php:271
+msgid "You cannot create reading documents."
+msgstr ""
+
+#: includes/admin.php:110
+msgid "New reading document"
+msgstr ""
+
+#: includes/admin.php:122
+msgid "This reading document cannot be moved to Trash."
+msgstr ""
+
+#: includes/admin.php:125
+msgid "The reading document could not be moved to Trash."
+msgstr ""
+
+#: includes/import.php:13
+msgid "The DOCX is missing a required XML part."
+msgstr ""
+
+#: includes/import.php:23
+msgid "The DOCX contains invalid or unsupported XML."
+msgstr ""
+
+#: includes/import.php:53
+msgid "Separate complex-script emphasis is not supported yet. No draft was created."
+msgstr ""
+
+#: includes/import.php:59
+msgid "This document uses text formatting beyond bold and italic (for example underline, strikethrough or superscript). No draft was created."
+msgstr ""
+
+#: includes/import.php:68
+msgid "The DOCX has an unknown or circular text style. Please save a standard DOCX copy."
+msgstr ""
+
+#: includes/import.php:88
+msgid "DOCX import requires the PHP ZIP and XML extensions on this server."
+msgstr ""
+
+#: includes/import.php:91
+msgid "The file exceeds the DOCX upload limit."
+msgstr ""
+
+#: includes/import.php:95
+msgid "This is not a readable DOCX file. Password-protected documents are not supported."
+msgstr ""
+
+#: includes/import.php:100
+msgid "The DOCX package is too complex."
+msgstr ""
+
+#: includes/import.php:103
+msgid "The DOCX package is damaged."
+msgstr ""
+
+#: includes/import.php:107
+msgid "The DOCX package is too large or uses unsupported features."
+msgstr ""
+
+#: includes/import.php:117
+msgid "Please use a standard DOCX document without macros."
+msgstr ""
+
+#: includes/import.php:128
+msgid "This DOCX XML format is not supported."
+msgstr ""
+
+#: includes/import.php:131
+msgid "tables"
+msgstr ""
+
+#: includes/import.php:131
+msgid "images"
+msgstr ""
+
+#: includes/import.php:132
+msgid "footnotes"
+msgstr ""
+
+#: includes/import.php:132
+msgid "endnotes"
+msgstr ""
+
+#: includes/import.php:133
+msgid "links"
+msgstr ""
+
+#: includes/import.php:133
+msgid "lists"
+msgstr ""
+
+#: includes/import.php:134 includes/import.php:135 includes/import.php:136
+msgid "tracked changes"
+msgstr ""
+
+#: includes/import.php:137
+msgid "comments"
+msgstr ""
+
+#: includes/import.php:138
+msgid "fields"
+msgstr ""
+
+#: includes/import.php:139
+msgid "content controls"
+msgstr ""
+
+#: includes/import.php:139
+msgid "embedded content"
+msgstr ""
+
+#. translators: %s is a list of unsupported elements, such as images and footnotes.
+#: includes/import.php:147
+#, php-format
+msgid "Import stopped. This document contains unsupported content: %s. No draft was created."
+msgstr ""
+
+#: includes/import.php:161
+msgid "Headers, footers and their page numbers were not imported."
+msgstr ""
+
+#: includes/import.php:162
+msgid "Page and section breaks were omitted. The reader adjusts pages to the screen."
+msgstr ""
+
+#: includes/import.php:166
+msgid "The document contains unsupported structure. No draft was created."
+msgstr ""
+
+#: includes/import.php:172
+msgid "Lists and heading levels deeper than Heading 2 are not supported yet. No draft was created."
+msgstr ""
+
+#: includes/import.php:179 includes/import.php:193
+msgid "The document contains unsupported inline content. No draft was created."
+msgstr ""
+
+#: includes/import.php:198
+msgid "An unsupported line break was found."
+msgstr ""
+
+#: includes/import.php:202
+msgid "The document contains unsupported characters or inline elements. No draft was created."
+msgstr ""
+
+#: includes/import.php:218 includes/import.php:239
+msgid "The document has no readable text."
+msgstr ""
+
+#: includes/import.php:225
+msgid "The file exceeds the upload limit."
+msgstr ""
+
+#: includes/import.php:229
+msgid "The text file could not be read."
+msgstr ""
+
+#: includes/import.php:232
+msgid "This TXT file is not valid UTF-8. Save a UTF-8 copy in your text editor and try again. No draft was created."
+msgstr ""
+
+#: includes/import.php:236
+msgid "This file contains unsupported control characters. Please use a plain UTF-8 TXT file. No draft was created."
+msgstr ""
+
+#: includes/import.php:252
+msgid "TXT has no formatting or chapter styles. Single line breaks were preserved. Review the text and mark chapter headings in the editor if needed."
+msgstr ""
+
+#: includes/import.php:258
+msgid "Upload file"
+msgstr ""
+
+#: includes/import.php:259
+msgid "Upload a story as a new draft. DOCX preserves paragraphs, bold, italic and Heading 1/2. Fonts and page layout are not imported. Review the text before publishing."
+msgstr ""
+
+#: includes/import.php:260
+msgid "Use a text-only DOCX copy without images, tables, lists, links, notes or tracked changes."
+msgstr ""
+
+#: includes/import.php:261
+msgid "TXT must use UTF-8. Blank lines separate paragraphs. Single line breaks are preserved. Formatting and chapter headings can be added in the editor. Line breaks copied from a PDF will not be joined automatically."
+msgstr ""
+
+#: includes/import.php:264
+msgid "Document title (optional)"
+msgstr ""
+
+#. translators: %s is the maximum file size, including the unit.
+#: includes/import.php:266
+#, php-format
+msgid "DOCX or UTF-8 TXT file — maximum %s"
+msgstr ""
+
+#: includes/import.php:267
+msgid "Import as draft"
+msgstr ""
+
+#: includes/import.php:275
+msgid "No file was received. Check the upload limit and choose a DOCX or UTF-8 TXT file again."
+msgstr ""
+
+#: includes/import.php:281
+msgid "Choose a DOCX or UTF-8 TXT file. Other formats are not supported yet."
+msgstr ""
+
+#: includes/import.php:288
+msgid "Imported reading document"
+msgstr ""
+
+#: includes/import.php:303 includes/import.php:316
+msgid "Document imported as a draft. Review the text and headings before publishing. You can add a cover page separately in Reader settings."
+msgstr ""
+
+#: includes/intro.php:48
+msgid "Serif (Georgia)"
+msgstr ""
+
+#: includes/intro.php:49
+msgid "System sans serif"
+msgstr ""
+
+#: includes/intro.php:116
+msgid "The optional cover page appears before the story. You can use text alone or add an image. Cropping leaves the original file unchanged."
+msgstr ""
+
+#: includes/intro.php:117
+msgid "Show cover page"
+msgstr ""
+
+#: includes/intro.php:118
+msgid "Text"
+msgstr ""
+
+#: includes/intro.php:119
+msgid "Title (empty uses page title)"
+msgstr ""
+
+#: includes/intro.php:119
+msgid "Press Enter to start a new line. Narrow screens may wrap each line further."
+msgstr ""
+
+#: includes/intro.php:120
+msgid "Separate title line breaks on phones"
+msgstr ""
+
+#: includes/intro.php:120
+msgid "Select where a new line starts. With none selected, phones wrap automatically. Editing the title words clears these choices."
+msgstr ""
+
+#: includes/intro.php:122
+msgid "Author (optional)"
+msgstr ""
+
+#: includes/intro.php:122
+msgid "Short line (optional)"
+msgstr ""
+
+#: includes/intro.php:125
+msgid "Hide the optional line on phones"
+msgstr ""
+
+#: includes/intro.php:126
+msgid "Fonts"
+msgstr ""
+
+#: includes/intro.php:129
+msgid "Title"
+msgstr ""
+
+#: includes/intro.php:129
+msgid "Author and short line"
+msgstr ""
+
+#: includes/intro.php:131
+msgid "Font"
+msgstr ""
+
+#: includes/intro.php:133
+msgid "Weight"
+msgstr ""
+
+#: includes/intro.php:134
+msgid "Italic"
+msgstr ""
+
+#: includes/intro.php:135
+msgid "This font has one original style: Regular 400, without italic."
+msgstr ""
+
+#: includes/intro.php:136
+msgid "Title size"
+msgstr ""
+
+#: includes/intro.php:138
+msgid "Author size"
+msgstr ""
+
+#: includes/intro.php:139
+msgid "Short line size"
+msgstr ""
+
+#: includes/intro.php:143
+msgid "Image"
+msgstr ""
+
+#: includes/intro.php:144
+msgid "Background image"
+msgstr ""
+
+#: includes/intro.php:144
+msgid "Optional phone image"
+msgstr ""
+
+#: includes/intro.php:145
+msgid "Choose image"
+msgstr ""
+
+#: includes/intro.php:145
+msgid "Remove image"
+msgstr ""
+
+#: includes/intro.php:147
+msgid "Image darkening (%)"
+msgstr ""
+
+#: includes/intro.php:148 includes/intro.php:163
+msgid "Desktop"
+msgstr ""
+
+#: includes/intro.php:148 includes/intro.php:163
+msgid "Tablet"
+msgstr ""
+
+#: includes/intro.php:148 includes/intro.php:163
+msgid "Phone"
+msgstr ""
+
+#: includes/intro.php:150
+msgid "Image horizontal position (%)"
+msgstr ""
+
+#: includes/intro.php:151
+msgid "Image vertical position (%)"
+msgstr ""
+
+#: includes/intro.php:154
+msgid "Composition"
+msgstr ""
+
+#: includes/intro.php:155 kilka-reader.php:166
+msgid "Text alignment"
+msgstr ""
+
+#: includes/intro.php:155
+msgid "Left"
+msgstr ""
+
+#: includes/intro.php:155 includes/intro.php:157
+msgid "Center"
+msgstr ""
+
+#: includes/intro.php:155
+msgid "Right"
+msgstr ""
+
+#: includes/intro.php:156
+msgid "Text position"
+msgstr ""
+
+#: includes/intro.php:156
+msgid "Phone text position"
+msgstr ""
+
+#: includes/intro.php:157
+msgid "Top"
+msgstr ""
+
+#: includes/intro.php:157
+msgid "Bottom"
+msgstr ""
+
+#: includes/intro.php:159
+msgid "Text color"
+msgstr ""
+
+#: includes/intro.php:159
+msgid "Background color"
+msgstr ""
+
+#: includes/intro.php:163
+msgid "Preview size"
+msgstr ""
+
+#: includes/intro.php:163
+msgid "Cover page preview"
+msgstr ""
+
+#: includes/intro.php:163
+msgid "The preview shows the layout without the reading controls. Check readability on a phone before publishing. The story has its own colors and text size."
+msgstr ""
+
+#. translators: %s is a word in the author’s title. Keep the placeholder unchanged.
+#: includes/intro.php:171
+#, php-format
+msgid "Line break after %s"
+msgstr ""
+
+#: kilka-reader.php:42
+msgid "Reading"
+msgstr ""
+
+#: kilka-reader.php:96
+msgid "Use the Reading page template. Optionally choose the publication readers can return to."
+msgstr ""
+
+#: kilka-reader.php:97
+msgid "Related publication"
+msgstr ""
+
+#: kilka-reader.php:98
+msgid "None"
+msgstr ""
+
+#: kilka-reader.php:106
+msgid "Text language"
+msgstr ""
+
+#: kilka-reader.php:107
+msgid "Language tag for pronunciation and automatic hyphenation. Leave empty to use the site language."
+msgstr ""
+
+#: kilka-reader.php:108
+msgid "Reader controls use the text language when available, then the site language, then English."
+msgstr ""
+
+#: kilka-reader.php:113
+msgid "Reading byline"
+msgstr ""
+
+#: kilka-reader.php:113
+msgid "Reading text"
+msgstr ""
+
+#: kilka-reader.php:113
+msgid "Reading note"
+msgstr ""
+
+#: kilka-reader.php:147
+msgid "Close reader"
+msgstr ""
+
+#: kilka-reader.php:160 kilka-reader.php:161
+msgid "Reading settings"
+msgstr ""
+
+#: kilka-reader.php:161 kilka-reader.php:165
+msgid "Text size"
+msgstr ""
+
+#: kilka-reader.php:162
+msgid "Decrease text size"
+msgstr ""
+
+#: kilka-reader.php:162
+msgid "Reset text size"
+msgstr ""
+
+#: kilka-reader.php:162
+msgid "Increase text size"
+msgstr ""
+
+#: kilka-reader.php:167
+msgid "Align left"
+msgstr ""
+
+#: kilka-reader.php:167
+msgid "Justify"
+msgstr ""
+
+#: kilka-reader.php:171
+msgid "Page color"
+msgstr ""
+
+#: kilka-reader.php:172
+msgid "Cream"
+msgstr ""
+
+#: kilka-reader.php:172
+msgid "Neutral"
+msgstr ""
+
+#: kilka-reader.php:172
+msgid "Light"
+msgstr ""
+
+#: kilka-reader.php:172
+msgid "Graphite"
+msgstr ""
+
+#: kilka-reader.php:175
+msgid "Reading mode"
+msgstr ""
+
+#: kilka-reader.php:176
+msgid "Continuous scrolling"
+msgstr ""
+
+#: kilka-reader.php:176
+msgid "Paginated reading"
+msgstr ""
+
+#: kilka-reader.php:180
+msgid "Enter fullscreen"
+msgstr ""
+
+#: kilka-reader.php:180
+msgid "Exit fullscreen"
+msgstr ""
+
+#: kilka-reader.php:180
+msgid "Fullscreen could not be changed. You can continue reading here."
+msgstr ""
+
+#: kilka-reader.php:180
+msgid "Contents"
+msgstr ""
+
+#: kilka-reader.php:181
+msgid "Tap the text to show reading controls."
+msgstr ""
+
+#. translators: 1: current page, 2: total pages. Both placeholders are replaced by JavaScript.
+#: kilka-reader.php:183
+msgid "Reading pages"
+msgstr ""
+
+#: kilka-reader.php:183
+msgid "Previous page"
+msgstr ""
+
+#: kilka-reader.php:183
+#, php-format
+msgid "Page %1$s of %2$s"
+msgstr ""
+
+#: kilka-reader.php:183
+msgid "Next page"
+msgstr ""
+
+#: kilka-reader.php:185
+msgid "Parts"
+msgstr ""
+
+#: templates/document-pattern.php:13
+msgid "Author name"
+msgstr ""
+
+#: templates/document-pattern.php:18
+msgid "Add the text here. Use paragraphs, headings, images, and separators in their reading order."
+msgstr ""
+
+#: templates/document-pattern.php:24
+msgid "Optional source or rights note. Remove this group if it is not needed."
+msgstr ""
+
+#: templates/reading.php:15
+msgid "Skip to content"
+msgstr ""
+
+#: templates/reading.php:21
+msgid "Document pages"
+msgstr ""
+
+#. Plugin Name
+#: kilka-reader.php:3
+msgid "Kilka Reader"
+msgstr ""
+
+#. Description
+#: kilka-reader.php:4
+msgid "Portable reading pages with a related publication and optional text size controls."
+msgstr ""
+
+#. Author
+#: kilka-reader.php:6
+msgid "Elvira (project owner)"
+msgstr ""
