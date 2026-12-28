@@ -374,7 +374,12 @@ async function checkTouchReader(page, phone) {
   assert.deepEqual(errors, []);
 }
 (async () => {
-  const browser = await chromium.launch({headless:true, executablePath:process.env.CHROME_PATH || undefined, args:['--no-sandbox']});
+  // Match text antialiasing on the stationary page and the composited sheet
+  // so the pixel comparison catches movement even on hosts with LCD text.
+  const browser = await chromium.launch({
+    headless:true, executablePath:process.env.CHROME_PATH || undefined,
+    args:['--no-sandbox', '--disable-lcd-text'],
+  });
   let page;
   try {
     for (const width of [390,1360]) {
