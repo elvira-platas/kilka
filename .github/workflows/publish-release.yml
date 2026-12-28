@@ -65,10 +65,13 @@ jobs:
           assert 'v' + versions[0][1] == os.environ['RELEASE_TAG']
           sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
           notes = 'WordPress installation packages.\n\n' + '\n'.join(f'- {name}: {version}' for name, version in versions)
-          if os.environ['RELEASE_TAG'] == 'v1.4.0':
+          details = pathlib.Path('docs/releases', os.environ['RELEASE_TAG'] + '.md')
+          if details.is_file():
+              notes += '\n\n' + details.read_text(encoding='utf-8').strip()
+          elif os.environ['RELEASE_TAG'] == 'v1.4.0':
               notes += '\n\nKilka Archive adds exhibition scrolls, stories and collections. It requires WordPress 6.6 or later and PHP 8.0 or later.'
               notes += '\n\nManage section links in the WordPress primary menu. If you used the automatic Second Blog link, add Second Blog Archives to the menu when upgrading.'
-          notes += '\n\nInstall kilka.zip as a theme and only the optional plugin ZIPs you need. GitHub Source code archives contain the development repository.\n\nSHA256SUMS contains the checksums of the five ZIPs.\n\nSource commit: `' + sha + '`.\n'
+          notes += '\n\n## Installation\n\nInstall `kilka.zip` as a theme and only the optional plugin ZIPs you need. GitHub Source code archives contain the development repository.\n\n`SHA256SUMS` contains the checksums of the five ZIPs.\n\nSource commit `' + sha + '`.\n'
           pathlib.Path('dist/release-notes.md').write_text(notes)
           PY
 

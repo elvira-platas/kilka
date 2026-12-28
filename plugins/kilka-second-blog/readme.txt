@@ -2,9 +2,9 @@
 Contributors: elvira-platas
 Tags: custom post type, taxonomy, blog
 Requires at least: 5.7
-Tested up to: 6.7
+Tested up to: 7.2
 Requires PHP: 5.6
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -85,6 +85,11 @@ Yes. Use `Settings -> Reading` and update the "Second Blog URL Slug" field.
 Yes. Keep this plugin active. The new theme uses its own archive and single-entry templates. The introduction, source note and compact menu in the Kilka theme are specific to that theme.
 
 == Changelog ==
+
+= 1.2.0 =
+* Added Russian translations for Second Blog, including entry types and font settings.
+* Applied the chosen entry title font to the WordPress Post Title block on WordPress 6.2 and later.
+* Improved screen reader labels for Continue Reading arrows, custom More text and untitled entries.
 
 = 1.1.0 =
 * Removed the automatic Second Blog link from the primary menu. Saved menu items and contextual search are preserved.

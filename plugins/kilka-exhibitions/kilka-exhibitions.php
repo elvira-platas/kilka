@@ -3,7 +3,7 @@
  * Plugin Name: Kilka Exhibitions
  * Plugin URI:  https://github.com/elvira-platas/kilka
  * Description: Provides portable exhibition content and editor foundations for the Kilka ecosystem.
- * Version:     0.2.0
+ * Version:     0.3.0
  * Author:      Elvira (project owner)
  * License:     GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -26,7 +26,7 @@ if ( defined( 'KILKA_EXHIBITIONS_VERSION' ) ) {
 	return;
 }
 
-define( 'KILKA_EXHIBITIONS_VERSION', '0.2.0' );
+define( 'KILKA_EXHIBITIONS_VERSION', '0.3.0' );
 define( 'KILKA_EXHIBITIONS_PLUGIN_FILE', __FILE__ );
 
 if ( ! function_exists( 'kilka_exhibitions_load_textdomain' ) ) :

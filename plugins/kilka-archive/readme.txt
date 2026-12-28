@@ -2,8 +2,9 @@
 Contributors: elvira-platas
 Tags: exhibitions, archives, reading
 Requires at least: 6.6
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 0.1.0
+Stable tag: 0.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,6 +40,10 @@ The capture tool renders the saved Kilka image, caption, text and pause blocks u
 
 Closing changes the presentation at the existing exhibition URL. Original content is retained for reopening. Media URLs remain accessible, including draft uploads. This plugin provides no access control for the source files. Deactivation restores the normal WordPress templates and leaves saved settings, entries and media intact. Reopen or unpublish sensitive exhibitions before disabling the plugin.
 
+Keep at least one story in each published collection available in Reader. If you unpublish every story or deactivate Reader, the collection stays listed with empty contents. Withdraw the collection first if it has no download.
+
+For stories opened from the archive or a collection, following a WordPress Page Break link can change where Close reader leads. Use headings for chapters in a single document to preserve the return link during ordinary reading.
+
 == Translations ==
 
 English and Russian (ru_RU) are included. Choose the site language in Settings > General and your dashboard language in Users > Profile. Saved content keeps its original wording.
@@ -48,6 +53,13 @@ In Archive > Settings, choose the WordPress default or Russian for the Archive i
 To add a language, start with languages/kilka-archive.pot. See https://github.com/elvira-platas/kilka/blob/main/docs/translations.md for file names and installation.
 
 == Changelog ==
+
+= 0.2.0 =
+* Show up to three past exhibitions and two editions on the archive index. Link each heading to the full section and offer optional counts.
+* Return readers to the section they opened. The optional link after an exhibition now opens all past exhibitions and defaults to off.
+* Use the site's language and date format for dates, even with Russian archive labels. Preserve custom headings.
+* Require an explicit choice before creating and publishing /archive/. Keep the existing page and menu items on upgrade.
+* Use the active theme's header and footer with block templates. Expand the Russian translation and include a translation template.
 
 = 0.1.0 =
 * First release with exhibition scrolls, scheduled closing, stories and collections.

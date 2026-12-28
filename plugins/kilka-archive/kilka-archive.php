@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Kilka Archive
  * Description: Curate past exhibitions, reader stories and collections on a single WordPress page.
- * Version: 0.1.0
+ * Version: 0.2.0
  * Author: Elvira (project owner)
  * Requires at least: 6.6
  * Requires PHP: 8.0
@@ -17,7 +17,7 @@ namespace Kilka\Archive;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION  = '0.1.0';
+const VERSION  = '0.2.0';
 const SETTINGS = 'kilka_archive_settings';
 const RELEASE  = '_kilka_archive_release';
 const WORKING  = '_kilka_archive_working';

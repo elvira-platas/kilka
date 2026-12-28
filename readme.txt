@@ -3,9 +3,9 @@
 Contributors: elvira-platas
 Tags: custom-background, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, blog, sticky-post, right-sidebar, full-width-template, one-column, two-columns, custom-colors
 Requires at least: 5.7
-Tested up to: 6.7
+Tested up to: 7.2
 Requires PHP: 5.6
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,8 +38,13 @@ To add a language, start with languages/kilka.pot. See https://github.com/elvira
 
 == Changelog ==
 
-= Unreleased =
+= 1.5.0 =
+* Added Russian translations for the public site and the Customizer.
+* Added separate logos for the main blog and archive index, with light and dark images and sizes for phones and larger screens.
 * The site title size in Site Identity now sets a maximum. Large titles scale down on narrower screens and wrap beside the menu.
+* Improved keyboard navigation, submenu controls and focus when closing the menu. Parent links can open their own pages.
+* Added separate light and dark colors for Continue Reading links in the main blog. Improved contrast in the footer and on the 404 page.
+* Distinguished empty blogs from searches with no results. Fixed the Second Blog source note's return link when the introduction has no description.
 * Comment avatars are off by default, including after an upgrade. To restore them, enable Show avatars in comments under Appearance > Customize > Kilka Theme Options > Comments. Avatars must also be enabled in Settings > Discussion. WordPress uses Gravatar by default. Kilka leaves the site-wide setting unchanged.
 
 = 1.4.0 =

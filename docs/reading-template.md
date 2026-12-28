@@ -1,7 +1,7 @@
 # Reading pages and Kilka Reader
 
 Reading documents are ordinary WordPress Pages using the **Reading** template.
-Their text stays in core blocks. The optional Kilka Reader 0.2.0 plugin adds
+Their text stays in core blocks. The optional Kilka Reader 0.3.0 plugin adds
 reading controls, a cover page and document import.
 
 ## Theme alone and plugin mode
@@ -42,12 +42,10 @@ Related-publication links accept public, non-password-protected blog entries.
 Invalid, private, draft or deleted targets are not exposed; Close reader falls
 back to the home page. It does not close the browser tab or use browser history.
 
-In Kilka 1.4.0, when [Archive](../plugins/kilka-archive/readme.txt) supplies
-the return link, closing a story takes the reader back to the editions
-heading on the archive index or to the collection's contents, depending
-on the entry point. The development preview also supports a
-[return to the separate editions page](site-style-guide.md#переходы-в-архиве)
-for stories opened there.
+When [Archive](../plugins/kilka-archive/readme.txt) supplies the return link,
+closing a story takes the reader back to the editions heading on the archive
+index, the [full editions list](site-style-guide.md#переходы-в-архиве) or
+the collection's contents, depending on the entry point.
 See [reader typography, controls and palettes](site-style-guide.md#читалка)
 in the site style guide (Russian).
 
@@ -112,6 +110,11 @@ Printing restores continuous flow. If you insert a WordPress **Page Break**,
 each part opens at its own address and has its own screen count. The numbered
 **Parts** links follow the text in both reading modes. Without JavaScript
 the standard WordPress links remain available.
+
+Following a **Parts** link can lose the return path to the archive or
+collection. Close reader may then open the related publication or home page.
+For a story that should keep its return path, use H2 and H3 headings in
+one document. Reader can still paginate it automatically.
 
 Swipe left to advance or right to go back. A swipe can start over the text
 or in either margin. With a mouse, drag from a side edge. You can hold the

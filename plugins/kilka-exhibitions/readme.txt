@@ -2,9 +2,9 @@
 Contributors: elvira-platas
 Tags: exhibition, images, storytelling, custom post type
 Requires at least: 5.7
-Tested up to: 6.7
+Tested up to: 7.2
 Requires PHP: 5.6
-Stable tag: 0.2.0
+Stable tag: 0.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ Create exhibitions from image, text and pause blocks.
 
 Kilka Exhibitions works with the Kilka theme or another WordPress theme. You can install it on its own.
 
-Version 0.2.0 provides the portable Exhibition post type, exhibition-level metadata, and a constrained block editor. Each exhibition contains one Sequence whose ordered children can only be Image, Text, or Pause Spaces.
+The plugin provides the portable Exhibition post type, exhibition-level metadata, and a constrained block editor. Each exhibition contains one Sequence whose ordered children can only be Image, Text, or Pause Spaces.
 
 The editor exposes curatorial presets rather than arbitrary pixel sizes or per-work CSS. Image Spaces use the WordPress media library and retain accessible alternative text and caption information.
 
@@ -56,11 +56,16 @@ No. The two plugins are independent.
 
 Yes. Keep the plugin active. The theme displays the saved sequence. If the theme has no dedicated exhibition template or information panel, visitors can expand the information below the sequence to read the description, credits and panel captions. The Show information panel setting controls this section too.
 
-= Does version 0.2.0 include the final exhibition presentation? =
+= How does the theme affect the exhibition? =
 
-Version 0.2.0 provides the editor, information controls and structural block output. Kilka 1.3.0 adds a dedicated exhibition template, an accessible information panel, image shadows and the shared site header and footer. Other themes control their own presentation. Search-summary and wall-tone editor controls are not implemented.
+The plugin provides the editor, information controls and structural block output. The Kilka theme adds a dedicated exhibition template, an accessible information panel, image shadows and the shared site header and footer. Other themes control their own presentation. Search-summary and wall-tone editor controls are not implemented.
 
 == Changelog ==
+
+= 0.3.0 =
+* Added Russian translations for the editor, blocks and publication notices.
+* Show credits and captions in an expandable section when the active theme has no exhibition template or information panel.
+* Respect a saved decision to hide exhibition information in both presentations.
 
 = 0.2.0 =
 * Adds one locked Sequence container to every new Exhibition.

@@ -68,6 +68,11 @@ version to plugins. Deployments select the tested release tag. Release notes
 record its full commit SHA for verification.
 Do not move published release tags; create a new version for later changes.
 
+For release highlights, upgrade instructions and known limitations, add a
+Markdown file named after the tag under `docs/releases/`, for example
+[`v1.5.0.md`](releases/v1.5.0.md). The publication workflow inserts its
+contents between the component versions and the installation instructions.
+
 ## Installation
 
 Users download only the components they need:

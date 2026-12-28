@@ -1,7 +1,7 @@
 # Languages and translations
 
-The development version includes English and Russian (`ru_RU`) for the theme
-and all four plugins. Reader retains its partial German (`de_DE`) translation
+Kilka 1.5.0 includes English and Russian (`ru_RU`) for the theme and all four
+plugins. Reader retains its partial German (`de_DE`) translation
 from 1.4.0, including its reading controls. Each component can be translated
 independently.
 

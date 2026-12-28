@@ -2,9 +2,9 @@
 Contributors: elvira-platas
 Tags: reading, accessibility, pages
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.0
+Stable tag: 0.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,7 +60,8 @@ Code for this plugin was generated and modified by OpenAI Codex, which was also 
 
 == Changelog ==
 
-= Unreleased =
+= 0.3.0 =
+* Translate the editor, import forms and reading controls into Russian. Keep German reading controls and support additional local catalogs.
 * Open Russian prose justified with local hyphenation. Keep both alignment choices available.
 * Keep the reading position when rotating the screen in scrolling mode, switching modes or adjusting the text.
 * Reduce the amount of text copied for page turns in long stories.

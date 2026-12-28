@@ -1,6 +1,6 @@
 # Exhibitions
 
-This document describes Kilka Exhibitions 0.2.0 with Kilka 1.4.0.
+This document describes Kilka Exhibitions 0.3.0 with Kilka 1.5.0.
 Development takes place on `main`.
 
 ## Responsibilities
@@ -73,8 +73,8 @@ the displayed image width, including portrait images limited by height.
 | Visible | Below the image, without duplication in the panel | `figcaption` |
 | Hidden | No visual caption | Visually hidden `figcaption` |
 
-Kilka renders the dialog from the plugin's caption and credit data. In the
-development version, themes without a dedicated exhibition template get an
+Kilka renders the dialog from the plugin's caption and credit data.
+Themes without a dedicated exhibition template get an
 expandable information section after the Sequence. A theme that supplies
 its own panel can declare `add_theme_support( 'kilka-exhibition-information' )`.
 The plugin also defers to a theme's `single-kilka_exhibition.php` template.
@@ -122,16 +122,13 @@ The shared site footer follows the sequence and any optional link to past
 exhibitions. It scrolls with the page. Measure the pause after the last
 work separately from the space between the link and the footer.
 
-In Kilka 1.4.0 with Archive active, **Archive → Settings** controls the
-link and its label. The link is enabled by default and appears when an
-archive page and past exhibitions are available. It leads to the exhibitions
-heading on the archive index. In the development preview, that heading
-also links to a separate page listing all past exhibitions.
-
-The [approved design](site-style-guide.md#ссылка-в-конце-выставки) turns
-the link off by default. When enabled, it will lead directly to the full
-list of past exhibitions. The link will sit after the author's pause,
-centered on the wall with 48 px between its click area and the footer.
+In Archive 0.2.0, **Archive → Settings** controls the
+[link to past exhibitions](site-style-guide.md#ссылка-в-конце-выставки)
+and its label. The link is off by default. Existing saved choices are
+preserved. When enabled, it appears if an archive page and at least one
+past exhibition are available. It opens the full list of past exhibitions.
+Kilka centers the link after the author's pause and leaves 48 px between
+its click area and the footer.
 
 After closing, the scroll at the original exhibition URL currently keeps
 the light wall and fixed menu. The catalogue follows the site's color

@@ -6,11 +6,11 @@ A WordPress theme for a blog, with four optional plugins.
 
 | Component | Version | Purpose |
 |---|---|---|
-| Kilka | 1.4.0 | Blog layouts, navigation, light and dark color schemes |
-| Kilka Second Blog | 1.1.0 | A separate blog with its own entries, taxonomies and typography |
-| Kilka Exhibitions | 0.2.0 | Sequences of images, text and pauses, with an information panel in Kilka |
-| Kilka Reader | 0.2.0 | Reading pages with contents, pagination, text settings and DOCX/TXT import |
-| Kilka Archive | 0.1.0 | Past exhibitions, individual stories and collections |
+| Kilka | 1.5.0 | Blog layouts, navigation, light and dark color schemes |
+| Kilka Second Blog | 1.2.0 | A separate blog with its own entries, taxonomies and typography |
+| Kilka Exhibitions | 0.3.0 | Sequences of images, text and pauses, with an information panel in Kilka |
+| Kilka Reader | 0.3.0 | Reading pages with contents, pagination, text settings and DOCX/TXT import |
+| Kilka Archive | 0.2.0 | Past exhibitions, individual stories and collections |
 
 The theme works without the plugins. Install each plugin separately.
 Archive uses Exhibitions for shows and Reader for stories. Reader and
@@ -20,7 +20,8 @@ and Archive requires PHP 8.0 or later.
 ## Installation
 
 Download the packages from [GitHub Releases](https://github.com/elvira-platas/kilka/releases).
-Release `v1.4.0` includes the versions listed above.
+See the [Kilka 1.5.0 release notes](docs/releases/v1.5.0.md) for changes,
+upgrade instructions and known limitations.
 
 1. Install any plugins you need through **Plugins → Add New Plugin → Upload Plugin**.
 2. Install `kilka.zip` through **Appearance → Themes → Add New Theme → Upload Theme**.
@@ -32,8 +33,8 @@ whole development repository and are not WordPress installation packages.
 
 ## Using other themes
 
-In the development version you can keep your current theme and install just
-the plugins you need. Keep the relevant plugins active when switching themes.
+You can keep your current theme and install just the plugins you need.
+Keep the relevant plugins active when switching themes.
 Saved entries, settings and URLs stay in WordPress. Check the menu in the new
 theme, which may have different menu locations.
 
@@ -46,9 +47,8 @@ theme, which may have different menu locations.
 
 ## Languages
 
-The development version includes English and Russian (`ru_RU`) for the theme
-and all four plugins. Reader also retains its existing German controls.
-The v1.4.0 release has partial translations.
+The theme and all four plugins include English and Russian (`ru_RU`).
+Reader also retains its existing German controls.
 Choose **Settings → General → Site Language** for
 visitors and **Users → Profile → Language** for the dashboard.
 
@@ -62,7 +62,10 @@ keep local translations across updates or contribute a translation.
   in the Site Editor's Navigation block with a block theme. If you relied
   on the automatic Second Blog link, add the Second Blog archive to your
   menu when upgrading. Existing menu items are preserved.
-- In the development version, comment avatars are off by default, including
+- Set optional logos for the main blog and the archive index under
+  **Appearance → Customize → Kilka Theme Options**. You can use different
+  images for the light and dark schemes.
+- Comment avatars are off by default, including
   after an upgrade from 1.4.0. To show them, select **Appearance → Customize →
   Kilka Theme Options → Comments → Show avatars in comments**. WordPress must
   also allow avatars under **Settings → Discussion**. WordPress uses Gravatar
@@ -138,9 +141,8 @@ results are excluded from the WordPress installation ZIPs.
 
 ## Documentation
 
-The style guide distinguishes approved design changes from measurements of
-the December 25, 2026 development preview. The preview includes new logo
-controls and separate archive section pages planned for a future release.
+The style guide describes the current layouts and settings. The visual checks
+document records earlier measurements and how to repeat them.
 
 - [Kilka style guide](docs/site-style-guide.md) (Russian)
 - [Visual checks and measurements](docs/style-checks.md) (Russian)
